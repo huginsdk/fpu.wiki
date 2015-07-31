@@ -1,4 +1,4 @@
-Welcome to **Hugin FPU** providing easy integration with.
+Welcome to **Hugin FPU** 
 
 This wiki is the main source of documentation for **developers** working with Hugin cash registers and fiscal printers. 
 
@@ -14,4 +14,4 @@ This wiki is the main source of documentation for **developers** working with Hu
 
 Check out our [[Talk to us]] page for different ways of getting in touch.
 
-[website]: http://snowplowanalytics.com
+[website]: http://hugin.com.tr
