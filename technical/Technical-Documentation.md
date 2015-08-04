@@ -35,11 +35,25 @@ Hugin.Common.dll contains helper functions for other DLL's and project. Also it 
 
 You have to implement your connection(Serial Port or TCP/IP) and create a connection object to send Compact Printer initialization on your application side. After created your printer object from Compact Printer interface and set Fiscal ID (e.g FA12345678) to CompactPrinter.FiscalRegisterNo feature. And now you can call connect function for connection and matching operations. You can see more detailed source code parts on below.
 
-1.png
+```
+/// <summary>
+/// Starts matching with ECR
+/// </summary>
+/// <param name="commObj">connection object(SerialPort or TCP/IP)</param>
+/// <param name="serverInfo">device info object</param>
+/// <returns>true if operations are done successfully</returns>
+bool Connect(Object commObj, DeviceInfo serverInfo);
+```
 
 You can see more details about Connect() function in function definitions section.
 
-2.png
+```
+ICompactPrinter compactPrinter = new CompactPrinter();
+// Set Fiscal No
+compactPrinter.FiscalRegisterNo = "FA12345678";
+// Send connection object and device info
+compactPrinter.Connect(conn.ToObject(), serverInfo);
+```
 
 After succesfully establishing the connection, you can use all the public functions. Some example operation flows are shown below:
 
@@ -72,57 +86,225 @@ Sale item:
 
 Creating TCP/IP or Serial Port connection to FPU on client side:
 
-3.png
+```csharp
+if (tabConn.SelectedTab == tabComPort)
+{
+this.Connection = new SerialConnection(cmbPorts.Text, int.Parse(txtBaudrate.Text));
+}
+else
+{
+int port = Convert.ToInt32(txtTcpPort.Text);
+this.Connection = new TCPConnection(txtTCPIP.Text, port);
+}
+
+this.Connection.Open();
+
+
+```
 
 Serial Port Open():
 
-4.png
+```
+public void Open()
+{
+sp = new SerialPort(portName, baudRate);
+sp.WriteTimeout = 4600;
+sp.ReadTimeout = 4600;
+sp.ReadBufferSize = 40000;
+sp.Encoding = MainForm.DefaultEncoding;
+sp.Open();
+}
+
+
+```
 
 TCP Open() :
 
-5.png
+```
+public void Open()
+{
+// Close if there is any idle connection
+this.Close();
+
+IPEndPoint ipep = new IPEndPoint(IPAddress.Parse(this.ipAddress), this.port);
+client = new Socket(AddressFamily.InterNetwork,
+SocketType.Stream, ProtocolType.Tcp);
+client.ReceiveTimeout = 4500;
+client.Connect(ipep);
+}
+```
 
 
 Sending connection object and device info, matching with device via Compact Printer:
 
-6.png
+```
+MainForm.SetFiscalId(txtFiscalId.Text);
+
+DeviceInfo serverInfo = new DeviceInfo();
+serverInfo.Brand = System.Environment.MachineName;
+serverInfo.IP = System.Net.IPAddress.Parse(GetIPAddress());
+serverInfo.IPProtocol = IPProtocol.IPV4;
+serverInfo.Model = CreateMD5(GetMBId()).Substring(0, 8);// "FP300";
+serverInfo.Port = Convert.ToInt32(txtTcpPort.Text);
+serverInfo.TerminalNo = txtFiscalId.Text.PadLeft(8, '0');
+serverInfo.Version = new FileInfo(System.Reflection.Assembly.GetExecutingAssembly().Location).LastWriteTime.ToShortDateString();
+
+if (conn.IsOpen)
+{
+try
+{
+printer = new CompactPrinter();
+printer.FiscalRegisterNo = fiscalId;
+if (!printer.Connect(conn.ToObject(), serverInfo))
+{
+throw new OperationCanceledException("Eşleme yapılamadı");
+}
+}
+catch (Exception ex)
+{
+Log();
+throw ex;
+}
+Log();
+CPResponse.Bridge = this;
+}
+
+
+```
 
 Signing in cashier:
 
-7.png
+```
+// Cashier Id
+int id = (int)nmrCashierNo.Value;
 
+// Password
+string password = txtPassword.Text;
+
+try
+{
+ParseResponse(new CPResponse(bridge.Printer.SignInCashier(id, password)));
+}
+catch (System.Exception ex)
+{
+bridge.Log("Hata: " + ex.Message);
+}
+```
 
 Starting document:
 
-8.png
+```
+CPResponse response;
+
+if (cbxInvoice.Checked) // Checking for doc is invoice or receipt
+{
+// Serial 
+string serial = txtInvoiceNum.Text;
+
+// Amount
+decimal amount = nmrInvoiceTotal.Value;
+
+// Date
+DateTime date = dtInvoiceDate.Value;
+
+response = new CPResponse(bridge.Printer.PrintDocumentHeader(serial, amount, date));
+
+}
+else
+{
+response = new CPResponse(bridge.Printer.PrintDocumentHeader());
+}
+```
 
 Selling an item:
 
-9.png
+```
+CPResponse response = new CPResponse(bridge.Printer.PrintItem(pluNo, quantity, price, null, -1));
+
+
+```
 
 Payment:
 
-10.png
+```
+int index = -1;
+
+//PAYMENT TYPE
+int paymentType = cbxPaymentType.SelectedIndex;
+
+//IF PAYMENT IS FOREIGN CURRENCY OR CREDIT
+if (cbxPaymentType.Text == "Döviz" || cbxPaymentType.Text == "Kredi")
+{
+//Index
+index = cbxSubPayments.SelectedIndex;
+}
+
+//PAYMENT AMOUNT
+decimal amount = nmrPaymentAmount.Value;
+
+// SEND COMMAND
+CPResponse response = new CPResponse(bridge.Printer.PrintPayment(paymentType, index, amount));
+
+
+```
 
 Closing sale document:
 
-11.png
-
+```
+CPResponse response = new CPResponse(bridge.Printer.CloseReceipt());
+```
 
 **Getting report content whiler printing report**
 
 CompactPrinter send report lines to your application while printing a report at the same time. There is a event handler mechanism named "OnReportLineHandler"  for applying this.
 
-12.png
+```
+public delegate void OnReportLineHandler(object sender, OnReportLineEventArgs e);
 
+public class OnReportLineEventArgs : EventArgs
+{
+string line;
+
+public string Line
+{
+get { return line; }
+}
+
+public OnReportLineEventArgs(string line)
+{
+this.line = line;
+}
+}
+```
 
 On your application side firstly you have to bind this event to your target function.
 
-13.png
+```
+bridge.Printer.OnReportLine += new OnReportLineHandler(Printer_OnReportLine);
+```
 
 In your target function you can get report content line by line. If you want to set report content to applicaiton components, do not forget invoke is required. You can see one of example below.
 
-14.png
+```
+void Printer_OnReportLine(object sender, OnReportLineEventArgs e)
+{
+AddReportLine(e.Line); 
+}
+
+private delegate void AddReportLineDelegate(string line);
+private void AddReportLine(string line)
+{
+if (txtResult.InvokeRequired)
+{
+txtResult.Invoke(new AddReportLineDelegate(AddReportLine), line);
+}
+else
+{
+txtResult.AppendText(line + Environment.NewLine);
+txtResult.ScrollToCaret();
+}
+}
+```
 
 
 **Error Codes:**
