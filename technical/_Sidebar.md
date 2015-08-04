@@ -1,5 +1,7 @@
-@@ -0,0 +1,65 @@
-##Programming
+##1. Introduction
+##2. Library Implementation
+##3. Function Descriptions
+###3.1 Programming
 
 SetDepartment  
 GetDepartment  
@@ -25,7 +27,7 @@ LoadGraphicLogo
 GetProgramOptions  
 SaveProgramOptions  
 
-##Sale
+###3.2 Sale
 
 PrintReceiptHeader  
 PrintDocumentHeader  
@@ -40,7 +42,7 @@ VoidReceipt
 PrintReceiptBarcode  
 PrintRemarkLine  
 
-##Reports
+###3.3Reports
 
 PrintXReport  
 PrintXPluReport  
@@ -51,7 +53,7 @@ PrintEJPeriodic
 PrintEJPeriodic  
 PrintEJPeriodic  
 
-##Utility
+###3.4 Utility
 
 CheckPrinterStatus  
 CashIn  
