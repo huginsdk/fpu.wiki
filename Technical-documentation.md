@@ -124,15 +124,6 @@ string WriteNFLine (string[]  lines)
 
 string CloseNFReceipt ()
 
-İndeks
-
-
-
-
-
-
-
-
 
 1. Introduction
 
@@ -144,13 +135,13 @@ string CloseNFReceipt ()
 
  Library functions are grouped in five sections:
 
-- Ã¯ÂÂ·Ã¯ÂÂ·Programming FunctionsÃÂ
-- Ã¯ÂÂ·Ã¯ÂÂ·Sale FunctionsÃÂ
-- Ã¯ÂÂ·Ã¯ÂÂ·Report FunctionsÃÂ
-- Ã¯ÂÂ·Ã¯ÂÂ·Service FunctionsÃÂ
-- Ã¯ÂÂ·Ã¯ÂÂ·Utility FunctionsÃÂ
+- Programming Functions
+- Sale Functions
+- Report Functions
+- Service Functions
+- Utility Functions
 
- These functions get specific parameters and returns boolean or string values. Functions which return boolean value are operational functions like ger or set. There is a special structure for string functions. This structure is formed in-line and sequential strings are seperated by pipe character( '|' ).
+These functions get specific parameters and return boolean or string values. Functions which return boolean value are operational functions like ger or set. There is a special structure for string functions. This structure is formed in-line and sequential strings are seperated by pipe character( '|' ).
 
 <String1>|<String2>|<String3>|................
 
@@ -160,10 +151,10 @@ First two strings are error code and status values. Other parameter strings vary
 
 There are four DLLs in the package:
 
-- Ã¯ÂÂ·Ã¯ÂÂ·Hugin.Common.dllÃÂ
-- Ã¯ÂÂ·Ã¯ÂÂ·Hugin.GMPCommon.dllÃÂ
-- Ã¯ÂÂ·Ã¯ÂÂ·Hugin.ExDevice.dllÃÂ
-- Ã¯ÂÂ·Ã¯ÂÂ·Hugin.POS.CompactPrinter.FPUdllÃÂ
+- Hugin.Common.dll
+- Hugin.GMPCommon.dll
+- Hugin.ExDevice.dll
+- Hugin.POS.CompactPrinter.FPUdll
 
 Hugin.Common.dll contains helper functions for other DLL's and project. Also it contains DeviceInfo class which is required for sending server infos to Compact Printer as a parameter on matching state. Hugin.GMPCommon.dll and Hugin.ExDevice.dll libraries are used for low level operations. Hugin.POS.CompactPrinter.dll uses these DLLs. So you do not need to reference them. Our main function are located in Hugin.POS.CompactPrinter.dll.
 
@@ -179,30 +170,27 @@ After succesfully establishing the connection, you can use all the public functi
 
 Sale item:
 
-- --Connect to printerÃÂ
-- --Sign in cashierÃÂ
-- --Start receiptÃÂ
-- --Sell item(s)ÃÂ
-- --Pay amount ÃÂ
-- --Close receiptÃÂ
+- Connect to printer
+- Sign in cashier
+- Start receipt
+- Sell item(s)
+- Pay amount 
+- Close receipt
 
  Send PLU data:
 
-- --Connect to printerÃÂ
-- --Sign in cashier(program authorized)ÃÂ
-- --Save product with suitable function with needed arguments.ÃÂ
+- Connect to printer
+- Sign in cashier(program authorized)
+- Save product with suitable function with needed arguments.
 
  Change Logo Lines:
 
-- --Connect to printerÃÂ
-- --Enter service modeÃÂ
-- --Get current logo lines by given index numberÃÂ
-- --Change necessary itemÃÂ
-- --Set logo lines on correct indexÃÂ
-- --Exit service modeÃÂ
-
-
-
+- Connect to printer
+- Enter service mode
+- Get current logo lines by given index number
+- Change necessary item
+- Set logo lines on correct index
+- Exit service mode
 
 
 EXAMPLE: SELLING AN ITEM:
@@ -220,11 +208,6 @@ TCP Open() :
 5.png
 
 
-
-
-
-
-
 Sending connection object and device info, matching with device via Compact Printer:
 
 6.png
@@ -232,13 +215,6 @@ Sending connection object and device info, matching with device via Compact Prin
 Signing in cashier:
 
 7.png
-
-
-
-
-
-
-
 
 
 Starting document:
@@ -258,13 +234,11 @@ Closing sale document:
 11.png
 
 
-
 GETTING REPORT CONTENT WHILE PRINTING REPORT:
 
 CompactPrinter send report lines to your application while printing a report at the same time. There is a event handler mechanism named "OnReportLineHandler"  for applying this.
 
 12.png
-
 
 
 On your application side firstly you have to bind this event to your target function.
@@ -274,7 +248,6 @@ On your application side firstly you have to bind this event to your target func
 In your target function you can get report content line by line. If you want to set report content to applicaiton components, do not forget invoke is required. You can see one of example below.
 
 14.png
-
 
 
 **Error Codes:**
@@ -398,10 +371,6 @@ Note: If error code is 0, operation is successful
 | 12 | ST\_ON\_PWR\_RCOVR | there is a document which waiting for void |
 |         13 | ST\_INVOICE | On invoice |
 | 14 | ST\_CONFIRM\_REQUIRED | ECR waiting for confirm |
-
-
-
-
 
 
 
