@@ -1,0 +1,30 @@
+#Programming
+
+string SetDepartment (int id, string name, int vatId, decimal price, int weighable)
+string GetDepartment (int  deptId)
+string SetCreditInfo (int id, string name)
+string GetCreditInfo(int id)
+string SetCurrencyInfo (int id, string name, decimal exchangeRate)
+string GetCurrencyInfo(int id)
+string SetMainCategory (int id, string name)
+string GetMainCategory (int  mainCatId)
+string SetSubCategory (int id, string name, int mainCatId)
+string GetSubCategory (int  subCatId)
+string SaveCashier (int cashierId, string cashierName, string cashierPass)
+string GetCashier (int  cashierId)
+string SignInCashier (int  id, string  password)
+string CheckCashier (int  id, string  password)
+string GetLogo (int index)
+System.DateTime GetDateTime ()
+string GetVATRate (int index)
+string SaveProduct (int pluNo, string productName, int deptId, decimal price, int weighable, string barcode, int subCatId)
+string GetProduct(int pluNo)
+string SaveGMPConnectionInfo (string  ip, int  port)
+string LoadGraphicLogo (System.Drawing.Image imageObject)
+string GetProgramOptions (int  progName)
+string SaveProgramOptions (int  progName, string  progValue)
+
+#Sale
+
+string PrintReceiptHeader ()
+string PrintDocumentHeader (int  docType, string  docSerial, decimal  amount, System.DateTime dateTime)
