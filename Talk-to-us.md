@@ -1,1 +1,1 @@
-# Get in touch with Hugin development support
+# Get in touch with Hugin support team
