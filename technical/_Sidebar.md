@@ -1,7 +1,7 @@
 ##1. [Introduction](#1-introduction)
 ##2. Library Implementation
 ##3. Function Descriptions
-###3.1 [Programming](#3.1-programming)
+###3.1 [Programming](#31-programming)
 
 SetDepartment  
 GetDepartment  
