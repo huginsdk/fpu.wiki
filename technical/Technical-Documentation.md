@@ -35,7 +35,7 @@ Hugin.Common.dll contains helper functions for other DLL's and project. Also it 
 
 You have to implement your connection(Serial Port or TCP/IP) and create a connection object to send Compact Printer initialization on your application side. After created your printer object from Compact Printer interface and set Fiscal ID (e.g FA12345678) to CompactPrinter.FiscalRegisterNo feature. And now you can call connect function for connection and matching operations. You can see more detailed source code parts on below.
 
-```
+```csharp
 /// <summary>
 /// Starts matching with ECR
 /// </summary>
@@ -47,7 +47,7 @@ bool Connect(Object commObj, DeviceInfo serverInfo);
 
 You can see more details about Connect() function in function definitions section.
 
-```
+```csharp
 ICompactPrinter compactPrinter = new CompactPrinter();
 // Set Fiscal No
 compactPrinter.FiscalRegisterNo = "FA12345678";
@@ -104,7 +104,7 @@ this.Connection.Open();
 
 Serial Port Open():
 
-```
+```csharp
 public void Open()
 {
 sp = new SerialPort(portName, baudRate);
@@ -120,7 +120,7 @@ sp.Open();
 
 TCP Open() :
 
-```
+```csharp
 public void Open()
 {
 // Close if there is any idle connection
@@ -137,7 +137,7 @@ client.Connect(ipep);
 
 Sending connection object and device info, matching with device via Compact Printer:
 
-```
+```csharp
 MainForm.SetFiscalId(txtFiscalId.Text);
 
 DeviceInfo serverInfo = new DeviceInfo();
@@ -174,7 +174,7 @@ CPResponse.Bridge = this;
 
 Signing in cashier:
 
-```
+```csharp
 // Cashier Id
 int id = (int)nmrCashierNo.Value;
 
@@ -193,7 +193,7 @@ bridge.Log("Hata: " + ex.Message);
 
 Starting document:
 
-```
+```csharp
 CPResponse response;
 
 if (cbxInvoice.Checked) // Checking for doc is invoice or receipt
@@ -218,7 +218,7 @@ response = new CPResponse(bridge.Printer.PrintDocumentHeader());
 
 Selling an item:
 
-```
+```csharp
 CPResponse response = new CPResponse(bridge.Printer.PrintItem(pluNo, quantity, price, null, -1));
 
 
@@ -226,7 +226,7 @@ CPResponse response = new CPResponse(bridge.Printer.PrintItem(pluNo, quantity, p
 
 Payment:
 
-```
+```csharp
 int index = -1;
 
 //PAYMENT TYPE
@@ -250,7 +250,7 @@ CPResponse response = new CPResponse(bridge.Printer.PrintPayment(paymentType, in
 
 Closing sale document:
 
-```
+```csharp
 CPResponse response = new CPResponse(bridge.Printer.CloseReceipt());
 ```
 
@@ -258,7 +258,7 @@ CPResponse response = new CPResponse(bridge.Printer.CloseReceipt());
 
 CompactPrinter send report lines to your application while printing a report at the same time. There is a event handler mechanism named "OnReportLineHandler"  for applying this.
 
-```
+```csharp
 public delegate void OnReportLineHandler(object sender, OnReportLineEventArgs e);
 
 public class OnReportLineEventArgs : EventArgs
@@ -279,13 +279,13 @@ this.line = line;
 
 On your application side firstly you have to bind this event to your target function.
 
-```
+```csharp
 bridge.Printer.OnReportLine += new OnReportLineHandler(Printer_OnReportLine);
 ```
 
 In your target function you can get report content line by line. If you want to set report content to applicaiton components, do not forget invoke is required. You can see one of example below.
 
-```
+```csharp
 void Printer_OnReportLine(object sender, OnReportLineEventArgs e)
 {
 AddReportLine(e.Line); 
