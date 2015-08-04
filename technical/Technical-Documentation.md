@@ -1,6 +1,6 @@
 # Technical documentation
 
-1. Introduction2
+1. Introduction
 
  This document has been prepared for ensure communication between Fiscal Printer and user side(PC) by CompactPrinter interface.
 
