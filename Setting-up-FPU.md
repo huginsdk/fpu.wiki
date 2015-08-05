@@ -10,5 +10,5 @@ Evaluation kit consists of:
 - Power supply
 - Quick startup guide
 
-Please call +90 (216) 510 06 26 and ask for "GMP3 kablolu geliştirme seti"
+Please call **+90 (216) 510 06 26** and ask for "GMP3 kablolu geliştirme seti"
 
