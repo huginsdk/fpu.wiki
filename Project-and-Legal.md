@@ -14,7 +14,7 @@ This requires the cashier to know the type of fiscal document (receipt vs invoic
 2. Invoice / Credit card (Fatura / kredi kartı)  
 3. Invoice / Cash&other (Fatura / nakit, diğer)  
 
-When wither option 1 or 2 are selected, FPU must be triggered. When FPU is triggered via call to PrintReceiptHeader function, it will print receipt/invoice header and issue a fiscal sales token to the sales application which will allow it to make a fiscal sale. Unless a valid "fiscal token" is obtained from FPU first, subsequent calls cannot be made. 
+When either option 1 or 2 are selected, FPU must be triggered immediately. When FPU is triggered via call to PrintReceiptHeader function, it will print receipt/invoice header and issue a fiscal sales token to the sales application which will allow it to make a fiscal sale. Unless a valid "fiscal token" is obtained from FPU first, subsequent calls will not be accepted.
 
-All software vendors willing to integrate with FPU will need to sign a binding agreement with Hugin, that their software will not violate these rule and also will not function in any way to alter sales total or VAT calculations. Hugin will inform government authorities about the details of the software vendor, software model and version and obtain a license code for each software vendor.
+All software vendors willing to integrate with FPU have to sign a binding agreement with Hugin, accepting that their software will not violate these rules and also will not function in any way to alter sales total or VAT calculations. Hugin will inform government authorities about the details of the software vendor, software model and version in order to obtain a license code for each software vendor.
 
