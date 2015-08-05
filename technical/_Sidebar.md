@@ -1,7 +1,7 @@
-##1. [Introduction](#1introduction)
+##1. Introduction
 ##2. Library Implementation
 ##3. Function Descriptions
-###3.1 [Programming](#31programming)
+###3.1 Programming
 
 [SetDepartment](#311-string-setdepartment-int-id-string-name-int-vatid-decimal-price-int-weighable)
 [GetDepartment](#312-string-getdepartment-int--deptid) 
@@ -27,7 +27,7 @@
 [GetProgramOptions](#3122string-getprogramoptions-int--progname) 
 [SaveProgramOptions](#3123string-saveprogramoptions-int--progname-string--progvalue)  
 
-###3.2 Sale(#3-2sale)
+###3.2 Sale
 
 [PrintReceiptHeader](#321-string-printreceiptheader)  
 [PrintDocumentHeader](#322-string-printdocumentheader-int--doctype-string--docserial-decimal--amount-systemdatetime-date)  
@@ -42,7 +42,7 @@
 [PrintReceiptBarcode](#3211-string-printreceiptbarcodestring-barcode) 
 [PrintRemarkLine](#3212-string-printremarkline-string--line)  
 
-###3.3Reports(#33reports)
+###3.3Reports
 
 [PrintXReport](#331-string-printxreportint-copy) 
 [PrintXPluReport](#332-string-printxplureport-int--firstplu-int--lastplu-int--copy) 
@@ -53,7 +53,7 @@
 [PrintEJPeriodic](#337-string-printejperiodic-datetime--starttime-datetime--endtime-int--copy)  
 [PrintEJPeriodic](#338-string-printejperiodic-int--zstartid-int--docstartid-int--zendid-int--docendid-int--copy)  
 
-###3.4 Utility(#34utility)
+###3.4 Utility
 
 [CheckPrinterStatus](#341-string-checkprinterstatus-)  
 [CashIn](#342-string-cashin-decimal--amount)  
