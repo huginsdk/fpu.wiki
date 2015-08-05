@@ -10,9 +10,9 @@ For example, at table service restaurants FPU must be triggered at the time of t
 
 This requires the cashier to know the type of fiscal document (receipt vs invoice) that will be printed and the payment method before transaction begins. Therefore the sales application is advised to have an initial menu consisting of 3 buttons to start a sale transaction:
 
-1) Receipt (Fiş)
-2) Invoice / Credit card (Fatura / kredi kartı)
-3) Invoice / Cash&other (Fatura / nakit, diğer)
+1. Receipt (Fiş)  
+2. Invoice / Credit card (Fatura / kredi kartı)  
+3. Invoice / Cash&other (Fatura / nakit, diğer)  
 
 When wither option 1 or 2 are selected, FPU must be triggered. When FPU is triggered via call to PrintReceiptHeader function, it will print receipt/invoice header and issue a fiscal sales token to the sales application which will allow it to make a fiscal sale. Unless a valid "fiscal token" is obtained from FPU first, subsequent calls cannot be made. 
 
