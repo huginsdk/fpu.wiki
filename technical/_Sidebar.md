@@ -49,9 +49,9 @@
 [PrintZReport](#333-string-printzreport-int-copy)  
 [PrintPeriodicDateReport](#334-string-printperiodicdatereport-datetime--firstday-datetime--lastday-int--copy-bool--detail)  
 [PrintPeriodicZZReport](#335-string-printperiodiczzreport-int--firstz-int--lastz-int--hardcopy-bool--detail)  
-[PrintEJPeriodic](#336-string-printejperiodic-datetime--day-int--copy)  
-[PrintEJPeriodic](#337-string-printejperiodic-datetime--starttime-datetime--endtime-int--copy)  
-[PrintEJPeriodic](#338-string-printejperiodic-int--zstartid-int--docstartid-int--zendid-int--docendid-int--copy)  
+[PrintEJPeriodicDay](#336-string-printejperiodic-datetime--day-int--copy)  
+[PrintEJPeriodicDates](#337-string-printejperiodic-datetime--starttime-datetime--endtime-int--copy)  
+[PrintEJPeriodicIndexes](#338-string-printejperiodic-int--zstartid-int--docstartid-int--zendid-int--docendid-int--copy)  
 
 ###3.4 Utility
 
