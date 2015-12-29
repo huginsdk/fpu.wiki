@@ -219,7 +219,7 @@ response = new CPResponse(bridge.Printer.PrintDocumentHeader());
 Selling an item:
 
 ```csharp
-CPResponse response = new CPResponse(bridge.Printer.PrintItem(pluNo, quantity, price, null, -1));
+CPResponse response = new CPResponse(bridge.Printer.PrintItem(pluNo, quantity, price, null, -1, -1));
 
 
 ```
@@ -796,7 +796,7 @@ Return value:
     <ErrCode>|<Status>|<InvoiceNo> 
  <!-- todo: Invoice No kalktı GMP1 v4’teki eftatura akisinda anlatilan bilgiler dönmeli – fis no gibi -->
 
-####3.2.3. string PrintItem (int PLUNo, decimal quantity, decimal amount, string name, int deptId)
+####3.2.3. string PrintItem (int PLUNo, decimal quantity, decimal amount, string name, int deptId, int weighable)
 
 Prints sale item
 
@@ -813,6 +813,7 @@ Parameters:
 | _amount_ | The amount of  item |
 | _name_ | The name of  item |
 | _deptId_ | The department id of  item  ( "-1" On Selling) |
+| _weighable_ | Item is weighable or not (0:Not 1:Weighable -1:Non care) |
 
 Return value:
 
