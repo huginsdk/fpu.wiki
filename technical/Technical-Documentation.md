@@ -800,9 +800,14 @@ Return value:
 
 Prints sale item
 
-NOTE: "depId" parameter is not neccessary while selling an PLU item. Send "-1" value instead of it. So compact printer does not send a value as deparment id.
+NOTE: "deptId", "amount", "name", "weighable" parameters are not neccessary while selling a PLU item(if item has already saved before). Send "-1" value instead of them(name->null). So compact printer does not send a value as deparment id.
+ You can save an item while selling with this function at same time on programability mode. You can send their own value on parameters;
 
-    We need  this parameter in any other value for setting a PLU item.
+"name" -> string
+"deptId" -> int
+"amount" -> decimal
+"weighable" -> if weigable 1 or not 0
+
 
 Parameters:
 
@@ -812,8 +817,8 @@ Parameters:
 | _quantity_ |  Item's quantity |
 | _amount_ | The amount of  item |
 | _name_ | The name of  item |
-| _deptId_ | The department id of  item  ( "-1" On Selling) |
-| _weighable_ | Item is weighable or not (0:Not 1:Weighable -1:Non care) |
+| _deptId_ | The department id of  item  |
+| _weighable_ | Item is weighable or not |
 
 Return value:
 
