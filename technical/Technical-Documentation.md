@@ -940,7 +940,19 @@ Return value:
 
     <ErrCode>|<Status>
 
+####3.2.13. PrintJSONDocument(string jsonStr)
 
+Prints JSON Object string as a sale document
+
+Parameters:
+
+| _name_ | description |
+| --- | --- |
+| _jsonStr_ | json object string |
+
+Return value:
+
+    <ErrCode>|<Status>
 
 ###3.3.Reports
 ####3.3.1. string PrintXReport(int copy)
