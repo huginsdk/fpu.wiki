@@ -778,23 +778,32 @@ Return value:
 
     <ErrCode>|<Status>|<ReceiptNo>
 
-####3.2.2. string PrintDocumentHeader (int  docType, string  docSerial, decimal  amount, System.DateTime date)
+####3.2.2. string PrintDocumentHeader (string tckn_vkn, decimal amount, int docType)
 
-Starts Invoice. <!-- todo: yeni dokuman tipleri eklenmeli Fatura, eFatura, eArsiv, yemek çeki, otopark giriş fişi, avans bilgi fişi -->
+Starts info receipt.
+
+DocType:
+         1 : Fatura
+         2 : E-Fatura
+         3 : E-Arşiv
+         4 : Yemek Fişi
+         5 : Otopark
+         6 : Avans
+
+NOTE: TCKN no must be 11 digits, VKN no must be 10 digits
 
 Parameters:
 
 | _name_ | description |
 | --- | --- |
-| _docType_ | Invoice type |
-| _docSerial_ | Invoice number   <!-- todo: bu uygulama kalktı, onun yerine waybill flag olabilir --> |
-| _amount_ | Amount <!-- todo: kaldırıp tam fiş kesimine zorlanabilir -->|
-| _date_ | date |
+| _tckn_vkn_ | Customer TCKN or VKN no |
+| _amount_ | Info receipt amount |
+| _docType_ | document type ID|
 
 Return value:
 
-    <ErrCode>|<Status>|<InvoiceNo> 
- <!-- todo: Invoice No kalktı GMP1 v4’teki eftatura akisinda anlatilan bilgiler dönmeli – fis no gibi -->
+    <ErrCode>|<Status>|<DocumentNo> 
+ 
 
 ####3.2.3. string PrintItem (int PLUNo, decimal quantity, decimal amount, string name, int deptId, int weighable)
 
