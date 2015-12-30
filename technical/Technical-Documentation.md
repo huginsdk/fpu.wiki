@@ -4,7 +4,7 @@
 
  This document has been prepared for ensure communication between Fiscal Printer and user side(PC) by CompactPrinter interface.
 
- CompactPrinter is a .NET  dynamic link library. Minimum requirement is .NET Framework 3.5 on Windows 7/8.
+ CompactPrinter is a .NET  dynamic link library. Minimum requirement is .NET Framework 4 on Windows 7/8.
 
 ##2. Library Implementation
 
