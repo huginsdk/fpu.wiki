@@ -66,13 +66,13 @@ Sale item:
 - Pay amount 
 - Close receipt
 
- Send PLU data:
+Send PLU data:
 
 - Connect to printer
 - Sign in cashier(program authorized)
 - Save product with suitable function with needed arguments.
 
- Change Logo Lines:
+Change Logo Lines:
 
 - Connect to printer
 - Enter service mode
