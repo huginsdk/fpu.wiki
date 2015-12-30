@@ -30,7 +30,7 @@
 ###3.2 Sale  
 
 [PrintReceiptHeader](#321-string-printreceiptheader)  
-[PrintDocumentHeader](#322-string-printdocumentheader-int--doctype-string--docserial-decimal--amount-systemdatetime-date)  
+[PrintDocumentHeader](#322-string-tckn_vkn-decimal-amount-int-docType)  
 [PrintItem](#323-string-printitem-int-pluno-decimal-quantity-decimal-amount-string-name-int-deptid)  
 [PrintAdjustment](#324-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)  
 [Correction](#325-string-correction-)  
