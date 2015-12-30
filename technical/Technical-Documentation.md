@@ -950,6 +950,40 @@ Return value:
 
 Prints JSON Object string as a sale document
 
+HUGIN JSON Sale Document Object:
+
+```csharp
+class Adjustment
+    {
+        public AdjustmentType Type = AdjustmentType.Discount;
+        public decimal Amount = 0m;
+        public int percentage = 0;
+    }
+    class PaymentInfo
+    {
+        public PaymentType Type = 0;
+        public int Index = 0;
+        public decimal PaidTotal = 0.00m;
+    }
+    class JSONItem
+    {
+        public int Id;
+        public decimal Quantity;
+        public decimal Price;
+        public string Name;
+        public int DeptId;
+        public int Status;
+        public Adjustment Adj = null;
+    }
+    class JSONDocument
+    {
+        public List<JSONItem> FiscalItems = new List<JSONItem>();
+        public List<Adjustment> Adjustments = new List<Adjustment>();
+        public List<PaymentInfo> Payments = new List<PaymentInfo>();
+        public List<String> FooterNotes = new List<string>();
+    }
+```
+
 Parameters:
 
 | _name_ | description |
