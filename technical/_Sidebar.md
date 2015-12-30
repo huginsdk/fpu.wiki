@@ -40,7 +40,8 @@
 [CloseReceipt](#329-string-closereceipt-)  
 [VoidReceipt](#3210-string-voidreceipt-)  
 [PrintReceiptBarcode](#3211-string-printreceiptbarcodestring-barcode)  
-[PrintRemarkLine](#3212-string-printremarkline-string--line)  
+[PrintRemarkLine](#3212-string-printremarkline-string--line)
+[PrintJSONDocument](#3213-string-jsonStr)  
 
 ###3.3Reports  
 
