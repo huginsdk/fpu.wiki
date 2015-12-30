@@ -896,9 +896,15 @@ Return value:
 
     <ErrCode>|<Status>|<SubTotal>|<PaidTotal>
 
-####3.2.9. string CloseReceipt ()
+####3.2.9. string CloseReceipt (bool slipCopy)
 
 Closes receipt
+
+Parameters:
+
+| _name_ | description |
+| --- | --- |
+| _slipCopy_ | prints slip copy |
 
 Return value:
 
