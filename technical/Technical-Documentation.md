@@ -405,13 +405,13 @@ txtResult.ScrollToCaret();
 | 149 | ERR\_BLK\_LOADED\_CERTIFICATE | Certificates are loaded, re-start now |
 | 150 | ERR\_BLK\_HSM\_FORMAT | HSM format error |
 | 151 | ERR_BLK_REQUIRED_JUMPER_CLEAR | Service intervention  required|
-| 170 | ERR_EFT_NOT_CONNECT | BAĞLI EFT YOK|
-| 171 | ERR_EFT_INVALID_STATE | EFT-POS DURUMU UYGUN DEĞİL|
-| 172 | ERR_EFT_INCORRECT_CARD | HATALI KART |
-| 173 | ERR_EFT_DIFFERENT_AMOUNT | TUTAR UYUŞMUYOR|
-| 174 | ERR_EFT_NO_PROVISION | PROVİZYON YOK|
-| 175 | ERR_EFT_UNSUPPORTED_INSTALLMENT | DESTEKLENMEYEN TAKSİT SAYISI|
-| 176 | ERR_EFT_VOID_FAIL | DESTEKLENMEYEN TAKSİT SAYISI|
+| 170 | ERR_EFT_NOT_CONNECT | No EFT connection|
+| 171 | ERR_EFT_INVALID_STATE | EFT-POS state is invalid|
+| 172 | ERR_EFT_INCORRECT_CARD | Invalid Credit Card |
+| 173 | ERR_EFT_DIFFERENT_AMOUNT | Different amount is not supported |
+| 174 | ERR_EFT_NO_PROVISION | No provision |
+| 175 | ERR_EFT_UNSUPPORTED_INSTALLMENT | Unsupported installment |
+| 176 | ERR_EFT_VOID_FAIL | Payment void error |
 
 
 Note: If error code is 0, operation is successful
