@@ -216,7 +216,7 @@ response = new CPResponse(bridge.Printer.PrintDocumentHeader());
 }
 ```
 
-Selling an item:
+Selling an saved item:
 
 ```csharp
 CPResponse response = new CPResponse(bridge.Printer.PrintItem(pluNo, quantity, price, null, -1, -1));
@@ -404,6 +404,14 @@ txtResult.ScrollToCaret();
 | 148 | ERR\_BLK\_RETRY\_TO\_CONNECT\_RAD | Could not connect to GIB server, try again |
 | 149 | ERR\_BLK\_LOADED\_CERTIFICATE | Certificates are loaded, re-start now |
 | 150 | ERR\_BLK\_HSM\_FORMAT | HSM format error |
+| 151 | ERR_BLK_REQUIRED_JUMPER_CLEAR | Service intervention  required|
+| 170 | ERR_EFT_NOT_CONNECT | BAĞLI EFT YOK|
+| 171 | ERR_EFT_INVALID_STATE | EFT-POS DURUMU UYGUN DEĞİL|
+| 172 | ERR_EFT_INCORRECT_CARD | HATALI KART |
+| 173 | ERR_EFT_DIFFERENT_AMOUNT | TUTAR UYUŞMUYOR|
+| 174 | ERR_EFT_NO_PROVISION | PROVİZYON YOK|
+| 175 | ERR_EFT_UNSUPPORTED_INSTALLMENT | DESTEKLENMEYEN TAKSİT SAYISI|
+| 176 | ERR_EFT_VOID_FAIL | DESTEKLENMEYEN TAKSİT SAYISI|
 
 
 Note: If error code is 0, operation is successful
