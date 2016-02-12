@@ -310,7 +310,7 @@ txtResult.ScrollToCaret();
 ##2.3.Error Codes
 
 | **Error Code** | **Enum** | **Definition** | **Detail**
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | 1 | ERR\_DATA\_CORRUPT | Missing data (it should come up as length) | Call function again |
 | 2 | ERR\_CRC | Data changed | Call function again
 | 3 | ERR\_INVALID\_STATE | Application state is not suitable | ECR state is not support called function. For example: You cannot call PrintItem function in payment state, or you cannot call VoidReceipt if payment start.
