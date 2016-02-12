@@ -467,6 +467,13 @@ Return value:
     <ErrCode>|<Status>|<LogoLine>
 Note: 5th index of logo line has to be VKN(Customer tax registration No)
 
+Errors : 
+
+| [_Error Code_](#23-error-codes) | Title |
+| --- | --- | 
+| 93 | ERR_HAS_RECEIPT |
+| 111 | ERR_LINE_LEN |
+
 
 ####3.1.2. string GetLogo (int index)
 
@@ -475,8 +482,8 @@ Gets logo on FPU
 Parameters:
 
 | _name_ | description | type
-| --- | --- | -- |
-| _index | logo index | (0-5)
+| --- | --- | ---
+| index | logo index. | Int(0-5) 
 
 Return value:
 
@@ -497,6 +504,14 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>|<VATRate>
+
+Errors : 
+
+| [_Error Code_](#23-error-codes) | Title 
+| --- | --- | 
+| 92 | ERR_HAS_SALE |
+| 112 | ERR_INVALID_VATRATE |
+
 ####3.1.4. string GetVATRate (int index, decimal vatRate)
 
 Gets VAT rates.
@@ -517,8 +532,8 @@ Sets department. Department known as "Section" some platform. ECR doesn't allow 
  
 Parameters:  
 
-| _name_ | description | type
-| --- | --- | ---
+| _name_ | description | type |
+| --- | --- | --- |
 | _id_ | department id number | Int(1-8)
 | _name_ | department name | String(20)
 | _vatId_ | department vat id | Int(1-8)
@@ -529,19 +544,33 @@ Return value:
 
     <ErrCode>|<Status>|<Name>|<VatId>|<Price>|<Weighable>
 
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------|---------------------------|
+|    71     |    ERR_VAT_NOT_DEFINED    |
+|    92     |    ERR_HAS_SALE           |
+|    113    |    ERR_INVALID_DEPTNO     |
+|    115    |    ERR_INVALID_NAME       |
+
 ####3.1.6. string GetDepartment (int  deptId)
 
 Gets department info in given id  
 
 Parameters:  
 
-| _name_ | description | type
+| _name_ | description | type |
 | --- | --- | --- |
 | _deptId_ | Department id to be receive from ECR | Int(1-8)
 
 Return value:
 
     <ErrCode>|<Status>|<Name>|<VatId>|<Price>|<Weighable>
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------|---------------------------|
+|    113    |    ERR_INVALID_DEPTNO     |
 
 ####3.1.7. string SetCreditInfo (int id, string name)
 
@@ -549,7 +578,7 @@ Sets credit info. This payment generally uses if you payment taken from EFT-POS 
 
 Parameters:
 
-| _name_ | description | type
+| _name_ | description | type |
 | --- | --- | --- |
 | _id_ | credit id number | FP300,FT202: Int(0-7),  Vx675: Int(0-3)
 | _name_ | credit name | String(15)
@@ -557,6 +586,12 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|------------------------|
+|    92           |    ERR_HAS_SALE        |
+|    115          |    ERR_INVALID_NAME    |
 
 ####3.1.8. string GetCreditInfo(int id)
 
@@ -591,6 +626,14 @@ Return value:
 
 Note:  Only FP300 model ECR allows to payment by foreign currency.
 
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|--------------------------|
+|    92           |    ERR_HAS_SALE          |
+|    115          |    ERR_INVALID_NAME      |
+|    120          |    ERR_INVALID_AMOUNT    |
+
 ####3.1.10. string GetCurrencyInfo(int id)
 
  Gets currency info in given id
@@ -622,6 +665,12 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>|<MainCategoryName>
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|------------------------|
+|    93           |    ERR_HAS_RECEIPT     |
+|    115          |    ERR_INVALID_NAME    |
 
 Note: This property is not necessary for sales. 
 
@@ -657,6 +706,12 @@ Return value:
 
     <ErrCode>|<Status>|<SubCatName>|<MainCatId>
     
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|------------------------|
+|    93           |    ERR_HAS_RECEIPT     |
+|    115          |    ERR_INVALID_NAME    |
 
 Note: This property is not necessary for sales. 
 
@@ -692,6 +747,12 @@ Return value:
 
     <ErrCode>|<Status>|<CashierName>
 
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|------------------------|
+|    115          |    ERR_INVALID_NAME    |
+
 ####3.1.16. string GetCashier (int  cashierId)
 
 Gets cashierinfo in given id
@@ -726,6 +787,17 @@ Return value:
 
     <ErrCode>|<Status>
 
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|-------------------------------|
+|    72           |    ERR_SECTION_NOT_DEFINED    |
+|    92           |    ERR_HAS_SALE               |
+|    113          |    ERR_INVALID_DEPTNO         |
+|    114          |    ERR_INVALID_PLUNO          |
+|    115          |    ERR_INVALID_NAME           |
+|    116          |    ERR_INVALID_BARCODE        |
+
 ####3.1.18.string GetProduct(int pluNo)
 
 Gets product in given plu number
@@ -733,14 +805,18 @@ Gets product in given plu number
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _pluNo_ | product PLU number, id  | Int(1-200000)
 
 Return value:
 
-    <ErrCode>|<Status>|<DepartmentName>|<DepartmentId>|<Price>|<Weighable>|
+    <ErrCode>|<Status>|<DepartmentName>|<DepartmentId>|<Price>|<Weighable>|<Barcode>|<SubCategoryId>
 
-<Barcode>|<SubCategoryId>
+Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|-------------------------------|
+|    114          |    ERR_INVALID_PLUNO          |
 
 ####3.1.19.string LoadGraphicLogo (System.Drawing.Image imageObject)
 
@@ -748,13 +824,19 @@ Loads graphical logo
 
 Parameters:
 
-| _name_ | description | type
+| _name_ | description | type |
 | --- | --- | --- |
-| _imageObject_ | image object to load | Monochrome bitmap(Width:570px, Height:120px)
+| _imageObject_ | image object to load | Monochrome bitmap(Width:570px, Height:120px) |
 
 Return value:
 
     <ErrCode>|<Status>
+ 
+ Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|-------------------------------|
+|      6          |    ERR_OPERATION_FAILED       |
 
 ####3.1.20.string SaveProgramOptions (int  progName, string  progValue)
 
@@ -762,14 +844,20 @@ Saves program option value
 
 Parameters:
 
-| _name_ | description | type
-| --- | --- |
+| _name_ | description | type |
+| --- | --- | --- |
 | _progName_ | ECR options |enum number having the following meanings: <br>0 : Cutter<br>1: Pay with EFT<br>2 : Receipt Limit<br>3 : Graphic Logo<br>4 : Receipt Barcode 
 | _progValue_ | program value | Int
 
 Return value:
 
     <ErrCode>|<Status>|<ProgramOptionValue>
+
+ Errors:
+
+| [_Error Code_](#23-error-codes) | Title |
+|-----------------|-------------------------------|
+|      117        |    ERR_INVALID_OPTION         |
 
 ####3.1.21.string GetProgramOptions (int  progName)
 
