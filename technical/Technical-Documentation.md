@@ -959,32 +959,54 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _PLUno_ | The PLU number of  item |
-| _quantity_ |  Item's quantity |
-| _amount_ | The amount of  item |
-| _name_ | The name of  item |
-| _deptId_ | The department id of  item  |
-| _weighable_ | Item is weighable or not |
+| _PLUno_ | The PLU number of  item | Int (1-200000)
+| _quantity_ |  Item's quantity | Decimal(999,99)
+| _amount_ | The amount of  item, optional | Decimal(999999,99) 
+| _name_ | The name of  item, optional | String(20)
+| _deptId_ | The department id of  item, optional  | Int(1-8)
+| _weighable_ | Item is weighable or not, optional| Int(0-1)
 
 Return value:
 
     <ErrCode>|<Status>|<SubTotal>
 
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                         |
+|-----------------------------------|-------------------------------|
+|    3                              |    ERR_INVALID_STATE          |
+|    51                             |    ERR_RCPT_TOTAL_LIMIT       |
+|    52                             |    ERR_RCPT_SALE_COUNT        |
+|    53                             |    ERR_INVALID_SALE           |
+|    59                             |    ERR_DAILY_PLU_LIMIT        |
+|    72                             |    ERR_SECTION_NOT_DEFINED    |
+
 ####3.2.4. string PrintAdjustment (int adjustmentType, decimal amount, int percentage)
 
-Prints adjustment
+Apply adjustment to last item and print adjusted value. Last item can be Sale item or Subtotal.
+If last item is sale item, apply adjusment only last sale item. If last item is subtotal, apply adjusment all sold items. 
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| adjustmentType | enum number having the following meaning:0 : Fee1 : Percent Fee2 : Discount3: Percent Discount |
-| amount | amount of adjustment |
-| percentage | percentage value if adjustment type is 1 or 3 |
+| adjustmentType | adjustment type | 0 : Fee<br>1 : Percent Fee<br>2 : Discount<br>3: Percent Discount |
+| amount | amount of adjustment if adjustment type is 0 or 2| Decimal(999999,98)
+| percentage | percentage value if adjustment type is 1 or 3 | Int(1-99)
 
 Return value:
 
     <ErrCode>|<Status>|<SubTotal>
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                       |
+|-----------------------------------|-----------------------------|
+|    3                              |    ERR_INVALID_STATE        |
+|    56                             |    ERR_INVALID_ADJ          |
+|    52                             |    ERR_RCPT_SALE_COUNT      |
+|    51                             |    ERR_RCPT_TOTAL_LIMIT     |
+|    96                             |    ERR_DAILY_TOTAL_LIMIT    |
 
 ####3.2.5. string Correction ()
 
@@ -994,6 +1016,14 @@ Parameters:Return value:
 
     <ErrCode>|<Status>|<SubTotal>
     
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                     |
+|-----------------------------------|---------------------------|
+|    3                              |    ERR_INVALID_STATE      |
+|    52                             |    ERR_RCPT_SALE_COUNT    |
+|    55                             |    ERR_INVALID_CORR       |
+
 ####3.2.6. string VoidItem(int PLUNo, decimal quantity)
 
 Voids a sold item on document
@@ -1001,16 +1031,22 @@ Voids a sold item on document
 Parameters:
 | _name_ | description | type
 | --- | --- | --- |
-| PLUNo | PLU number of fiscal item |
-| quantity | quantity of fiscal item |
+| PLUNo | PLU number of fiscal item | Int(1-200000)
+| quantity | quantity of fiscal item | Decimal(999,99)
 
 Return value:
 
     <ErrCode>|<Status>|<SubTotal>
 
-####3.2.7. string PrintSubtotal ()
+####3.2.7. string PrintSubtotal (bool hardcopy)
 
-Prints subtotal
+Prints or gets subtotal of current document.
+
+
+Parameters:
+| _name_ | description | type
+| --- | --- | --- |
+| harcopy | prints subtotal or not | boolean(true: prints subtotal otherwise not)
 
 Return value:
 
@@ -1019,7 +1055,6 @@ Return value:
 ####3.2.8. string PrintPayment (int paymentType, int index, decimal paidTotal)
 
 Prints payment info. If FPU has EFT-POS connection, EFT payment can be triggered by paymentType=1, index=1
-<!-- todo: Minimal de olsa ilk versiyondan EFT-POS akışına destek verelim. GMP3’u inceleyip gerekenleri eklemek lazım -->
 
 Parameters:
 
