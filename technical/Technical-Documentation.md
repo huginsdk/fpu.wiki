@@ -882,33 +882,65 @@ Starts fiscal receipt.
 Return value:
 
     <ErrCode>|<Status>|<ReceiptNo>
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                      |
+|-----------------------------------|----------------------------|
+|    3                              |    ERR_INVALID_STATE       |
+|    20                             |    ERR_FM_CLOSED           |
+|    91                             |    ERR_CASHIER_AUTH        |
+|    38                             |    ERR_EJ_FULL             |
+|    95                             |    ERR_DAILY_RCPT_COUNT    |
 
 ####3.2.2. string PrintDocumentHeader (string tckn_vkn, decimal amount, int docType)
 
-Starts info receipt.
+Starts info receipt. 
+
+Info receipts prints on ECR for the following reason,
+
+Sales application can not get peyment directly over EFT-POS. If Info receipt which prepared sales application has EFT payment, sales application starts the info receipt for taking EFT Payment over ECR. 
+ 
+Vendors need info receipts for following reasons, 
+
+ 1. If Receipt subtotal exceeds the receipt limit, Invoice, E-Invoice and E-Archive. Current receipt limit is 900,00TL in Turkey. 
+ 2. If invoice for the company and company subject to e-Invoice, cashier have to start e-Invoice.
+ 3. Customers may want to e-Archive instead of Invoice.
+ 4. If Customers want to pay by food payment card, cashier has to start Food Receipt.  This document doesnot includes VAT. Food payment cards pass only food restaurant.
+ 5. Oto parks have to start park ticekt. 
+ 6. If customer wants to pay goods price before shop it(to reserve it), cashier prepare Advenced payment document.
 
 DocType:
-         1 : Fatura
-         2 : E-Fatura
-         3 : E-Arşiv
-         4 : Yemek Fişi
-         5 : Otopark
-         6 : Avans
+ 1. Invoice : Sales application prepares also invoice document paper. 
+ 2. E-Invoce : Electronic Invoice prepared for commercial company
+ 3. E-Archive :  Electronic Document for customer non-commercial.
+ 4. Food Receipt : For get payment by food payment card.
+ 5. Park Ticket : Uses otopark.
+ 6. Advanced Payment : Customer pay goods price to reserve it.
 
 NOTE: TCKN no must be 11 digits, VKN no must be 10 digits
 
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
-| _tckn_vkn_ | Customer TCKN or VKN no |
-| _amount_ | Info receipt amount |
-| _docType_ | document type ID|
+| --- | --- | --- |
+| _tckn_vkn_ | Customer TCKN or VKN no (It is necessary if document type 1,2,3 , other documents don't require)| String(11)
+| _amount_ | Info receipt amount (It is necessary if document type 4,5,6 , other documents don't require)| Decimal(999.999,99)
+| _docType_ | document type ID| Int(1-6)
 
 Return value:
 
     <ErrCode>|<Status>|<DocumentNo> 
- 
+
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                      |
+|-----------------------------------|----------------------------|
+|    3                              |    ERR_INVALID_STATE       |
+|    20                             |    ERR_FM_CLOSED           |
+|    91                             |    ERR_CASHIER_AUTH        |
+|    38                             |    ERR_EJ_FULL             |
+|    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
 ####3.2.3. string PrintItem (int PLUNo, decimal quantity, decimal amount, string name, int deptId, int weighable)
 
@@ -926,7 +958,7 @@ NOTE: "deptId", "amount", "name", "weighable" parameters are not neccessary whil
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _PLUno_ | The PLU number of  item |
 | _quantity_ |  Item's quantity |
 | _amount_ | The amount of  item |
@@ -945,7 +977,7 @@ Prints adjustment
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | adjustmentType | enum number having the following meaning:0 : Fee1 : Percent Fee2 : Discount3: Percent Discount |
 | amount | amount of adjustment |
 | percentage | percentage value if adjustment type is 1 or 3 |
@@ -968,7 +1000,7 @@ Voids a sold item on document
 
 Parameters:
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | PLUNo | PLU number of fiscal item |
 | quantity | quantity of fiscal item |
 
@@ -992,7 +1024,7 @@ Prints payment info. If FPU has EFT-POS connection, EFT payment can be triggered
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _paymentType_ | enum number having the following meanings:0 : Cash1 : Credit 2 : Check3 : Foreign Currency |
 | _index_ | payment index |
 | _paidTotal_ | payment amount |
@@ -1008,7 +1040,7 @@ Closes receipt
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _slipCopy_ | prints slip copy |
 
 Return value:
@@ -1030,7 +1062,7 @@ Prints barcode
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _barcode_ | barcode to print |
 
 Return value:
@@ -1044,7 +1076,7 @@ Prints remark line
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _line_ | line to print |
 
 Return value:
@@ -1092,7 +1124,7 @@ class Adjustment
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _jsonStr_ | json object string |
 
 Return value:
@@ -1107,7 +1139,7 @@ Prints X report. X report includes all Z report contents but X report is not fis
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _copy_ | printer target copy count |
 
 Return value:
@@ -1121,7 +1153,7 @@ Prints X report between given plu range
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _firstPlu_ | First PLU number |
 | _lastPlu_ | Last PLU number |
 | _copy_ | printer target copy count |
@@ -1137,7 +1169,7 @@ Prints Z report. Z report is a typical end-of-day report containing all balances
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _copy_ | printer target copy count |
 
 Return value:
@@ -1151,7 +1183,7 @@ Prints periodic report. Report contains payment informations between two dates.
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _firstDay_ | first day value |
 | _lastDay_ | last day value |
 | _copy_ | printer target |
@@ -1168,7 +1200,7 @@ Prints periodic report. Periodic report contains one or more Z report informatio
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _firstZ_ | First Z id of range |
 | _lastZ_ | Last Z id of range |
 | _copy_ | printer target |
@@ -1185,7 +1217,7 @@ Prints periodic reports daily
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _day_ | Reporting date |
 | _copy_ | printer target |
 
@@ -1200,7 +1232,7 @@ Prints periodic reports between two dates
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _startTime_ | Starting date |
 | _endTime_ | End date |
 | _copy_ | printer target |
@@ -1216,7 +1248,7 @@ Prints periodic reports between two z numbers
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _ZStartId_ | First Z number where the reports starts |
 | _docStartId_ | First document id where the report starts |
 | _ZEndId_ | Last Z number where the reports ends |
@@ -1245,7 +1277,7 @@ Signs in cashier
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _id_ | cashier id to be sign in |
 | _password_ | cashier password have to be formed numeric characters and maximum length must be 5 |
 
@@ -1270,7 +1302,7 @@ Checks cashier is valid or not
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _id_ | cashier id to be check |
 | _password_ | cashier password to be check |
 
@@ -1286,7 +1318,7 @@ Makes inflow cash to cash register
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _amount_ | value of cash amount |
 
 Return value:
@@ -1300,7 +1332,7 @@ Makes outflow cash from cash register
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _amount_ | value of cash amount |
 
 Return value:
@@ -1324,7 +1356,7 @@ DeviceInfo class is accessible on Hugin.Common DLL class library.
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _connObj_ | connection object on your side |
 | _serverInfo_ | server device info object |
 
@@ -1349,7 +1381,7 @@ Gets information about last printed document.
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _lastZ_ | Gets last Z Report Info otherwise last receipt info returns |
 
 Return value:
@@ -1405,7 +1437,7 @@ Writes comment lines to non-fiscal receipt
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
+| --- | --- | --- |
 | _lines_ | lines to write as string array |
 
 Return value:
