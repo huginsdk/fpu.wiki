@@ -82,7 +82,7 @@ Change Logo Lines:
 - Exit service mode
 
 
-**Example - Selling an item**
+##2.1.Example - Selling an item
 
 Creating TCP/IP or Serial Port connection to FPU on client side:
 
@@ -254,7 +254,7 @@ Closing sale document:
 CPResponse response = new CPResponse(bridge.Printer.CloseReceipt());
 ```
 
-**Getting report content whiler printing report**
+##2.2.Getting report content while printing report
 
 CompactPrinter send report lines to your application while printing a report at the same time. There is a event handler mechanism named "OnReportLineHandler"  for applying this.
 
@@ -307,7 +307,7 @@ txtResult.ScrollToCaret();
 ```
 
 
-**Error Codes:**
+##2.3.Error Codes
 
 | **Error Code** | **Enum** | **Definition** | **Detail**
 | --- | --- | --- |
@@ -410,7 +410,7 @@ txtResult.ScrollToCaret();
 
 Note: If error code is 0, operation is successful
 
-**Status Codes:**
+##2.4.Status Codes
 
 | **Status Code** | **Enum** | **Definition** | **Allowed Functions**
 | --- | --- | --- | --- |
@@ -432,7 +432,7 @@ Note: If error code is 0, operation is successful
 
 ##3. Function Descriptions
 
-###3.1.Programming  
+### 3.1.Programming  
 
 Customer has to set some settings to start selling. To change settings authorized cashier must be logging in. Authorized cashier id is 9. Other cashier only get settings but cannot set. Primary settings are listed below,
 1- Logo
@@ -441,6 +441,15 @@ Customer has to set some settings to start selling. To change settings authorize
 4- PLU
 
 Other settings are important as well as listed above, but not oppose to selling.
+
+Common error codes in Programming,
+
+| [_Error Code_](#23-error-codes) | Title 
+| --- | --- | 
+| 3	| ERR_INVALID_STATE	| 
+| 5 | ERR_INVALID_PRM | 
+| 91 | ERR_CASHIER_AUTH | 
+
 
 ####3.1.1. string SetLogo (int index, string line)
 
