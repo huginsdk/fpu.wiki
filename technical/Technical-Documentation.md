@@ -412,203 +412,263 @@ Note: If error code is 0, operation is successful
 
 **Status Codes:**
 
-| **Status Code** | **Enum** | **Definition** |
-| --- | --- | --- |
-| 1 | ST\_IDLE | ECR has no sale |
-| 2 | ST\_SELLING | On selling (Ex: cannot get report) |
-| 3 | ST\_SUBTOTAL |  Subtotal calculated. |
-| 4 | ST\_PAYMENT | Waiting for payment (ex: cannot sell) |
-| 5 | ST\_OPEN\_SALE | Receipt have to close. Payment is done. |
-| 6 | ST\_INFO\_RCPT | On receiving info receipt |
-| 7 | ST\_CUSTOM\_RCPT | On custom receipt mdoe |
-| 8 | ST\_IN\_SERVICE | In service menu |
-| 9 | ST\_SRV\_REQUIRED | Service required |
-| 10 | ST\_LOGIN | Cashier login has not been done. |
-| 11 | ST\_NONFISCAL | ECR is not fiscal (Ex. EJ reports cannot get) |
-| 12 | ST\_ON\_PWR\_RCOVR | there is a document which waiting for void |
-| 13 | ST\_INVOICE | On invoice |
-| 14 | ST\_CONFIRM\_REQUIRED | ECR waiting for confirm |
+| **Status Code** | **Enum** | **Definition** | **Allowed Functions**
+| --- | --- | --- | --- |
+| 1 | ST\_IDLE | ECR has no sale | New document, Take report, Cash In-Out, Programming, Service operations, Cashier In-Out
+| 2 | ST\_SELLING | On selling (Ex: cannot get report) | Selling, Adjustment, Void Item, Void Receipt, Payment.
+| 3 | ST\_SUBTOTAL |  Subtotal calculated. | Subtotal Adjustment, Void Receipt, Payment
+| 4 | ST\_PAYMENT | Waiting for payment (ex: cannot sell) | Payment, Void Payment
+| 5 | ST\_OPEN\_SALE | Receipt have to close. Payment is done. | Print remark line(s), Close Receipt
+| 6 | ST\_INFO\_RCPT | On receiving info receipt | Print remark line(s), Close non-fiscal document.
+| 7 | ST\_CUSTOM\_RCPT | On custom receipt mdoe | Print remark line(s), Close non-fiscal document.
+| 8 | ST\_IN\_SERVICE | In service menu | Service operations, Exit Service
+| 9 | ST\_SRV\_REQUIRED | Service required | Service entry
+| 10 | ST\_LOGIN | Cashier login has not been done. | Cashier login
+| 11 | ST\_NONFISCAL | ECR is not fiscal (Ex. EJ reports cannot get) | Non-fiscal document, Non-fiscal reports, Programming
+| 12 | ST\_ON\_PWR\_RCOVR | there is a document which waiting for void | Void Receipt
+| 13 | ST\_INVOICE | On invoice | Selling, Payment, Void Receipt
+| 14 | ST\_CONFIRM\_REQUIRED | ECR waiting for confirm | ClearError()
 
 
 ##3. Function Descriptions
 
 ###3.1.Programming  
-#####3.1.1. string SetDepartment (int id, string name, int vatId, decimal price, int weighable)  
 
-Sets department  
+Customer has to set some settings to start selling. To change settings authorized cashier must be logging in. Authorized cashier id is 9. Other cashier only get settings but cannot set. Primary settings are listed below,
+1- Logo
+2- VAT
+3- Department
+4- PLU
+
+Other settings are important as well as listed above, but not oppose to selling.
+
+####3.1.1. string SetLogo (int index, string line)
+
+Sets logo on FPU
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | ---
+| _index | logo index. | Int(0-5) 
+| _line | logo line | String(For FT202,Vx675 models max length is 32, FP300 model ECR allows 48 characters)
+
+Return value:
+
+    <ErrCode>|<Status>|<LogoLine>
+Note: Last index have to be VKN(Customer tax registration No)
+
+####3.1.2. string SetVATRate (int index, decimal vatRate)
+
+Sets VAT rates.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | ---
+| _index | VAT index. | Int(1-8) 
+| _vatRate | VAT value | decimal(0-99)
+
+Return value:
+
+    <ErrCode>|<Status>|<VATRate>
+
+#####3.1.3. string SetDepartment (int id, string name, int vatId, decimal price, int weighable)  
+
+Sets department. Department known as "Section" some platform. ECR doesn't allow to sales directly on VAT. Each VAT rates connect to Department. One to one or many to one releations can be. For example, Three department can related with same VAT rate. ECR also doesn't allow directly department sales if sales is making on PC. PC mode allow only PLU sales. Each PLU connects to one department. Differeny PLUs can be connect same department.
  
 Parameters:  
 
-| _name_ | description |
-| --- | --- |
-| _id_ | department id number |
-| _name_ | department name |
-| _vatId_ | department vat id |
-| _price_ | price |
-| _weighable_ | weighable or not |
+| _name_ | description | type
+| --- | --- | ---
+| _id_ | department id number | Int(1-8)
+| _name_ | department name | String(20)
+| _vatId_ | department vat id | Int(1-8)
+| _price_ | price | Decimal Max(999.999,99)
+| _weighable_ | weighable or not | Int (0 -> imponderable, 1 -> weighable)
 
 Return value:
 
     <ErrCode>|<Status>|<Name>|<VatId>|<Price>|<Weighable>
 
-####3.1.2. string GetDepartment (int  deptId)
+####3.1.4. string GetDepartment (int  deptId)
 
 Gets department info in given id  
 
 Parameters:  
 
-| _name_ | description |
-| --- | --- |
-| _deptId_ | Department id to be receive from ECR |
+| _name_ | description | type
+| --- | --- | --- |
+| _deptId_ | Department id to be receive from ECR | Int(1-8)
 
 Return value:
 
     <ErrCode>|<Status>|<Name>|<VatId>|<Price>|<Weighable>
 
-####3.1.3. string SetCreditInfo (int id, string name)
+####3.1.5. string SetCreditInfo (int id, string name)
 
-Sets credit info
+Sets credit info. This payment generally uses if you payment taken from EFT-POS which is not connected with ECR.
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _id_ | credit id number |
-| _name_ | credit name |
+| _name_ | description | type
+| --- | --- | --- |
+| _id_ | credit id number | FP300,FT202: Int(0-7),  Vx675: Int(0-3)
+| _name_ | credit name | String(15)
 
 Return value:
 
     <ErrCode>|<Status>
 
-####3.1.4. string GetCreditInfo(int id)
+####3.1.6. string GetCreditInfo(int id)
 
  Gets credit info in given id
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _id_ | credit id number |
+| _name_ | description | type
+| --- | --- | --- |
+| _id_ | credit id number | FP300,FT202: Int(0-7),  Vx675: Int(0-3)
 
 
 Return value:
 
     <ErrCode>|<Status>|<CreditName>
 
-####3.1.5. string SetCurrencyInfo (int id, string name, decimal exchangeRate)
+####3.1.7. string SetCurrencyInfo (int id, string name, decimal exchangeRate)
 
-Sets currency info
+Sets currency info.
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _id_ | foreign currency id number |
-| _name_ | foreign currency name |
-| _exchangeRate_ | exchange rate |
+| _name_ | description | type
+| --- | --- | --- |
+| _id_ | foreign currency id number | Int(0-3)
+| _name_ | foreign currency name | String(15)
+| _exchangeRate_ | exchange rate | Decimal(999.999,99)
 
 Return value:
 
     <ErrCode>|<Status>|<CurrencyName>|<CurrencyExcRate>
 
-####3.1.6. string GetCurrencyInfo(int id)
+Note:  Only FP300 model ECR allows to payment by foreign currency.
+
+####3.1.8. string GetCurrencyInfo(int id)
 
  Gets currency info in given id
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _id_ | foreign currency id number |
+| _name_ | description | type
+| --- | --- | --- |
+| _id_ | foreign currency id number | Int(0-3)
 
 Return value:
 
     <ErrCode>|<Status>|<CurrencyName>|<CurrencyExcRate>
 
 
+Note:  Only FP300 model ECR allows to payment by foreign currency.
 
-####3.1.7. string SetMainCategory (int id, string name)
+####3.1.9. string SetMainCategory (int id, string name)
 
-Sets main category
+Sets main category. Main group info of products. 
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _id_ | category id |
-| _name_ | category name |
+| _name_ | description | type
+| --- | --- | --- |
+| _id_ | category id | Int(1-50)
+| _name_ | category name | String(20)
 
 Return value:
 
     <ErrCode>|<Status>|<MainCategoryName>
 
-####3.1.8. string GetMainCategory (int  mainCatId)
+Note: This property is not necessary for sales. 
 
-Gets main category info in given id
+####3.1.10. string GetMainCategory (int  mainCatId)
+
+Gets main category info in given id. Main group info of products. 
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _mainCatId_ | Main category id number |
+| _name_ | description | type
+| --- | --- | --- |
+| _mainCatId_ | Main category id number | Int(1-50)
 
 Return value:
 
     <ErrCode>|<Status>|<MainCatId>|<MainCategoryName>
 
-####3.1.9. string SetSubCategory (int id, string name, int mainCatId)
+Note: This property is not necessary for sales. 
 
-Sets sub category
+####3.1.11. string SetSubCategory (int id, string name, int mainCatId)
+
+Sets sub category. Sub group info of products. Each sub category related with one main category.
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _id_ | category id |
-| _name_ | category name |
-| _mainCatId_ | main category id |
+| _name_ | description | type
+| --- | --- | --- |
+| _id_ | category id | Int(1-250)
+| _name_ | category name | String(20)
+| _mainCatId_ | main category id | Int(1-50)
 
 Return value:
 
     <ErrCode>|<Status>|<SubCatName>|<MainCatId>
+    
 
-####3.1.10. string GetSubCategory (int  subCatId)
+Note: This property is not necessary for sales. 
 
-Gets sub category info in given id as json format
+####3.1.12. string GetSubCategory (int  subCatId)
+
+Gets sub category info in given id. Sub group info of products. Each sub category related with one main category.
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _subCatId_ | Sub-Category id number |
+| _name_ | description | type
+| --- | --- | --- |
+| _subCatId_ | Sub-Category id number | Int(1-250)
 
 Return value:
 
     <ErrCode>|<Status>|<Id>|<Name>|<MainCategoryId>
 
-####3.1.11. string SaveCashier (int cashierId, string cashierName, string cashierPass)
+Note: This property is not necessary for sales. 
 
-Saves cashier
+####3.1.13. string SaveCashier (int cashierId, string cashierName, string cashierPass)
+
+Saves cashier.
 
 Parameters:
 
-| _name_ | description |
-| --- | --- |
-| _cashierId_ | cashier id number |
-| _cashierName_ | cashier name |
-| _cashierPass_ | cashier password |
+| _name_ | description | type
+| --- | --- | --- |
+| _cashierId_ | cashier id number | Int(1-9)
+| _cashierName_ | cashier name | String(15)
+| _cashierPass_ | cashier password | String(6)
 
 Return value:
 
     <ErrCode>|<Status>|<CashierName>
+    
+Default Cashier:
 
-####3.1.12. string GetCashier (int  cashierId)
+| _name_ | description | type
+| --- | --- | --- |
+| _cashierId_ | cashier id number | Int(1-9)
+| _cashierName_ | cashier name | String(15)
+| _cashierPass_ | cashier password | String(6)
+
+####3.1.14. string GetCashier (int  cashierId)
 
 Gets cashierinfo in given id
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _cashierId_ | cashier id number to get |
 
@@ -616,13 +676,13 @@ Return value:
 
     <ErrCode>|<Status>|<CashierName>
 
-####3.1.13. string SignInCashier (int  id, string  password)
+####3.1.15. string SignInCashier (int  id, string  password)
 
 Signs in cashier
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _id_ | cashier id to be sign in |
 | _password_ | cashier password have to be formed numeric characters and maximum length must be 5 |
@@ -631,13 +691,13 @@ Return value:
 
     <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|NULL|<AuthorizationLvl>
 
-####3.1.14. string CheckCashierIsValid (int  id, string  password)
+####3.1.16. string CheckCashierIsValid (int  id, string  password)
 
 Checks cashier is valid or not
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _id_ | cashier id to be check |
 | _password_ | cashier password to be check |
@@ -646,13 +706,13 @@ Return value:
 
     <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|<IncorrectLoginCount>| <AuthorizationLvl>
 
-####3.1.15. string GetLogo (int index)
+####3.1.17. string GetLogo (int index)
 
 Gets logo on FPU
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _index | logo index |
 
@@ -660,7 +720,7 @@ Return value:
 
     <ErrCode>|<Status>|<LogoLine>
 
-####3.1.16. System.DateTime GetDateTime ()
+####3.1.18. System.DateTime GetDateTime ()
 
 Gets printer date time to set date-time, printer must be in service mode
 
@@ -668,7 +728,7 @@ Return value:
 
 printer date-time
 
-####3.1.17. string GetVATRate (int index)
+####3.1.19. string GetVATRate (int index)
 
 Gets VAT rates
 
@@ -676,13 +736,13 @@ Return value:
 
     <ErrCode>|<Status>|<VATRate>
 
-####3.1.18. string SaveProduct (int pluNo, string productName, int deptId, decimal price, int weighable, string barcode, int subCatId)
+####3.1.20. string SaveProduct (int pluNo, string productName, int deptId, decimal price, int weighable, string barcode, int subCatId)
 
 Saves product in ECR
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _pluNo_ | product id number |
 | _productName_ | product name |
@@ -696,13 +756,13 @@ Return value:
 
     <ErrCode>|<Status>
 
-####3.1.19.string GetProduct(int pluNo)
+####3.1.21.string GetProduct(int pluNo)
 
 Gets product in given plu number
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _pluNo_ | product PLU number, id |
 
@@ -712,13 +772,13 @@ Return value:
 
 <Barcode>|<SubCategoryId>
 
-####3.1.20.string SaveGMPConnectionInfo (string  ip, int  port)
+####3.1.22.string SaveGMPConnectionInfo (string  ip, int  port)
 
 Sets ip and port info to connect to GMP
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _ip_ | ip value to GMP connection |
 | _port_ | port value to GMP connection |
@@ -727,13 +787,13 @@ Return value:
 
     <ErrCode>|<Status>
 
-####3.1.21.string LoadGraphicLogo (System.Drawing.Image imageObject)
+####3.1.23.string LoadGraphicLogo (System.Drawing.Image imageObject)
 
 Loads graphical logo
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _imageObject_ | image object to load |
 
@@ -741,13 +801,13 @@ Return value:
 
     <ErrCode>|<Status>
 
-####3.1.22.string GetProgramOptions (int  progName)
+####3.1.24.string GetProgramOptions (int  progName)
 
 Gets program option value
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _progName_ | enum number having the following meanings:0 : Cutter1: Pay with EFT2 : Receipt Limit3 : Graphic Logo4 : Receipt Barcode |
 
@@ -755,13 +815,13 @@ Return value:
 
     <ErrCode>|<Status>|<ProgramOptionValue>
 
-####3.1.23.string SaveProgramOptions (int  progName, string  progValue)
+####3.1.25.string SaveProgramOptions (int  progName, string  progValue)
 
 Saves program option value
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _progName_ | enum number having the following meanings:0 : Cutter1: Pay with EFT2 : Receipt Limit3 : Graphic Logo4 : Receipt Barcode |
 | _progValue_ | program value |
@@ -796,7 +856,7 @@ NOTE: TCKN no must be 11 digits, VKN no must be 10 digits
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _tckn_vkn_ | Customer TCKN or VKN no |
 | _amount_ | Info receipt amount |
@@ -822,7 +882,7 @@ NOTE: "deptId", "amount", "name", "weighable" parameters are not neccessary whil
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _PLUno_ | The PLU number of  item |
 | _quantity_ |  Item's quantity |
@@ -841,7 +901,7 @@ Prints adjustment
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | adjustmentType | enum number having the following meaning:0 : Fee1 : Percent Fee2 : Discount3: Percent Discount |
 | amount | amount of adjustment |
@@ -864,7 +924,7 @@ Parameters:Return value:
 Voids a sold item on document
 
 Parameters:
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | PLUNo | PLU number of fiscal item |
 | quantity | quantity of fiscal item |
@@ -888,7 +948,7 @@ Prints payment info. If FPU has EFT-POS connection, EFT payment can be triggered
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _paymentType_ | enum number having the following meanings:0 : Cash1 : Credit 2 : Check3 : Foreign Currency |
 | _index_ | payment index |
@@ -904,7 +964,7 @@ Closes receipt
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _slipCopy_ | prints slip copy |
 
@@ -926,7 +986,7 @@ Prints barcode
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _barcode_ | barcode to print |
 
@@ -940,7 +1000,7 @@ Prints remark line
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _line_ | line to print |
 
@@ -957,13 +1017,13 @@ HUGIN JSON Sale Document Object:
 ```csharp
 class Adjustment
     {
-        public AdjustmentType Type = AdjustmentType.Discount;
+        public Adjustmenttype = AdjustmentType.Discount;
         public decimal Amount = 0m;
         public int percentage = 0;
     }
     class PaymentInfo
     {
-        public PaymentType Type = 0;
+        public Paymenttype = 0;
         public int Index = 0;
         public decimal PaidTotal = 0.00m;
     }
@@ -988,7 +1048,7 @@ class Adjustment
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _jsonStr_ | json object string |
 
@@ -1003,7 +1063,7 @@ Prints X report. X report includes all Z report contents but X report is not fis
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _copy_ | printer target copy count |
 
@@ -1017,7 +1077,7 @@ Prints X report between given plu range
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _firstPlu_ | First PLU number |
 | _lastPlu_ | Last PLU number |
@@ -1033,7 +1093,7 @@ Prints Z report. Z report is a typical end-of-day report containing all balances
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _copy_ | printer target copy count |
 
@@ -1047,7 +1107,7 @@ Prints periodic report. Report contains payment informations between two dates.
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _firstDay_ | first day value |
 | _lastDay_ | last day value |
@@ -1064,7 +1124,7 @@ Prints periodic report. Periodic report contains one or more Z report informatio
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _firstZ_ | First Z id of range |
 | _lastZ_ | Last Z id of range |
@@ -1081,7 +1141,7 @@ Prints periodic reports daily
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _day_ | Reporting date |
 | _copy_ | printer target |
@@ -1096,7 +1156,7 @@ Prints periodic reports between two dates
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _startTime_ | Starting date |
 | _endTime_ | End date |
@@ -1112,7 +1172,7 @@ Prints periodic reports between two z numbers
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _ZStartId_ | First Z number where the reports starts |
 | _docStartId_ | First document id where the report starts |
@@ -1140,7 +1200,7 @@ Makes inflow cash to cash register
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _amount_ | value of cash amount |
 
@@ -1154,7 +1214,7 @@ Makes outflow cash from cash register
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _amount_ | value of cash amount |
 
@@ -1178,7 +1238,7 @@ DeviceInfo class is accessible on Hugin.Common DLL class library.
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _connObj_ | connection object on your side |
 | _serverInfo_ | server device info object |
@@ -1203,7 +1263,7 @@ Gets information about last printed document.
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _lastZ_ | Gets last Z Report Info otherwise last receipt info returns |
 
@@ -1242,7 +1302,7 @@ Writes comment lines to non-fiscal receipt
 
 Parameters:
 
-| _name_ | description |
+| _name_ | description | type
 | --- | --- |
 | _lines_ | lines to write as string array |
 
