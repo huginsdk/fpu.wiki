@@ -456,9 +456,25 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>|<LogoLine>
-Note: Last index have to be VKN(Customer tax registration No)
+Note: 5th index of logo line has to be VKN(Customer tax registration No)
 
-####3.1.2. string SetVATRate (int index, decimal vatRate)
+
+####3.1.2. string GetLogo (int index)
+
+Gets logo on FPU
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | -- |
+| _index | logo index | (0-5)
+
+Return value:
+
+    <ErrCode>|<Status>|<LogoLine>
+
+
+####3.1.3. string SetVATRate (int index, decimal vatRate)
 
 Sets VAT rates.
 
@@ -472,8 +488,21 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>|<VATRate>
+####3.1.4. string GetVATRate (int index, decimal vatRate)
 
-#####3.1.3. string SetDepartment (int id, string name, int vatId, decimal price, int weighable)  
+Gets VAT rates.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | ---
+| _index | VAT index. | Int(1-8) 
+
+Return value:
+
+    <ErrCode>|<Status>|<VATRate>
+    
+####3.1.5. string SetDepartment (int id, string name, int vatId, decimal price, int weighable)  
 
 Sets department. Department known as "Section" some platform. ECR doesn't allow to sales directly on VAT. Each VAT rates connect to Department. One to one or many to one releations can be. For example, Three department can related with same VAT rate. ECR also doesn't allow directly department sales if sales is making on PC. PC mode allow only PLU sales. Each PLU connects to one department. Differeny PLUs can be connect same department.
  
@@ -491,7 +520,7 @@ Return value:
 
     <ErrCode>|<Status>|<Name>|<VatId>|<Price>|<Weighable>
 
-####3.1.4. string GetDepartment (int  deptId)
+####3.1.6. string GetDepartment (int  deptId)
 
 Gets department info in given id  
 
@@ -505,7 +534,7 @@ Return value:
 
     <ErrCode>|<Status>|<Name>|<VatId>|<Price>|<Weighable>
 
-####3.1.5. string SetCreditInfo (int id, string name)
+####3.1.7. string SetCreditInfo (int id, string name)
 
 Sets credit info. This payment generally uses if you payment taken from EFT-POS which is not connected with ECR.
 
@@ -520,7 +549,7 @@ Return value:
 
     <ErrCode>|<Status>
 
-####3.1.6. string GetCreditInfo(int id)
+####3.1.8. string GetCreditInfo(int id)
 
  Gets credit info in given id
 
@@ -535,7 +564,7 @@ Return value:
 
     <ErrCode>|<Status>|<CreditName>
 
-####3.1.7. string SetCurrencyInfo (int id, string name, decimal exchangeRate)
+####3.1.9. string SetCurrencyInfo (int id, string name, decimal exchangeRate)
 
 Sets currency info.
 
@@ -553,7 +582,7 @@ Return value:
 
 Note:  Only FP300 model ECR allows to payment by foreign currency.
 
-####3.1.8. string GetCurrencyInfo(int id)
+####3.1.10. string GetCurrencyInfo(int id)
 
  Gets currency info in given id
 
@@ -570,7 +599,7 @@ Return value:
 
 Note:  Only FP300 model ECR allows to payment by foreign currency.
 
-####3.1.9. string SetMainCategory (int id, string name)
+####3.1.11. string SetMainCategory (int id, string name)
 
 Sets main category. Main group info of products. 
 
@@ -587,7 +616,7 @@ Return value:
 
 Note: This property is not necessary for sales. 
 
-####3.1.10. string GetMainCategory (int  mainCatId)
+####3.1.12. string GetMainCategory (int  mainCatId)
 
 Gets main category info in given id. Main group info of products. 
 
@@ -603,7 +632,7 @@ Return value:
 
 Note: This property is not necessary for sales. 
 
-####3.1.11. string SetSubCategory (int id, string name, int mainCatId)
+####3.1.13. string SetSubCategory (int id, string name, int mainCatId)
 
 Sets sub category. Sub group info of products. Each sub category related with one main category.
 
@@ -622,7 +651,7 @@ Return value:
 
 Note: This property is not necessary for sales. 
 
-####3.1.12. string GetSubCategory (int  subCatId)
+####3.1.14. string GetSubCategory (int  subCatId)
 
 Gets sub category info in given id. Sub group info of products. Each sub category related with one main category.
 
@@ -638,7 +667,7 @@ Return value:
 
 Note: This property is not necessary for sales. 
 
-####3.1.13. string SaveCashier (int cashierId, string cashierName, string cashierPass)
+####3.1.15. string SaveCashier (int cashierId, string cashierName, string cashierPass)
 
 Saves cashier.
 
@@ -653,110 +682,42 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>|<CashierName>
-    
-Default Cashier:
 
-| _name_ | description | type
-| --- | --- | --- |
-| _cashierId_ | cashier id number | Int(1-9)
-| _cashierName_ | cashier name | String(15)
-| _cashierPass_ | cashier password | String(6)
-
-####3.1.14. string GetCashier (int  cashierId)
+####3.1.16. string GetCashier (int  cashierId)
 
 Gets cashierinfo in given id
 
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
-| _cashierId_ | cashier id number to get |
+| --- | --- | --- |
+| _cashierId_ | cashier id number to get | Int(1-9)
 
 Return value:
 
     <ErrCode>|<Status>|<CashierName>
 
-####3.1.15. string SignInCashier (int  id, string  password)
-
-Signs in cashier
-
-Parameters:
-
-| _name_ | description | type
-| --- | --- |
-| _id_ | cashier id to be sign in |
-| _password_ | cashier password have to be formed numeric characters and maximum length must be 5 |
-
-Return value:
-
-    <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|NULL|<AuthorizationLvl>
-
-####3.1.16. string CheckCashierIsValid (int  id, string  password)
-
-Checks cashier is valid or not
-
-Parameters:
-
-| _name_ | description | type
-| --- | --- |
-| _id_ | cashier id to be check |
-| _password_ | cashier password to be check |
-
-Return value:
-
-    <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|<IncorrectLoginCount>| <AuthorizationLvl>
-
-####3.1.17. string GetLogo (int index)
-
-Gets logo on FPU
-
-Parameters:
-
-| _name_ | description | type
-| --- | --- |
-| _index | logo index |
-
-Return value:
-
-    <ErrCode>|<Status>|<LogoLine>
-
-####3.1.18. System.DateTime GetDateTime ()
-
-Gets printer date time to set date-time, printer must be in service mode
-
-Return value:
-
-printer date-time
-
-####3.1.19. string GetVATRate (int index)
-
-Gets VAT rates
-
-Return value:
-
-    <ErrCode>|<Status>|<VATRate>
-
-####3.1.20. string SaveProduct (int pluNo, string productName, int deptId, decimal price, int weighable, string barcode, int subCatId)
+####3.1.17. string SaveProduct (int pluNo, string productName, int deptId, decimal price, int weighable, string barcode, int subCatId)
 
 Saves product in ECR
 
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
-| _pluNo_ | product id number |
-| _productName_ | product name |
-| _deptId_ | department id number |
-| _price_ | product price |
-| _weighable_ | weighable or not (1 or 0) |
-| _barcode_ | product barcode |
-| _subCatId_ | sub-category id number |
+| --- | --- | --- |
+| _pluNo_ | product id number. This number must be unique | Int(1-200000)
+| _productName_ | product name | String(20)
+| _deptId_ | department id number | Int(1-8)
+| _price_ | product price | Decimal(999.999,99)
+| _weighable_ | weighable or not (1 or 0) | 0,1
+| _barcode_ | product barcode | String(15)
+| _subCatId_ | sub-category id number | Int(1-250)
 
 Return value:
 
     <ErrCode>|<Status>
 
-####3.1.21.string GetProduct(int pluNo)
+####3.1.18.string GetProduct(int pluNo)
 
 Gets product in given plu number
 
@@ -764,7 +725,7 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- |
-| _pluNo_ | product PLU number, id |
+| _pluNo_ | product PLU number, id  | Int(1-200000)
 
 Return value:
 
@@ -772,50 +733,21 @@ Return value:
 
 <Barcode>|<SubCategoryId>
 
-####3.1.22.string SaveGMPConnectionInfo (string  ip, int  port)
-
-Sets ip and port info to connect to GMP
-
-Parameters:
-
-| _name_ | description | type
-| --- | --- |
-| _ip_ | ip value to GMP connection |
-| _port_ | port value to GMP connection |
-
-Return value:
-
-    <ErrCode>|<Status>
-
-####3.1.23.string LoadGraphicLogo (System.Drawing.Image imageObject)
+####3.1.19.string LoadGraphicLogo (System.Drawing.Image imageObject)
 
 Loads graphical logo
 
 Parameters:
 
 | _name_ | description | type
-| --- | --- |
-| _imageObject_ | image object to load |
+| --- | --- | --- |
+| _imageObject_ | image object to load | Monochrome bitmap(Width:570px, Height:120px)
 
 Return value:
 
     <ErrCode>|<Status>
 
-####3.1.24.string GetProgramOptions (int  progName)
-
-Gets program option value
-
-Parameters:
-
-| _name_ | description | type
-| --- | --- |
-| _progName_ | enum number having the following meanings:0 : Cutter1: Pay with EFT2 : Receipt Limit3 : Graphic Logo4 : Receipt Barcode |
-
-Return value:
-
-    <ErrCode>|<Status>|<ProgramOptionValue>
-
-####3.1.25.string SaveProgramOptions (int  progName, string  progValue)
+####3.1.20.string SaveProgramOptions (int  progName, string  progValue)
 
 Saves program option value
 
@@ -823,13 +755,27 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- |
-| _progName_ | enum number having the following meanings:0 : Cutter1: Pay with EFT2 : Receipt Limit3 : Graphic Logo4 : Receipt Barcode |
-| _progValue_ | program value |
+| _progName_ | ECR options |enum number having the following meanings: <br>0 : Cutter<br>1: Pay with EFT<br>2 : Receipt Limit<br>3 : Graphic Logo<br>4 : Receipt Barcode 
+| _progValue_ | program value | Int
 
 Return value:
 
     <ErrCode>|<Status>|<ProgramOptionValue>
 
+####3.1.21.string GetProgramOptions (int  progName)
+
+Gets program option value
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _progName_ | ECR options |enum number having the following meanings: <br>0 : Cutter<br>1: Pay with EFT<br>2 : Receipt Limit<br>3 : Graphic Logo<br>4 : Receipt Barcode 
+
+Return value:
+
+    <ErrCode>|<Status>|<ProgramOptionValue>
+    
 ###3. 2.Sale
 
 ####3.2.1. string PrintReceiptHeader()
@@ -1194,6 +1140,48 @@ Return value:
 
     <ErrCode>|<Status>|<Date>|<Time>
 
+
+####3.1.15. string SignInCashier (int  id, string  password)
+
+Signs in cashier
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- |
+| _id_ | cashier id to be sign in |
+| _password_ | cashier password have to be formed numeric characters and maximum length must be 5 |
+
+Return value:
+
+    <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|NULL|<AuthorizationLvl>
+    
+
+    
+Default Cashier:
+
+| id | password |authorized level | description
+| --- | --- | --- | --- |
+| 1,2,3,4,5 | 1234 | Sale | These cashiers can only sale.
+| 6,7,8, | 1357 | Sale, Z report | These cashiers can Sale and take Z report
+| 9 | 14710 | Sale, Z Report, Program | This cashier can change settings, Sale and  take Z report
+
+####3.1.16. string CheckCashierIsValid (int  id, string  password)
+
+Checks cashier is valid or not
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- |
+| _id_ | cashier id to be check |
+| _password_ | cashier password to be check |
+
+Return value:
+
+    <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|<IncorrectLoginCount>| <AuthorizationLvl>
+
+
 ####3.4.2. string CashIn (decimal  amount)
 
 Makes inflow cash to cash register
@@ -1271,7 +1259,24 @@ Return value:
 
      <ErrCode>|<Status>|<DocumentId>|<ZNo>|<EJNo>|<DocumentType>| <DocumentDate>| <DocumentTime>
 
-####3.4.7. string InterruptReport ()
+
+####3.1.18. System.DateTime GetDateTime ()
+
+Gets printer date time to set date-time, printer must be in service mode
+
+Return value:
+
+printer date-time
+
+####3.1.19. string GetVATRate (int index)
+
+Gets VAT rates
+
+Return value:
+
+    <ErrCode>|<Status>|<VATRate>
+    
+####3.4.7. string ClearError ()
 
 Try to cancel printing report. Some reports support this function.
 
