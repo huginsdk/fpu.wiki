@@ -309,8 +309,8 @@ txtResult.ScrollToCaret();
 
 ##2.3.Error Codes
 
-| **Error Code** | **Enum** | **Definition** | **Detail**
-| --- | --- | --- | --- |
+| **Error Code** | **Enum** | **Definition** | **Detail** |
+| --- | -------------------- | -------------------- | ------------------------------------- |
 | 1 | ERR\_DATA\_CORRUPT | Missing data (it should come up as length) | Call function again |
 | 2 | ERR\_CRC | Data changed | Call function again |
 | 3 | ERR\_INVALID\_STATE | Application state is not suitable | ECR state is not support called function. For example: You cannot call PrintItem function in payment state, or you cannot call VoidReceipt if payment start. |
@@ -320,7 +320,7 @@ txtResult.ScrollToCaret();
 | 7 | ERR\_CLEAR\_REQUIRED | Clear required after error | ECR waits confirm from Cashier to continue current operation. Call ClearError function to continue. It occurs usually new paper plugged. |
 | 8 | ERR\_NO\_PAPER | No paper on printer | ECR returns this error if there is no paper. If you get this error, check printer status until gets error code 7. After papers plugged (error code 7), you have to call ClearError function to continue. |
 | 9 | ERR\_MATCH\_ERROR | Could not match device | You have to call authorised service for match ECR and PC. |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | 11 | ERR\_FM\_LOAD\_ERROR | Error occured when getting fiscal memory info | ECR is blocked, Service intervention required. |
 | 12 | ERR\_FM\_REMOVED | Fiscal memory not connected | ECR is blocked, Service intervention required. |
 | 13 | ERR\_FM\_MISMATCH | Fiscal Memory mismatch | Service intervention required or if you get this error when connect to ECR, fiscal id which given as parameter differ from ECR's fiscal id. |
