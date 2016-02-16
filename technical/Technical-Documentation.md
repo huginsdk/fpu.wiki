@@ -1391,6 +1391,34 @@ Return value:
     <ErrCode>|<Status>
 
 ###3.3.Reports
+Sales application can trigger ECR for take report. Functions for report listed at this subject. Sales application may reveive report content without print lines. In such a case, some function takes _copy_ paramter, it means print report on paper or get only report content or either print and get content. 
+
+_copy_ parameter takes these values,
+
+| value | description                                |
+|-------|--------------------------------------------|
+| 1     | Print only paper                           |
+| 2     | Get content don't print(not supported)     |
+| 3     | Print paper and get content(not supported) |
+
+
+Common Error codes in report functions are,
+
+
+| [_Error Code_](#23-error-codes)   | Title                   |
+|-----------------------------------|-------------------------|
+|    3                              |    ERR_INVALID_STATE    |
+|    20                             |    ERR_FM_CLOSED        |
+|    91                             |    ERR_CAHIER_AUTH      |
+|    8                              |    ERR_NO_PAPER         |
+|    32                             |    ERR_EJ_REMOVED       |
+|    33                             |    ERR_EJ_MISMATCH      |
+|    34                             |    ERR_EJ_OLD           |
+|    35                             |    ERR_NEW_EJ           |
+|    36                             |    ERR_EJ_ZREQUIRED     |
+|    38                             |    ERR_EJ_FULL          |
+|    5                              |    ERR_INVALID_PRM      |
+
 ####3.3.1. string PrintXReport(int copy)
 
 Prints X report. X report includes all Z report contents but X report is not fiscal report. X report provides to see Z report contents without reset payments
@@ -1399,41 +1427,77 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _copy_ | printer target copy count |
+| _copy_ | printer target copy option | Int(1-3) |
 
 Return value:
 
     <ErrCode>|<Status>|<DocNo>|<ZNo>
+
+
 
 ####3.3.2. string PrintXPluReport (int  firstPlu, int  lastPlu, int  copy)
 
-Prints X report between given plu range
+Prints X report between given plu range. PLU range must be smaller than 1000 PLU.
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _firstPlu_ | First PLU number |
-| _lastPlu_ | Last PLU number |
-| _copy_ | printer target copy count |
+| _firstPlu_ | First PLU number | Int(1-200000)
+| _lastPlu_ | Last PLU number | Int(1-200000)
+| _copy_ | printer target copy option  | Int(1-3) |
 
 Return value:
 
     <ErrCode>|<Status>|<DocNo>|<ZNo>
 
-####3.3.3. string PrintZReport (int copy)
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                     |
+|-----------------------------------|---------------------------|
+|    59                             |    ERR_DAILY_PLU_LIMIT    |
+
+
+####3.3.3. PrintSystemInfoReport(int copy)
+
+Prints system info report.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _copy_ | printer target copy option  | Int(1-3) |
+
+####3.3.4. PrintReceiptTotalReport(int copy)
+
+Prints receipt summary report. This report includes totals of sales grouped by receipt.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _copy_ | printer target copy option  | Int(1-3) |
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                        |
+|-----------------------------------|------------------------------|
+|    97                             |    ERR_ECR_NONFISCAL         |
+
+####3.3.3. string PrintZReport ()
 
 Prints Z report. Z report is a typical end-of-day report containing all balances of sold items per category and the total amount that should be in the drawer. It resets day totals
 
-Parameters:
-
-| _name_ | description | type
-| --- | --- | --- |
-| _copy_ | printer target copy count |
-
 Return value:
 
     <ErrCode>|<Status>|<DocNo>|<ZNo>
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                    |
+|-----------------------------------|--------------------------|
+|    17                             |    ERR_FM_DAILY_LIMIT    |
+|    18                             |    ERR_FM_FULL           |
 
 ####3.3.4. string PrintPeriodicDateReport (DateTime  firstDay, DateTime  lastDay, int  copy, bool  detail)
 
@@ -1443,14 +1507,21 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _firstDay_ | first day value |
-| _lastDay_ | last day value |
-| _copy_ | printer target |
-| _detail_ | detailed or not |
+| _firstDay_ | first day value | DateTime(Fiscalization date to Last receipt date) |
+| _lastDay_ | last day value | DateTime(Fiscalization date to Last receipt date) |
+| _copy_ | printer target | Int(1-3) |
+| _detail_ | detailed or not | boolean(true means each receipt total will be printed in report)|
 
 Return value:
 
     <ErrCode>|<Status>|<DocNo>|<ZNo>
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                        |
+|-----------------------------------|------------------------------|
+|    77                             |    ERR_FMSEARCH_NO_RESULT    |
+|    97                             |    ERR_ECR_NONFISCAL         |
 
 ####3.3.5. string PrintPeriodicZZReport (int  firstZ, int  lastZ, int  hardcopy, bool  detail)
 
@@ -1460,25 +1531,33 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _firstZ_ | First Z id of range |
-| _lastZ_ | Last Z id of range |
-| _copy_ | printer target |
-| _detail_ | detailed or not |
+| _firstZ_ | First Z id of range | Int(1-3650) |
+| _lastZ_ | Last Z id of range | Int(1-3650) |
+| _copy_ | printer target | Int(1-3) |
+| _detail_ | detailed or not | boolean(true means each receipt total will be printed in report) |
 
 Return value:
 
     <ErrCode>|<Status>|<DocNo>|<ZNo>
 
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                        |
+|-----------------------------------|------------------------------|
+|    77                             |    ERR_FMSEARCH_NO_RESULT    |
+|    97                             |    ERR_ECR_NONFISCAL         |
+
+
 ####3.3.6. string PrintEJPeriodic (DateTime  day, int  copy)
 
-Prints periodic reports daily
+Prints periodic reports daily. This report can take only fiscal mode.
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _day_ | Reporting date |
-| _copy_ | printer target |
+| _day_ | Reporting date | DateTime
+| _copy_ | printer target | Int(1-3) |
 
 Return value:
 
@@ -1486,15 +1565,15 @@ Return value:
 
 ####3.3.7. string PrintEJPeriodic (DateTime  startTime, DateTime  endTime, int  copy)
 
-Prints periodic reports between two dates
+Prints periodic reports between two dates. This report can take only fiscal mode. 
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _startTime_ | Starting date |
-| _endTime_ | End date |
-| _copy_ | printer target |
+| _startTime_ | Starting date | DateTime(Fiscalization date to Last receipt date) |
+| _endTime_ | End date | DateTime(Fiscalization date to Last receipt date) |
+| _copy_ | printer target | Int(1-3) |
 
 Return value:
 
@@ -1502,17 +1581,17 @@ Return value:
 
 ####3.3.8. string PrintEJPeriodic (int  ZStartId, int  docStartId, int  ZEndId, int  docEndId, int  copy)
 
-Prints periodic reports between two z numbers
+Prints periodic reports between two z numbers. This report can take only fiscal mode.
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _ZStartId_ | First Z number where the reports starts |
-| _docStartId_ | First document id where the report starts |
-| _ZEndId_ | Last Z number where the reports ends |
-| _docEndId_ | Last document id where the report ends |
-| _copy_ | Printer target |
+| _ZStartId_ | First Z number where the reports starts | Int(1-3650)
+| _docStartId_ | First document id where the report starts |  Int(9999)
+| _ZEndId_ | Last Z number where the reports ends |  Int(1-3650)
+| _docEndId_ | Last document id where the report ends | Int(9999)
+| _copy_ | Printer target | Int(1-3) |
 
 Return value:
 
@@ -1522,7 +1601,7 @@ Return value:
 
 ####3.4.1. string CheckPrinterStatus ()
 
-Checks printer status
+Gives information about  printer status. Sales application can learn ECR state or blocking error reason with this function. This function can only use getting status, cannot do any fiscal operation.
 
 Return value:
 
@@ -1537,12 +1616,12 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _id_ | cashier id to be sign in |
-| _password_ | cashier password have to be formed numeric characters and maximum length must be 5 |
+| _id_ | cashier id to be sign in | Int(1-9)
+| _password_ | cashier password have to be formed numeric characters | String(5)
 
 Return value:
 
-    <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|NULL|<AuthorizationLvl>
+    <ErrCode>|<Status>|<CashierName>|<AuthorizationLvl>
     
 
     
@@ -1554,21 +1633,33 @@ Default Cashier:
 | 6,7,8, | 1357 | Sale, Z report | These cashiers can Sale and take Z report
 | 9 | 14710 | Sale, Z Report, Program | This cashier can change settings, Sale and  take Z report
 
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                  |
+|-----------------------------------|------------------------|
+|    91                             |    ERR_CASHIER_AUTH    |
+
 ####3.1.16. string CheckCashierIsValid (int  id, string  password)
 
-Checks cashier is valid or not
+To check cashier's password and gets unsuccessful login attempt. Unsuccessful login attempt count is five per a day. If cashier exceed this count, cashier is blocked for 24 hours.
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _id_ | cashier id to be check |
-| _password_ | cashier password to be check |
+| _id_ | cashier id to be check | Int(1-9)
+| _password_ | cashier password have to be formed numeric characters | String(5)
 
 Return value:
 
-    <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|<IncorrectLoginCount>| <AuthorizationLvl>
+    <ErrCode>|<Status>|<CashierName>|<IncorrectLoginCount>| <AuthorizationLvl>|
 
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                  |
+|-----------------------------------|------------------------|
+|    91                             |    ERR_CASHIER_AUTH    |
 
 ####3.4.2. string CashIn (decimal  amount)
 
@@ -1578,11 +1669,17 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _amount_ | value of cash amount |
+| _amount_ | value of cash amount | Decimal(999999,99)
 
 Return value:
 
-    <ErrCode>|<Status>|NULL|NULL|NULL|<Amount>|NULL|NULL|NULL
+    <ErrCode>|<Status>|<Amount>|
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                       |
+|-----------------------------------|-----------------------------|
+|    96                             |    ERR_DAILY_TOTAL_LIMIT    |
 
 ####3.4.3. string CashOut (decimal  amount)
 
@@ -1592,11 +1689,17 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _amount_ | value of cash amount |
+| _amount_ | value of cash amount | Decimal(999999,99)
 
 Return value:
 
-    <ErrCode>|<Status>|NULL|NULL|NULL|<Amount>|NULL|NULL|NULL
+    <ErrCode>|<Status>|<Amount>|
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                       |
+|-----------------------------------|-----------------------------|
+|    94                             |    ERR_NOT_ENOUGH_MONEY     |
 
 ####3.4.4. bool Connect (Object connObj, Hugin.Common.DeviceInfo serverInfo)
 
@@ -1641,29 +1744,12 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _lastZ_ | Gets last Z Report Info otherwise last receipt info returns |
+| _lastZ_ | Gets last Z Report Info otherwise last receipt info returns | boolean(true gets last Z report info)
 
 Return value:
 
      <ErrCode>|<Status>|<DocumentId>|<ZNo>|<EJNo>|<DocumentType>| <DocumentDate>| <DocumentTime>
 
-
-####3.1.18. System.DateTime GetDateTime ()
-
-Gets printer date time to set date-time, printer must be in service mode
-
-Return value:
-
-printer date-time
-
-####3.1.19. string GetVATRate (int index)
-
-Gets VAT rates
-
-Return value:
-
-    <ErrCode>|<Status>|<VATRate>
-    
 ####3.4.7. string ClearError ()
 
 Try to cancel printing report. Some reports support this function.
@@ -1674,7 +1760,7 @@ Return value:
 
 ####3.4.8. string OpenDrawer ()
 
-Opens drawer
+Opens drawer. 
 
 Return value:
 
@@ -1682,11 +1768,16 @@ Return value:
 
 ####3.4.9. string StartNFReceipt ()
 
-Starts non-fiscal receipt
+Starts non-fiscal receipt. Used for free text reports or documents.
 
 Return value:
 
     <ErrCode>|<Status>
+
+Errors:
+| [_Error Code_](#23-error-codes)   | Title                      |
+|-----------------------------------|----------------------------|
+|    95                             |    ERR_DAILY_RCPT_COUNT    |
 
 ####3.4.10. string WriteNFLine (string[]  lines)
 
@@ -1697,7 +1788,7 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _lines_ | lines to write as string array |
+| _lines_ | lines to write as string array | String Array (Line length is 48 for FP300, 32 for FT202 and Vx675 models)|
 
 Return value:
 
