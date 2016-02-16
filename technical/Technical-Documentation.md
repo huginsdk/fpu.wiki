@@ -74,12 +74,13 @@ Send PLU data:
 
 Change Logo Lines:
 
-- Connect to printer
-- Enter service mode
-- Get current logo lines by given index number
-- Change necessary item
-- Set logo lines on correct index
-- Exit service mode
+ - Connect to printer
+ - Sign in with cashier 9
+ - Print Z Report
+ - Get current logo lines by given index number
+ - Change necessary item
+ - Set logo lines on correct index
+ - Exit service mode
 
 
 ##2.1.Example - Selling an item
@@ -198,16 +199,7 @@ CPResponse response;
 
 if (cbxInvoice.Checked) // Checking for doc is invoice or receipt
 {
-// Serial 
-string serial = txtInvoiceNum.Text;
-
-// Amount
-decimal amount = nmrInvoiceTotal.Value;
-
-// Date
-DateTime date = dtInvoiceDate.Value;
-
-response = new CPResponse(bridge.Printer.PrintDocumentHeader(serial, amount, date));
+response = new CPResponse(bridge.Printer.PrintDocumentHeader(vkn, amount, docType));
 
 }
 else
@@ -528,7 +520,7 @@ Return value:
     
 ####3.1.5. string SetDepartment (int id, string name, int vatId, decimal price, int weighable)  
 
-Sets department. Department known as "Section" some platform. ECR doesn't allow to sales directly on VAT. Each VAT rates connect to Department. One to one or many to one releations can be. For example, Three department can related with same VAT rate. ECR also doesn't allow directly department sales if sales is making on PC. PC mode allow only PLU sales. Each PLU connects to one department. Differeny PLUs can be connect same department.
+Sets department. Department known as "Section" some platform. ECR doesn't allow to sales directly on VAT. Each VAT rates connect to Department. One to one or many to one releations can be. For example, Three department can related with same VAT rate. ECR also doesn't allow directly department sales if sales is making on PC. PC mode allow only PLU sales. PLU connects to department. Differeny PLUs can be connect same department.
  
 Parameters:  
 
@@ -780,8 +772,8 @@ Parameters:
 | _deptId_ | department id number | Int(1-8)
 | _price_ | product price | Decimal(999.999,99)
 | _weighable_ | weighable or not (1 or 0) | 0,1
-| _barcode_ | product barcode | String(15)
-| _subCatId_ | sub-category id number | Int(1-250)
+| _barcode_ | product barcode, optional | String(15)
+| _subCatId_ | sub-category id number, optional | Int(1-250)
 
 Return value:
 
@@ -846,7 +838,7 @@ Parameters:
 
 | _name_ | description | type |
 | --- | --- | --- |
-| _progName_ | ECR options |enum number having the following meanings: <br>0 : Cutter<br>1: Pay with EFT<br>2 : Receipt Limit<br>3 : Graphic Logo<br>4 : Receipt Barcode 
+| _progName_ | ECR options |enum number having the following meanings: <br>0 : Cutter<br>1 : Pay with EFT<br>2 : Receipt Limit<br>3 : Graphic Logo<br>4 : Receipt Barcode 
 | _progValue_ | program value | Int
 
 Return value:
@@ -898,19 +890,19 @@ Starts info receipt.
 
 Info receipts prints on ECR for the following reason,
 
-Sales application can not get peyment directly over EFT-POS. If Info receipt which prepared sales application has EFT payment, sales application starts the info receipt for taking EFT Payment over ECR. 
+Sales application can not get payment directly over EFT-POS. If Info receipt -prepared by sales application- has EFT payment, sales application starts the info receipt for taking EFT Payment over ECR. 
  
 Vendors need info receipts for following reasons, 
 
- 1. If Receipt subtotal exceeds the receipt limit, Invoice, E-Invoice and E-Archive. Current receipt limit is 900,00TL in Turkey. 
- 2. If invoice for the company and company subject to e-Invoice, cashier have to start e-Invoice.
+ 1. If Receipt subtotal exceeds the receipt limit, receipt type must be Invoice, E-Invoice and E-Archive. Current receipt limit is 900,00TL in Turkey. 
+ 2. If customer wants to invoice for its company and its company subject to e-Invoice, cashier have to start e-Invoice.
  3. Customers may want to e-Archive instead of Invoice.
- 4. If Customers want to pay by food payment card, cashier has to start Food Receipt.  This document doesnot includes VAT. Food payment cards pass only food restaurant.
- 5. Oto parks have to start park ticekt. 
+ 4. If Customers want to pay by food payment card such as SODEXO, cashier has to start Food Receipt.  This document doesnot includes VAT. Food payment cards pass only food restaurant.
+ 5. Oto parks have to start park ticket. 
  6. If customer wants to pay goods price before shop it(to reserve it), cashier prepare Advenced payment document.
 
 DocType:
- 1. Invoice : Sales application prepares also invoice document paper. 
+ 1. Invoice : Sales application prepares also invoice document paper on slip printer. 
  2. E-Invoce : Electronic Invoice prepared for commercial company
  3. E-Archive :  Electronic Document for customer non-commercial.
  4. Food Receipt : For get payment by food payment card.
