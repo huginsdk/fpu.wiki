@@ -1038,6 +1038,15 @@ Return value:
 
     <ErrCode>|<Status>|<SubTotal>
 
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                     |
+|-----------------------------------|---------------------------|
+|    3                              |    ERR_INVALID_STATE      |
+|    52                             |    ERR_RCPT_SALE_COUNT    |
+|    54                             |    ERR_INVALID_VOID       |
+|    73                             |    ERR_PLU_NOT_DEFINED    |
+
 ####3.2.7. string PrintSubtotal (bool hardcopy)
 
 Prints or gets subtotal of current document.
@@ -1052,23 +1061,128 @@ Return value:
 
     <ErrCode>|<Status>|<SubTotal>|<PaymentAmount>
 
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                     |
+|-----------------------------------|---------------------------|
+|    3                              |    ERR_INVALID_STATE      |
+
 ####3.2.8. string PrintPayment (int paymentType, int index, decimal paidTotal)
 
-Prints payment info. If FPU has EFT-POS connection, EFT payment can be triggered by paymentType=1, index=1
+Keeps payment until payment amount equals to subtotal. If payments total equals to subtotal, all payment printed together. Sales application can void payment if payments has not printed.
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _paymentType_ | enum number having the following meanings:0 : Cash1 : Credit 2 : Check3 : Foreign Currency |
-| _index_ | payment index |
-| _paidTotal_ | payment amount |
+| _paymentType_ | type of payment |0 : Cash<br>1 : Credit<br>2 : Check<br>3: Foreign Currency|
+| _index_ | payment index, Used for payment type 1(Credit) and 3(Foreign currency). For Credit payment, this parameter represents credit's sub types such as WORLD, BONUS etx. For Foreign currency payment, this parameter represents currency's sub type such as DOLLAR, EURO, STERLIN etc. | Int(Max defined credit count or max defined foreign currency)
+| _paidTotal_ | payment amount | Decimal(999999,99)
 
 Return value:
 
     <ErrCode>|<Status>|<SubTotal>|<PaidTotal>
 
-####3.2.9. string CloseReceipt (bool slipCopy)
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+|    57                             |    ERR_INVALID_PAYMENT         |
+|    58                             |    ERR_PAYMENT_LIMIT           |
+|    74                             |    ERR_CREDIT_NOT_DEFINED      |
+|    75                             |    ERR_CURRENCY_NOT_DEFINED    |
+|    94                             |    ERR_NOT_ENOUGH_MONEY        |
+
+####3.2.9. string GetEFTCardInfo(decimal amount);
+
+To get Credit card info before EFT payment, this function called.  
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| amount | requested payment amount  | Decimal(999999,99) |
+
+Return value:
+
+	<ErrCode>|Status>|<Hgnccid>|<Hgnccname>|<CardHolderName>|<CardNumber>|<DiscountEnable>
+
+| _name_         | description                                                                                            | type                |
+|----------------|--------------------------------------------------------------------------------------------------------|---------------------|
+|  Hgnccid       | HUGIN Id of card type. Sales application can saparete card type with this id.                          | Int(8)              |
+| Hgnccname      | Card Name such as WORLD, MAXIMUM, GARANTİ PLAY                                                         | String(20)          |
+| CardHolderName | Card holder name                                                                                       | String(20)          |
+| CardNumber     | BIN of Card                                                                                            | String(16)          |
+| DiscountEnable | To continue payment with this card, payment amount can be different when GetEFTAuthorisation() called if this value true. | boolean(true/false) |
+
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+|    74                             |    ERR_CREDIT_NOT_DEFINED      |
+|    172                            |    ERR_EFT_INCORRECT_CARD      |
+
+####3.2.10. string GetEFTAuthorisation(decimal amount, int installment, string cardNumber)
+
+Takes payment from EFT-POS. To use this function, EFT-POS has to interated with ECR. EFT payment printed after payment total equals to subtotal.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| amount | requested payment amount  | Decimal(999999,99) |
+| installment | installement | Int(99) |
+| cardNumber | First six characters of card number which get by GetCardInfo() function. This field is _optional_. |  String(6) |
+
+Return value:
+
+	<ErrCode>|Status>|<ProvisionID>|<Amount>|<AppliedInstallment>|<BankInfo>|<BIN>
+
+| _name_             | description                  | type               |
+|--------------------|------------------------------|--------------------|
+| ProvisionID        | Provision id of transaction  | Int                |
+| Amount             | Paid amount                  | Decimal(999999,99) |
+| AppliedInstallment | Applied installment          | Int(99)            |
+| BankInfo           | Issuer bank info             | String(3)          |
+| BIN                | First six characters of card | String(6)          |
+
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+|    57                             |    ERR_INVALID_PAYMENT         |
+|    58                             |    ERR_PAYMENT_LIMIT           |
+|    74                             |    ERR_CREDIT_NOT_DEFINED      |
+
+
+####3.2.11. string VoidPayment (int paymentSequenceNo)
+
+Voids payment if there is unpaid amount. Payments must be not printed.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+|paymentSequenceNo| Sequence number of payment which sent. Sequence starts from zero so first payment index is zero | Int(0-8)|
+
+Return value:
+
+    <ErrCode>|<Status>
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+|    54                             |    ERR_INVALID_VOID            |
+|    176                            |    ERR_EFT_VOID_FAIL           |
+
+####3.2.12. string CloseReceipt (bool slipCopy)
 
 Closes receipt
 
@@ -1076,13 +1190,20 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _slipCopy_ | prints slip copy |
+| _slipCopy_ | If there is a EFT-POS payment in payments, ECR prints EFT payment slips after receipt closed. | boolean(true; prints EFT-POS payment slip copy otherwise don't). 
 
 Return value:
 
     <ErrCode>|<Status>|<ReceiptNumber>
 
-####3.2.10. string VoidReceipt ()
+
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+
+####3.2.13. string VoidReceipt ()
 
 Voids receipt
 
@@ -1090,37 +1211,57 @@ Return value:
 
     <ErrCode>|<Status>|<ReceiptNumber>
 
-####3.2.11. string PrintReceiptBarcode(string barcode)
+Errors:
 
-Prints barcode
+| [_Error Code_](#23-error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+
+####3.2.14. string PrintReceiptBarcode(string barcode)
+
+Prints barcode on receipt footer. Barcode format is code128. Only one barcode can print for each receipt. This function is supported only FP300 model.
 
 Parameters:
 
-| _name_ | description | type
+| _name_ | description | type |
 | --- | --- | --- |
-| _barcode_ | barcode to print |
+| _barcode_ | barcode to print | String(17)|
 
 Return value:
 
     <ErrCode>|<Status>
 
-####3.2.12. string PrintRemarkLine (string  line)
+Errors:
 
-Prints remark line
+| [_Error Code_](#23-error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+
+
+####3.2.15. string PrintRemarkLine (string[]  lines)
+
+Prints remark lines. Supported states  for print remark are SELLING and OPEN_SALE. 
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _line_ | line to print |
+| _lines_ | line to print | String Array(Line length: FP300-> 45, FT202,Vx675-> 29)
 
 Return value:
 
     <ErrCode>|<Status>
 
-####3.2.13. PrintJSONDocument(string jsonStr)
 
-Prints JSON Object string as a sale document
+Errors:
+
+| [_Error Code_](#23-error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+
+####3.2.16. PrintJSONDocument(string jsonStr)
+
+Prints JSON Object string as a sale document. You have to sign in with Cashier 9 because products saved when selling.  
 
 HUGIN JSON Sale Document Object:
 
@@ -1161,6 +1302,89 @@ Parameters:
 | _name_ | description | type
 | --- | --- | --- |
 | _jsonStr_ | json object string |
+
+Sample JSON;
+
+    {
+	"FiscalItems" : [{
+			"Id" : 13,
+			"Quantity" : 1.0,
+			"Price" : 7.0,
+			"Name" : "PARLIAMENT          ",
+			"DeptId" : 1,
+			"Status" : 0,
+			"Adj" : null
+		}, {
+			"Id" : 18,
+			"Quantity" : 5.0,
+			"Price" : 6.50,
+			"Name" : "COLGATE             ",
+			"DeptId" : 2,
+			"Status" : 0,
+			"Adj" : null
+		}, {
+			"Id" : 14,
+			"Quantity" : 1.0,
+			"Price" : 5.50,
+			"Name" : "WINSTON             ",
+			"DeptId" : 1,
+			"Status" : 0,
+			"Adj" : null
+		}, {
+			"Id" : 7,
+			"Quantity" : 8.0,
+			"Price" : 0.5,
+			"Name" : "YUMURTA             ",
+			"DeptId" : 2,
+			"Status" : 0,
+			"Adj" : null
+		}, {
+			"Id" : 4,
+			"Quantity" : 1.0,
+			"Price" : 15.88,
+			"Name" : "KAŞAR PEYNİR        ",
+			"DeptId" : 4,
+			"Status" : 1,
+			"Adj" : null
+		}, {
+			"Id" : 16,
+			"Quantity" : 1.0,
+			"Price" : 2.34,
+			"Name" : "ŞEFTALİ             ",
+			"DeptId" : 4,
+			"Status" : 1,
+			"Adj" : null
+		}, {
+			"Id" : 6,
+			"Quantity" : 1.0,
+			"Price" : 1.15,
+			"Name" : "ANKARA MAKARNA      ",
+			"DeptId" : 3,
+			"Status" : 0,
+			"Adj" : null
+		}, {
+			"Id" : 2,
+			"Quantity" : 1.0,
+			"Price" : 4.42,
+			"Name" : "BULGUR              ",
+			"DeptId" : 2,
+			"Status" : 1,
+			"Adj" : null
+		}
+	],
+	"Payments" : [{
+			"Type" : 0,
+			"Index" : 0,
+			"PaidTotal" : 37.10
+		}, {
+			"Type" : 0,
+			"Index" : 0,
+			"PaidTotal" : 35.69
+		}
+	],
+	"FooterNotes" : null
+}
+
 
 Return value:
 
