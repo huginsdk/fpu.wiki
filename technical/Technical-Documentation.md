@@ -1,3 +1,9 @@
+<style>
+table {
+    width: 100%;
+}
+</style>
+
 ##1. Introduction
 
 1. Introduction
