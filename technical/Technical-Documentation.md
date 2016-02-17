@@ -379,7 +379,7 @@ txtResult.ScrollToCaret();
 | 133 | ERR\_BLK\_HUB\_MESH | HUB mesh has damaged <br>*ECR is blocked, Service intervention required.*|
 | 134 | ERR\_BLK\_Z\_REQUIRED | Z report required(After 24 hours) <br>*ECR waits confirm to take Z Report, call ClearError.*|
 | 135 | ERR\_BLK\_EJ\_INVALID | Invalid EJ <br>*Plug EJ and restart ECR.*|
-| 136 | ERR\_BLK\_NOT\_LOAD\_CERTIFICATE | Certificates could not load <br>*ECR is blocked, Service intervention required.*|
+| 136 | ERR\_BLK\_NOT\ _LOAD\_CERTIFICATE | Certificates could not load <br>*ECR is blocked, Service intervention required.*|
 | 137 | ERR\_BLK\_DT | Set date and time <br>*ECR is blocked, Service intervention required. Set date and time in service menu.*|
 | 138 | ERR\_BLK\_DAILY\_FISCAL | Incompatible daily and FM <br>*ECR is blocked, Service intervention required. Clear daily memory in service menu.*|
 | 139 | ERR\_BLK\_DB | Database error <br>*ECR is blocked, Service intervention required. Restore factory settings in service menu.*|
@@ -390,13 +390,13 @@ txtResult.ScrollToCaret();
 | 144 | ERR\_BLK\_DAILY\_LOG\_OVER | Daily log limit has been exceeded <br>*ECR is blocked, Service intervention required.*|
 | 145 | ERR\_BLK\_RESTART\_ECR | Re-start ECR <br>*Power off-on*|
 | 146 | ERR\_BLK\_LOCK\_SIGN\_IN | Daily incorrect password has been exceeded by cashier or service <br>*Wait 24 hour and try to sign in locked cashier or log in different cashier. *|
-| 148 | ERR\_BLK\_RETRY\_TO\_CONNECT\_RAD | Could not connect to GIB server, try again <br>*Checks ECR internet connection and then call ClearError*|
+| 148 | ERR\_BLK\_RETRY\_TO\_ CONNECT\_RAD | Could not connect to GIB server, try again <br>*Checks ECR internet connection and then call ClearError*|
 | 170 | ERR_EFT_NOT_CONNECT | No EFT connection<br>*Check you EFT-POS connection, or if you didnt match ECR and EFT-POS you have to match devices in service menu.*|
 | 171 | ERR_EFT_INVALID_STATE | EFT-POS state is invalid<br>*Check EFT-POS and then try again.*|
 | 172 | ERR_EFT_INCORRECT_CARD | Invalid Credit Card <br>*Card is not supported for EFT-POS*|
 | 173 | ERR_EFT_DIFFERENT_AMOUNT | Different amount is not supported <br>*You cannot change amount if you get card info.*|
 | 174 | ERR_EFT_NO_PROVISION | No provision <br>*Check EFT-POS and try again.*|
-| 175 | ERR_EFT_UNSUPPORTED_INSTALLMENT | Unsupported installment <br>*Try with EFT-POS payment with different installment.*|
+| 175 | ERR_EFT_UNSUPPORTED _INSTALLMENT | Unsupported installment <br>*Try with EFT-POS payment with different installment.*|
 | 176 | ERR_EFT_VOID_FAIL | Payment void error <br>*Payment cannot voided. Continue payment or close receipt.*|
 
 
