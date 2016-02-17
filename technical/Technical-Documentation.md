@@ -301,103 +301,103 @@ txtResult.ScrollToCaret();
 
 ##2.3.Error Codes
 
-| **Error Code** | **Enum** | **Definition** | **Detail** |
-| --- | -------------------- | -------------------- | ------------------------------------- |
-| 1 | ERR\_DATA\_CORRUPT | Missing data (it should come up as length) | Call function again |
-| 2 | ERR\_CRC | Data changed | Call function again |
-| 3 | ERR\_INVALID\_STATE | Application state is not suitable | ECR state is not support called function. For example: You cannot call PrintItem function in payment state, or you cannot call VoidReceipt if payment start. |
-| 4 | ERR\_INVALID\_CMD | Invalid command | ECR model don't support called function. |
-| 5 | ERR\_INVALID\_PRM | Invalid parameter | Given parameter of function is invalid. |
-| 6 | ERR\_OPERATION\_FAILED | Operation failed | Call function again |
-| 7 | ERR\_CLEAR\_REQUIRED | Clear required after error | ECR waits confirm from Cashier to continue current operation. Call ClearError function to continue. It occurs usually new paper plugged. |
-| 8 | ERR\_NO\_PAPER | No paper on printer | ECR returns this error if there is no paper. If you get this error, check printer status until gets error code 7. After papers plugged (error code 7), you have to call ClearError function to continue. |
-| 9 | ERR\_MATCH\_ERROR | Could not match device | You have to call authorised service for match ECR and PC. |
-| --- | --- | --- | --- |
-| 11 | ERR\_FM\_LOAD\_ERROR | Error occured when getting fiscal memory info | ECR is blocked, Service intervention required. |
-| 12 | ERR\_FM\_REMOVED | Fiscal memory not connected | ECR is blocked, Service intervention required. |
-| 13 | ERR\_FM\_MISMATCH | Fiscal Memory mismatch | Service intervention required or if you get this error when connect to ECR, fiscal id which given as parameter differ from ECR's fiscal id. |
-| 14 | ERR\_NEW\_FM | Fiscal memory needs to format | ECR is blocked, Service intervention required. |
-| 15 | ERR\_FM\_INIT | Error occured when formatting FM | ECR is blocked, Service intervention required. |
-| 16 | ERR\_FM\_FISCALIZE | FM could not fiscalize | ECR is blocked, Service intervention required. |
-| 17 | ERR\_FM\_DAILY\_LIMIT | Daily  Z limit |  This error occurs, if you exceed Z report count per a day. You have to wait next day to take Z report. |
-| 18 | ERR\_FM\_FULL | FM is full | ECR is blocked, Service intervention required. |
-| 19 | ERR\_FM\_FORMATTED | FM formatted before | ECR is blocked, Service intervention required. |
-| 20 | ERR\_FM\_CLOSED | FM closed | ECR is blocked, Service intervention required. |
-| 21 | ERR\_FM\_INVALID | Invalid FM | ECR is blocked, Service intervention required. |
-| 22 | ERR\_FM\_SAM\_CARD | Certificate could not getting SAM card | ECR is blocked, Service intervention required. |
-| --- | --- | --- | --- |
-| 31 | ERR\_EJ\_LOAD | Error occured when getting EJ(Electronic journal) info | Electronic journal may broke down. Service intervention required. |
-| 32 | ERR\_EJ\_REMOVED | EJ removed | if electronic journal is removedi this error occurs. Plug electronic journal and call ClearError function. |
-| 33 | ERR\_EJ\_MISMATCH | EJ mismatch | This error occurs if different ECR's EJ plugged. |
-| 34 | ERR\_EJ\_OLD | Old EJ (Only EJ reportsı) | If old EJ plugged to ECR, this error occurs. You can only EJ reports if you get this error. |
-| 35 | ERR\_NEW\_EJ | New EJ, waiting for approval | Confirm new EJ, call ClearError. |
-| 36 | ERR\_EJ\_ZREQUIRED | EJ could not change, Z report required | To change EJ, you have to take Z Report. Last document have to Z report to pass new EJ. |
-| 37 | ERR\_EJ\_INIT | EJ could not initialize | Plug different EJ. |
-| 38 | ERR\_EJ\_FULL | EJ is full | You have to take Z Report and plug new EJ. |
-| 39 | ERR\_EJ\_FORMATTED | EJ formatted before | Format new EJ. |
-| --- | --- | --- | --- |
-| 51 | ERR\_RCPT\_TOTAL\_LIMIT | Receipt limit has been exceeded | If subtotal exceed receipt limit, this error occurs. |
-| 52 | ERR\_RCPT\_SALE\_COUNT | Sale count has been exceeded on receipt | Max sale count is 128. You have close document after payment. |
-| 53 | ERR\_INVALID\_SALE | Invalid sale | This error occurs if sale amount is zero. |
-| 54 | ERR\_INVALID\_VOID | Invalid void operation | If there is no item to be voided, this error occurs. |
-| 55 | ERR\_INVALID\_CORR | Invalid correction operation | If last item cannot be correct, this error occurs. For example you cannot correct payment. |
-| 56 | ERR\_INVALID\_ADJ | Invalid discount or fee | Check you adjustment values. For example you cannot apply %100 discount. |
-| 57 | ERR\_INVALID\_PAYMENT | Invalid payment | Check you payment parameters. |
-| 58 | ERR\_PAYMENT\_LIMIT | Payment limit has been exceeded | Maximum payment count is 10, if you get this error, you have to pay remain total. ECR cannot allows partial payment if you get this error. |
-| 59 | ERR\_DAILY\_PLU\_LIMIT | Exceed daily sale | Daily quantity total is 9999999 for same product. You have to take Z report for sell product which exceeded limit. |
-| --- | --- | --- | --- |
-| 71 | ERR\_VAT\_NOT\_DEFINED | VAT rate not defined before | You have to define VAT rate firstly. |
-| 72 | ERR\_SECTION\_NOT\_DEFINED | Section not defined before | You have to define section firstly. |
-| 73 | ERR\_PLU\_NOT\_DEFINED | PLU not defined before | You have to define PLU firstly. |
-| 74 | ERR\_CREDIT\_NOT\_DEFINED | Invalid or missing credit payment info | You have to define Credit firstly. |
-| 75 | ERR\_CURRENCY\_NOT\_DEFINED | Invalid or missing currency payment info | You have to define foreign currency firstly. |
-| 76 | ERR\_EJSEARCH\_NO\_RESULT | No records were found on EJ | Check parameters. |
-| 77 | ERR\_FMSEARCH\_NO\_RESULT | No records were found on FM | Check parameters. |
-| 78 | ERR\_SUBCAT\_NOT\_DEFINED | Invalid sub-category | You have to define sub category firstly. |
-| 79 | ERR\_FILESEARCH\_NO\_RESULT | No result were found on file search | Check parameters. |
-| --- | --- | --- | --- |
-| 91 | ERR\_CASHIER\_AUTH | Insufficient cashier  authority | You have to login as authorized cashier. |
-| 92 | ERR\_HAS\_SALE | FPU has sale  | Ex: Vat rate cannot change if last document is not Z Report. |
-| 93 | ERR\_HAS\_RECEIPT | FPU has receipt, Z required | Ex: Logo cannot change if last document is not Z Report. |
-| 94 | ERR\_NOT\_ENOUGH\_MONEY | Not enough cash on drawer | Ex. If there is 20TL on cash drawer, you cannot give customer change 21 TL, or you cannot cash out 21 TL. |
-| 95 | ERR\_DAILY\_RCPT\_COUNT | Daily receipt limit has been exceeded | You have to take Z Report. You cannot start new receipt. |
-| 96 | ERR\_DAILY\_TOTAL\_LIMIT | Daily TOTAL limit has been exceeded | You have to take Z Report. You cannot start new receipt. |
-| 97 | ERR\_ECR\_NONFISCAL | ECR is not fiscal | You have to fiscalize ECR, if you want to do fiscal operation.
-| --- | --- | --- | --- |
-| 111 | ERR\_LINE\_LEN | Line length too long | Check parameter. |
-| 112 | ERR\_INVALID\_VATRATE | Invalid VAT rate | Define VAT rate. |
-| 113 | ERR\_INVALID\_DEPTNO | Invalid depertmant number | Define department. |
-| 114 | ERR\_INVALID\_PLUNO | Invalid PLU number | Define PLU. |
-| 115 | ERR\_INVALID\_NAME | Invalid definiton(product name, PLU name, section name,....) | Check parameters. |
-| 116 | ERR\_INVALID\_BARCODE | Invalid barcode | Check parameter. |
-| 117 | ERR\_INVALID\_OPTION | Invalid option | Check parameter. |
-| 119 | ERR\_INVALID\_QUANTITY | Invalid quantity | Check parameter. |
-| 120 | ERR\_INVALID\_AMOUNT | Invalid amount | Check parameter. |
-| --- | --- | --- | --- |
-| 131 | ERR\_BLK\_COVER\_OPEN | Cover opened | ECR is blocked, Service intervention required. |
-| 132 | ERR\_BLK\_FM\_MESH | FM mesh has damaged | ECR is blocked, Service intervention required. |
-| 133 | ERR\_BLK\_HUB\_MESH | HUB mesh has damaged | ECR is blocked, Service intervention required. |
-| 134 | ERR\_BLK\_Z\_REQUIRED | Z report required(After 24 hours) | ECR waits confirm to take Z Report, call ClearError. |
-| 135 | ERR\_BLK\_EJ\_INVALID | Invalid EJ | Plug EJ and restart ECR. |
-| 136 | ERR\_BLK\_NOT\_LOAD\_CERTIFICATE | Certificates could not load | ECR is blocked, Service intervention required. |
-| 137 | ERR\_BLK\_DT | Set date and time | ECR is blocked, Service intervention required. Set date and time in service menu. |
-| 138 | ERR\_BLK\_DAILY\_FISCAL | Incompatible daily and FM | ECR is blocked, Service intervention required. Clear daily memory in service menu. |
-| 139 | ERR\_BLK\_DB | Database error | ECR is blocked, Service intervention required. Restore factory settings in service menu. |
-| 140 | ERR\_BLK\_LOG | Log error | ECR is blocked, Service intervention required. |
-| 141 | ERR\_BLK\_SRAM | SRAM error | ECR is blocked, Service intervention required. |
-| 142 | ERR\_BLK\_CERT\_MISMATCH | Incompatible certificate | ECR is blocked, Service intervention required. |
-| 143 | ERR\_BLK\_VERSION | Version error | ECR is blocked, Service intervention required. |
-| 144 | ERR\_BLK\_DAILY\_LOG\_OVER | Daily log limit has been exceeded | ECR is blocked, Service intervention required. |
-| 145 | ERR\_BLK\_RESTART\_ECR | Re-start ECR | Power off-on |
-| 146 | ERR\_BLK\_LOCK\_SIGN\_IN | Daily incorrect password has been exceeded by cashier or service | Wait 24 hour and try to sign in locked cashier or log in different cashier.  |
-| 148 | ERR\_BLK\_RETRY\_TO\_CONNECT\_RAD | Could not connect to GIB server, try again | Checks ECR internet connection and then call ClearError |
-| 170 | ERR_EFT_NOT_CONNECT | No EFT connection| Check you EFT-POS connection, or if you didnt match ECR and EFT-POS you have to match devices in service menu. |
-| 171 | ERR_EFT_INVALID_STATE | EFT-POS state is invalid| Check EFT-POS and then try again. |
-| 172 | ERR_EFT_INCORRECT_CARD | Invalid Credit Card | Card is not supported for EFT-POS |
-| 173 | ERR_EFT_DIFFERENT_AMOUNT | Different amount is not supported | You cannot change amount if you get card info. |
-| 174 | ERR_EFT_NO_PROVISION | No provision | Check EFT-POS and try again. |
-| 175 | ERR_EFT_UNSUPPORTED_INSTALLMENT | Unsupported installment | Try with EFT-POS payment with different installment. |
-| 176 | ERR_EFT_VOID_FAIL | Payment void error | Payment cannot voided. Continue payment or close receipt. |
+| **Error Code** | **Enum** | **Definition**  <br>*Detail* |
+| --- | -------------------- | -------------------------------------------------------- |
+| 1 | ERR\_DATA\_CORRUPT | Missing data (it should come up as length) <br>*Call function again*|
+| 2 | ERR\_CRC | Data changed <br>*Call function again*|
+| 3 | ERR\_INVALID\_STATE | Application state is not suitable <br>*ECR state is not support called function. For example: You cannot call PrintItem function in payment state, or you cannot call VoidReceipt if payment start.*|
+| 4 | ERR\_INVALID\_CMD | Invalid command <br>*ECR model don't support called function.*|
+| 5 | ERR\_INVALID\_PRM | Invalid parameter <br>*Given parameter of function is invalid.*|
+| 6 | ERR\_OPERATION\_FAILED | Operation failed <br>*Call function again*|
+| 7 | ERR\_CLEAR\_REQUIRED | Clear required after error <br>*ECR waits confirm from Cashier to continue current operation. Call ClearError function to continue. It occurs usually new paper plugged.*|
+| 8 | ERR\_NO\_PAPER | No paper on printer <br>*ECR returns this error if there is no paper. If you get this error, check printer status until gets error code 7. After papers plugged (error code 7), you have to call ClearError function to continue.*|
+| 9 | ERR\_MATCH\_ERROR | Could not match device <br>*You have to call authorised service for match ECR and PC.*|
+|  ---  | --- | --- <br>*---*|
+| 11 | ERR\_FM\_LOAD\_ERROR | Error occured when getting fiscal memory info <br>*ECR is blocked, Service intervention required.*|
+| 12 | ERR\_FM\_REMOVED | Fiscal memory not connected <br>*ECR is blocked, Service intervention required.*|
+| 13 | ERR\_FM\_MISMATCH | Fiscal Memory mismatch <br>*Service intervention required or if you get this error when connect to ECR, fiscal id which given as parameter differ from ECR's fiscal id.*|
+| 14 | ERR\_NEW\_FM | Fiscal memory needs to format <br>*ECR is blocked, Service intervention required.*|
+| 15 | ERR\_FM\_INIT | Error occured when formatting FM <br>*ECR is blocked, Service intervention required.*|
+| 16 | ERR\_FM\_FISCALIZE | FM could not fiscalize <br>*ECR is blocked, Service intervention required.*|
+| 17 | ERR\_FM\_DAILY\_LIMIT | Daily  Z limit <br>* This error occurs, if you exceed Z report count per a day. You have to wait next day to take Z report.*|
+| 18 | ERR\_FM\_FULL | FM is full <br>*ECR is blocked, Service intervention required.*|
+| 19 | ERR\_FM\_FORMATTED | FM formatted before <br>*ECR is blocked, Service intervention required.*|
+| 20 | ERR\_FM\_CLOSED | FM closed <br>*ECR is blocked, Service intervention required.*|
+| 21 | ERR\_FM\_INVALID | Invalid FM <br>*ECR is blocked, Service intervention required.*|
+| 22 | ERR\_FM\_SAM\_CARD | Certificate could not getting SAM card <br>*ECR is blocked, Service intervention required.*|
+|  ---  | --- | --- <br>*---*|
+| 31 | ERR\_EJ\_LOAD | Error occured when getting EJ(Electronic journal) info <br>*Electronic journal may broke down. Service intervention required.*|
+| 32 | ERR\_EJ\_REMOVED | EJ removed <br>*if electronic journal is removedi this error occurs. Plug electronic journal and call ClearError function.*|
+| 33 | ERR\_EJ\_MISMATCH | EJ mismatch <br>*This error occurs if different ECR's EJ plugged.*|
+| 34 | ERR\_EJ\_OLD | Old EJ (Only EJ reportsı) <br>*If old EJ plugged to ECR, this error occurs. You can only EJ reports if you get this error.*|
+| 35 | ERR\_NEW\_EJ | New EJ, waiting for approval <br>*Confirm new EJ, call ClearError.*|
+| 36 | ERR\_EJ\_ZREQUIRED | EJ could not change, Z report required <br>*To change EJ, you have to take Z Report. Last document have to Z report to pass new EJ.*|
+| 37 | ERR\_EJ\_INIT | EJ could not initialize <br>*Plug different EJ.*|
+| 38 | ERR\_EJ\_FULL | EJ is full <br>*You have to take Z Report and plug new EJ.*|
+| 39 | ERR\_EJ\_FORMATTED | EJ formatted before <br>*Format new EJ.*|
+|  ---  | --- | --- <br>*---*|
+| 51 | ERR\_RCPT\_TOTAL\_LIMIT | Receipt limit has been exceeded <br>*If subtotal exceed receipt limit, this error occurs.*|
+| 52 | ERR\_RCPT\_SALE\_COUNT | Sale count has been exceeded on receipt <br>*Max sale count is 128. You have close document after payment.*|
+| 53 | ERR\_INVALID\_SALE | Invalid sale <br>*This error occurs if sale amount is zero.*|
+| 54 | ERR\_INVALID\_VOID | Invalid void operation <br>*If there is no item to be voided, this error occurs.*|
+| 55 | ERR\_INVALID\_CORR | Invalid correction operation <br>*If last item cannot be correct, this error occurs. For example you cannot correct payment.*|
+| 56 | ERR\_INVALID\_ADJ | Invalid discount or fee <br>*Check you adjustment values. For example you cannot apply %100 discount.*|
+| 57 | ERR\_INVALID\_PAYMENT | Invalid payment <br>*Check you payment parameters.*|
+| 58 | ERR\_PAYMENT\_LIMIT | Payment limit has been exceeded <br>*Maximum payment count is 10, if you get this error, you have to pay remain total. ECR cannot allows partial payment if you get this error.*|
+| 59 | ERR\_DAILY\_PLU\_LIMIT | Exceed daily sale <br>*Daily quantity total is 9999999 for same product. You have to take Z report for sell product which exceeded limit.*|
+|  ---  | --- | --- <br>*---*|
+| 71 | ERR\_VAT\_NOT\_DEFINED | VAT rate not defined before <br>*You have to define VAT rate firstly.*|
+| 72 | ERR\_SECTION\_NOT\_DEFINED | Section not defined before <br>*You have to define section firstly.*|
+| 73 | ERR\_PLU\_NOT\_DEFINED | PLU not defined before <br>*You have to define PLU firstly.*|
+| 74 | ERR\_CREDIT\_NOT\_DEFINED | Invalid or missing credit payment info <br>*You have to define Credit firstly.*|
+| 75 | ERR\_CURRENCY\_NOT\_DEFINED | Invalid or missing currency payment info <br>*You have to define foreign currency firstly.*|
+| 76 | ERR\_EJSEARCH\_NO\_RESULT | No records were found on EJ <br>*Check parameters.*|
+| 77 | ERR\_FMSEARCH\_NO\_RESULT | No records were found on FM <br>*Check parameters.*|
+| 78 | ERR\_SUBCAT\_NOT\_DEFINED | Invalid sub-category <br>*You have to define sub category firstly.*|
+| 79 | ERR\_FILESEARCH\_NO\_RESULT | No result were found on file search <br>*Check parameters.*|
+|  ---  | --- | --- <br>*---*|
+| 91 | ERR\_CASHIER\_AUTH | Insufficient cashier  authority <br>*You have to login as authorized cashier.*|
+| 92 | ERR\_HAS\_SALE | FPU has sale  <br>*Ex: Vat rate cannot change if last document is not Z Report.*|
+| 93 | ERR\_HAS\_RECEIPT | FPU has receipt, Z required <br>*Ex: Logo cannot change if last document is not Z Report.*|
+| 94 | ERR\_NOT\_ENOUGH\_MONEY | Not enough cash on drawer <br>*Ex. If there is 20TL on cash drawer, you cannot give customer change 21 TL, or you cannot cash out 21 TL.*|
+| 95 | ERR\_DAILY\_RCPT\_COUNT | Daily receipt limit has been exceeded <br>*You have to take Z Report. You cannot start new receipt.*|
+| 96 | ERR\_DAILY\_TOTAL\_LIMIT | Daily TOTAL limit has been exceeded <br>*You have to take Z Report. You cannot start new receipt.*|
+| 97 | ERR\_ECR\_NONFISCAL | ECR is not fiscal <br>*You have to fiscalize ECR, if you want to do fiscal operation.*|
+|  ---  | --- | --- <br>*---*|
+| 111 | ERR\_LINE\_LEN | Line length too long <br>*Check parameter.*|
+| 112 | ERR\_INVALID\_VATRATE | Invalid VAT rate <br>*Define VAT rate.*|
+| 113 | ERR\_INVALID\_DEPTNO | Invalid depertmant number <br>*Define department.*|
+| 114 | ERR\_INVALID\_PLUNO | Invalid PLU number <br>*Define PLU.*|
+| 115 | ERR\_INVALID\_NAME | Invalid definiton(product name, PLU name, section name,....) <br>*Check parameters.*|
+| 116 | ERR\_INVALID\_BARCODE | Invalid barcode <br>*Check parameter.*|
+| 117 | ERR\_INVALID\_OPTION | Invalid option <br>*Check parameter.*|
+| 119 | ERR\_INVALID\_QUANTITY | Invalid quantity <br>*Check parameter.*|
+| 120 | ERR\_INVALID\_AMOUNT | Invalid amount <br>*Check parameter.*|
+|  ---  | --- | --- <br>*---*|
+| 131 | ERR\_BLK\_COVER\_OPEN | Cover opened <br>*ECR is blocked, Service intervention required.*|
+| 132 | ERR\_BLK\_FM\_MESH | FM mesh has damaged <br>*ECR is blocked, Service intervention required.*|
+| 133 | ERR\_BLK\_HUB\_MESH | HUB mesh has damaged <br>*ECR is blocked, Service intervention required.*|
+| 134 | ERR\_BLK\_Z\_REQUIRED | Z report required(After 24 hours) <br>*ECR waits confirm to take Z Report, call ClearError.*|
+| 135 | ERR\_BLK\_EJ\_INVALID | Invalid EJ <br>*Plug EJ and restart ECR.*|
+| 136 | ERR\_BLK\_NOT\_LOAD\_CERTIFICATE | Certificates could not load <br>*ECR is blocked, Service intervention required.*|
+| 137 | ERR\_BLK\_DT | Set date and time <br>*ECR is blocked, Service intervention required. Set date and time in service menu.*|
+| 138 | ERR\_BLK\_DAILY\_FISCAL | Incompatible daily and FM <br>*ECR is blocked, Service intervention required. Clear daily memory in service menu.*|
+| 139 | ERR\_BLK\_DB | Database error <br>*ECR is blocked, Service intervention required. Restore factory settings in service menu.*|
+| 140 | ERR\_BLK\_LOG | Log error <br>*ECR is blocked, Service intervention required.*|
+| 141 | ERR\_BLK\_SRAM | SRAM error <br>*ECR is blocked, Service intervention required.*|
+| 142 | ERR\_BLK\_CERT\_MISMATCH | Incompatible certificate <br>*ECR is blocked, Service intervention required.*|
+| 143 | ERR\_BLK\_VERSION | Version error <br>*ECR is blocked, Service intervention required.*|
+| 144 | ERR\_BLK\_DAILY\_LOG\_OVER | Daily log limit has been exceeded <br>*ECR is blocked, Service intervention required.*|
+| 145 | ERR\_BLK\_RESTART\_ECR | Re-start ECR <br>*Power off-on*|
+| 146 | ERR\_BLK\_LOCK\_SIGN\_IN | Daily incorrect password has been exceeded by cashier or service <br>*Wait 24 hour and try to sign in locked cashier or log in different cashier. *|
+| 148 | ERR\_BLK\_RETRY\_TO\_CONNECT\_RAD | Could not connect to GIB server, try again <br>*Checks ECR internet connection and then call ClearError*|
+| 170 | ERR_EFT_NOT_CONNECT | No EFT connection<br>*Check you EFT-POS connection, or if you didnt match ECR and EFT-POS you have to match devices in service menu.*|
+| 171 | ERR_EFT_INVALID_STATE | EFT-POS state is invalid<br>*Check EFT-POS and then try again.*|
+| 172 | ERR_EFT_INCORRECT_CARD | Invalid Credit Card <br>*Card is not supported for EFT-POS*|
+| 173 | ERR_EFT_DIFFERENT_AMOUNT | Different amount is not supported <br>*You cannot change amount if you get card info.*|
+| 174 | ERR_EFT_NO_PROVISION | No provision <br>*Check EFT-POS and try again.*|
+| 175 | ERR_EFT_UNSUPPORTED_INSTALLMENT | Unsupported installment <br>*Try with EFT-POS payment with different installment.*|
+| 176 | ERR_EFT_VOID_FAIL | Payment void error <br>*Payment cannot voided. Continue payment or close receipt.*|
 
 
 Note: If error code is 0, operation is successful
