@@ -2,9 +2,9 @@
 
 1. Introduction
 
- This document has been prepared for ensure communication between Fiscal Printer and user side(PC) by CompactPrinter interface.
+This document has been prepared for ensure communication between Fiscal Printer and user side(PC) by CompactPrinter interface.
 
- CompactPrinter is a .NET  dynamic link library. Minimum requirement is .NET Framework 4 on Windows 7/8.
+CompactPrinter is a cross platform dynamic link library. For C# version, minimum requirement is .NET Framework 4 on Windows 7.
 
 ##2. Library Implementation
 
@@ -31,7 +31,7 @@ There are four DLLs in the package:
 - Hugin.ExDevice.dll
 - Hugin.POS.CompactPrinter.FPUdll
 
-Hugin.Common.dll contains helper functions for other DLL's and project. Also it contains DeviceInfo class which is required for sending server infos to Compact Printer as a parameter on matching state. Hugin.GMPCommon.dll and Hugin.ExDevice.dll libraries are used for low level operations. Hugin.POS.CompactPrinter.dll uses these DLLs. So you do not need to reference them. Our main function are located in Hugin.POS.CompactPrinter.dll.
+Hugin.Common.dll contains helper functions for other DLL's and project. Also it contains DeviceInfo class which is required for sending software vendor information (legal requirment) to Compact Printer as a parameter on matching state. Hugin.GMPCommon.dll and Hugin.ExDevice.dll libraries are used for low level operations. Hugin.POS.CompactPrinter.dll uses these DLLs. So you do not need to reference them. Our main function are located in Hugin.POS.CompactPrinter.dll.
 
 You have to implement your connection(Serial Port or TCP/IP) and create a connection object to send Compact Printer initialization on your application side. After created your printer object from Compact Printer interface and set Fiscal ID (e.g FA12345678) to CompactPrinter.FiscalRegisterNo feature. And now you can call connect function for connection and matching operations. You can see more detailed source code parts on below.
 
@@ -81,7 +81,6 @@ Change Logo Lines:
  - Change necessary item
  - Set logo lines on correct index
  - Exit service mode
-
 
 ##2.1.Example - Selling an item
 
