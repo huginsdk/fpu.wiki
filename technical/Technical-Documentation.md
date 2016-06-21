@@ -489,7 +489,7 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | ---
-| _index | VAT index. | Int(1-8) 
+| _index | VAT index. | Int(0-7) 
 | _vatRate | VAT value | decimal(0-99)
 
 Return value:
@@ -866,7 +866,7 @@ Return value:
     
 ###3. 2.Sale
 
-####3.2.1. string PrintReceiptHeader()
+####3.2.1. string PrintDocumentHeader()
 
 Starts fiscal receipt.
 
@@ -925,7 +925,7 @@ Return value:
 
 Errors:
 
-| [_Error Code_](#23error-codes)   | Title                      |
+| [_Error Code_](#23error-codes)    | Title                      |
 |-----------------------------------|----------------------------|
 |    3                              |    ERR_INVALID_STATE       |
 |    20                             |    ERR_FM_CLOSED           |
@@ -933,7 +933,125 @@ Errors:
 |    38                             |    ERR_EJ_FULL             |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
-####3.2.3. string PrintItem (int PLUNo, decimal quantity, decimal amount, string name, int deptId, int weighable)
+####3.2.3. string PrintDocumentHeader ( int docType, string tckn_vkn, string docSerial, DateTime docDateTime )
+Starts invoice, e-invoice, e-archive
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _tckn_vkn_ | Customer TCKN or VKN no (It is necessary if document type 1,2,3 , other documents don't require)| String(11)
+| _docType_ | document type ID| Int(1-6)
+| _docSerial_ | document serial | string(11)
+| _docDateTime_ | document issue date | DateTime
+
+DocType:
+ 1. Invoice : Sales application prepares also invoice document paper on slip printer. 
+ 2. E-Invoce : Electronic Invoice prepared for commercial company
+ 3. E-Archive :  Electronic Document for customer non-commercial.
+ 
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo> 
+
+
+Errors:
+
+| [_Error Code_](#23error-codes)    | Title                      |
+|-----------------------------------|----------------------------|
+|    5                              |    ERR_INVALID_PRM         |
+|    71                             |    ERR_VAT_NOT_DEFINED     |
+|    95                             |    ERR_DAILY_RCPT_COUNT    | 
+
+####3.2.4. string PrintAdvanceDocumentHeader ( string tckn, string name, decimal amount )
+Prints advance document
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _tckn_ |  Customer TCKN or VKN no (It is necessary if document type 1,2,3 , other documents don't require)| String(11) 
+| _name_ | Customer name | String(22)
+| _amount_ | Advance amount | decimal(999.999,99)
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo> 
+
+
+Errors:
+
+| [_Error Code_](#23error-codes)    | Title                      |
+|-----------------------------------|----------------------------|
+|    5                              |    ERR_INVALID_PRM         |
+|    71                             |    ERR_VAT_NOT_DEFINED     |
+|    95                             |    ERR_DAILY_RCPT_COUNT    | 
+
+####3.2.5. string PrintCollectionDocumentHeader ( string invoiceSerial, DateTime invoiceDate, decimal amount, string subscriberNo, string institutionName, decimal comissionAmount )
+Prints collection document
+
+| _name_ | description | type
+| --- | --- | --- |
+| _invoiceSerial_ | document serial alfa-numeric number | string(11)
+| _invoiceDate_ | document issue date | Datetime
+| _amount_ | document amount to pay | Decimal(999.999,99)
+| _subscriberNo_ | whom the collection belongs | string(15)
+| _instutionName_ | instution name that creates collection | string(22)
+| _comissionAmount_ | comission amount | Decimal(9.999,99)
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo> 
+
+
+Errors:
+
+| [_Error Code_](#23error-codes)    | Title                      |
+|-----------------------------------|----------------------------|
+|    5                              |    ERR_INVALID_PRM         |
+|    71                             |    ERR_VAT_NOT_DEFINED     |
+|    95                             |    ERR_DAILY_RCPT_COUNT    | 
+
+####3.2.6. string PrintFoodDocumentHeader ( )
+Starts food document
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo> 
+
+
+Errors:
+
+| [_Error Code_](#23error-codes)    | Title                      |
+|-----------------------------------|----------------------------|
+|    71                             |    ERR_VAT_NOT_DEFINED     |
+|    95                             |    ERR_DAILY_RCPT_COUNT    | 
+
+####3.2.7. string PrintParkDocument (string plate, DateTime entrenceDate )
+
+Prints car parking document
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _plate_ | car plate | string(11)
+| _entranceDate_ | car entrance date |DateTime
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo> 
+
+
+Errors:
+
+| [_Error Code_](#23error-codes)    | Title                      |
+|-----------------------------------|----------------------------|
+|    5                              |    ERR_INVALID_PRM         |
+|    71                             |    ERR_VAT_NOT_DEFINED     |
+|    95                             |    ERR_DAILY_RCPT_COUNT    | 
+
+####3.2.8. string PrintItem (int PLUNo, decimal quantity, decimal amount, string name, int deptId, int weighable)
 
 Prints sale item
 
@@ -972,7 +1090,41 @@ Errors:
 |    59                             |    ERR_DAILY_PLU_LIMIT        |
 |    72                             |    ERR_SECTION_NOT_DEFINED    |
 
-####3.2.4. string PrintAdjustment (int adjustmentType, decimal amount, int percentage)
+####3.2.9. string PrintDepartment(int deptId, decimal quantity, decimal amount, string name, int weighable)
+
+Prints sale item
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| deptId | department ID  | int(1-8)  |
+| quantity | item quantity | decimal(999,99) |
+| amount | item amount  | decimal(999999,99) |
+| name | item name | string(20) |
+| weighable | item is weighable or not, optional | int(0-1) |
+
+Return value:
+
+    <ErrCode>|<Status>|<SubTotal>
+
+Errors:
+
+| [_Error Code_](#23error-codes)   | Title                       |
+|-----------------------------------|-----------------------------|
+|    3                              |    ERR_INVALID_STATE        |
+|    51 							|	 ERR_RCPT_TOTAL_LIMIT	  |
+|    52                             |    ERR_RCPT_SALE_COUNT      |
+|    53                             |    ERR_INVALID_SALE         |
+|    59                             |    ERR_DAILY_PLU_LIMIT      |
+|    60                             |    ERR_OVER_DEPT_LIMIT      |
+|    72                             |    ERR_SECTION_NOT_DEFINED  |
+|    73                             |    ERR_PLU_NOT_DEFINED      |
+|    96                             |    ERR_DAILY_TOTAL_LIMIT    |
+|    119                            |    ERR_INVALID_QUANTITY     |
+|    120                            |    ERR_INVALID_AMOUNT       |
+
+####3.2.10. string PrintAdjustment (int adjustmentType, decimal amount, int percentage)
 
 Apply adjustment to last item and print adjusted value. Last item can be Sale item or Subtotal.
 If last item is sale item, apply adjusment only last sale item. If last item is subtotal, apply adjusment all sold items. 
@@ -999,7 +1151,7 @@ Errors:
 |    51                             |    ERR_RCPT_TOTAL_LIMIT     |
 |    96                             |    ERR_DAILY_TOTAL_LIMIT    |
 
-####3.2.5. string Correction ()
+####3.2.11. string Correction ()
 
 Corrects last operation on document(sale, adjustment)
 
@@ -1015,7 +1167,7 @@ Errors:
 |    52                             |    ERR_RCPT_SALE_COUNT    |
 |    55                             |    ERR_INVALID_CORR       |
 
-####3.2.6. string VoidItem(int PLUNo, decimal quantity)
+####3.2.12. string Void(int PLUNo, decimal quantity)
 
 Voids a sold item on document
 
@@ -1038,7 +1190,24 @@ Errors:
 |    54                             |    ERR_INVALID_VOID       |
 |    73                             |    ERR_PLU_NOT_DEFINED    |
 
-####3.2.7. string PrintSubtotal (bool hardcopy)
+####3.2.13. string VoidDepartment(int deptId, string deptName, decimal quantity)
+
+Voids a sold item on document
+
+Parameters:
+| _name_ | description | type
+| --- | --- | --- |
+| _deptId_ | departman id number | int(1-8)
+| _deptName_ | departman name | string(20)
+| _quantity_ | quantity to void | decimal(999,99)
+
+Return value:
+
+    <ErrCode>|<Status>|<SubTotal>
+
+
+
+####3.2.14. string PrintSubtotal (bool hardcopy)
 
 Prints or gets subtotal of current document.
 
@@ -1058,7 +1227,7 @@ Errors:
 |-----------------------------------|---------------------------|
 |    3                              |    ERR_INVALID_STATE      |
 
-####3.2.8. string PrintPayment (int paymentType, int index, decimal paidTotal)
+####3.2.15. string PrintPayment (int paymentType, int index, decimal paidTotal)
 
 Keeps payment until payment amount equals to subtotal. If payments total equals to subtotal, all payment printed together. Sales application can void payment if payments has not printed.
 
@@ -1085,7 +1254,7 @@ Errors:
 |    75                             |    ERR_CURRENCY_NOT_DEFINED    |
 |    94                             |    ERR_NOT_ENOUGH_MONEY        |
 
-####3.2.9. string GetEFTCardInfo(decimal amount);
+####3.2.16. string GetEFTCardInfo(decimal amount);
 
 To get Credit card info before EFT payment, this function called.  
 
@@ -1116,7 +1285,7 @@ Errors:
 |    74                             |    ERR_CREDIT_NOT_DEFINED      |
 |    172                            |    ERR_EFT_INCORRECT_CARD      |
 
-####3.2.10. string GetEFTAuthorisation(decimal amount, int installment, string cardNumber)
+####3.2.17. string GetEFTAuthorisation(decimal amount, int installment, string cardNumber)
 
 Takes payment from EFT-POS. To use this function, EFT-POS has to interated with ECR. EFT payment printed after payment total equals to subtotal.
 
@@ -1150,8 +1319,149 @@ Errors:
 |    58                             |    ERR_PAYMENT_LIMIT           |
 |    74                             |    ERR_CREDIT_NOT_DEFINED      |
 
+####3.2.18. string SaveCardInfoList(string[] cardList)
 
-####3.2.11. string VoidPayment (int paymentSequenceNo)
+Saves BIN list
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _cardList_ | list of card info | Array(string(ccid+ccname+bin)) 
+
+Return value:
+
+    <ErrCode>|<Status>
+    
+| [_Error Code_](#23error-codes)    | Title                          |
+|-----------------------------------|--------------------------------|
+|    1                              |    ERR_DATA_CORRUPT            |
+|    3                              |    ERR_INVALID_STATE           |
+|    5                              |    ERR_INVALID_PRM             |
+
+####3.2.19. string VoidEFTPayment(int acquierID, int batchNo, int stanNo)
+
+Voids payment that done by EFT-POS
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _acquierID_ | Bank acquier id on pos bank list | int(9999)
+| _batchNo_ | slip batch no | int(9999)
+| _stanNo_ | slip stan no | int(9999)
+
+Return value:
+
+    <ErrCode>|<Status>
+
+Errors:
+
+| [_Error Code_](#23error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+|    5                              |    ERR_INVALID_PRM             |
+|    176                            |    ERR_EFT_VOID_FAIL           |
+
+####3.2.20. string RefundEFTPayment (int acquierID)
+
+Starts refund operation on EFT-POS
+
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _acquierID_ | Bank acquier id on pos bank list | int(9999)
+
+Return value:
+
+    <ErrCode>|<Status>
+
+
+Errors:
+
+| [_Error Code_](#23error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+|    5                              |    ERR_INVALID_PRM             |
+|    177                            |    ERR_EFT_RETURN_FAIL         |
+
+####3.2.21. string  GetEFTSlipCopy(int acquierID, int batchNo, int stanNo, int zNo, int receiptNo)
+
+Gets EFT slip copy. You can get with batch no & stan no or Z no & receipt no parameters. Acquier id area is neccesary both.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _acquierID_ | Bank acquier id on pos bank list | int(9999)
+| _batchNo_ | slip batch no | int(9999)
+| _stanNo_ | slip stan no | int(9999)
+| _zNo_ | slip Z number | int(999)
+| _receiptNo_ | slip document no | int(9999) 
+
+Return value:
+
+    <ErrCode>|<Status>
+
+Errors:
+
+| [_Error Code_](#23error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+|    5                              |    ERR_INVALID_PRM             |
+|    177                            |    ERR_EFT_RETURN_FAIL         |
+
+####3.2.22. string GetBankListOnEFT ()
+
+Gets bank list on EFT-POS
+
+string BankInfo = acquierID(4) + bankName
+
+Return value:
+
+    <ErrCode>|<Status> |<BankInfo_1>|<BankInfo_2>|<BankInfo_3>|......|<BankInfo_N> 
+
+Errors:
+
+| [_Error Code_](#23error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+|    5                              |    ERR_INVALID_PRM             |
+|    177                            |    ERR_EFT_RETURN_FAIL         |
+
+####3.2.23. string GetSalesInfo()
+
+Gets sales info
+
+Return value:
+
+    <ErrCode>|<Status> |<DocumentNo>|<ZNo>|<DocumentType>|<Date>|<Time>|<Subtotal>|
+    payments(<PaymentType>|<PaymentIndex>|<Amount>|<Note>)
+
+DocumentType list:
+ 0. z report
+ 1. Receipt
+ 2. Receipt voided
+ 3. Info receipt, like x report, departments report
+ 4. like financial report
+ 5. like ej periodic report
+ 6. Receipt voided after power down
+ 7. non fiscal reports
+ 8. not in use,
+ 9. voided nonfiscal document,
+10. Invoice document
+11. e-archive or e-invoice
+12. voided e-archive or e-invoice
+
+Errors:
+
+| [_Error Code_](#23error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+
+####3.2.24. string VoidPayment (int paymentSequenceNo)
 
 Voids payment if there is unpaid amount. Payments must be not printed.
 
@@ -1173,7 +1483,7 @@ Errors:
 |    54                             |    ERR_INVALID_VOID            |
 |    176                            |    ERR_EFT_VOID_FAIL           |
 
-####3.2.12. string CloseReceipt (bool slipCopy)
+####3.2.25. string CloseReceipt (bool slipCopy)
 
 Closes receipt
 
@@ -1194,7 +1504,7 @@ Errors:
 |-----------------------------------|--------------------------------|
 |    3                              |    ERR_INVALID_STATE           |
 
-####3.2.13. string VoidReceipt ()
+####3.2.26. string VoidReceipt ()
 
 Voids receipt
 
@@ -1208,7 +1518,7 @@ Errors:
 |-----------------------------------|--------------------------------|
 |    3                              |    ERR_INVALID_STATE           |
 
-####3.2.14. string PrintReceiptBarcode(string barcode)
+####3.2.27. string PrintReceiptBarcode(string barcode)
 
 Prints barcode on receipt footer. Barcode format is code128. Only one barcode can print for each receipt. This function is supported only FP300 model.
 
@@ -1229,7 +1539,7 @@ Errors:
 |    3                              |    ERR_INVALID_STATE           |
 
 
-####3.2.15. string PrintRemarkLine (string[]  lines)
+####3.2.28. string PrintRemarkLine (string[]  lines)
 
 Prints remark lines. Supported states  for print remark are SELLING and OPEN_SALE. 
 
@@ -1250,7 +1560,7 @@ Errors:
 |-----------------------------------|--------------------------------|
 |    3                              |    ERR_INVALID_STATE           |
 
-####3.2.16. PrintJSONDocument(string jsonStr)
+####3.2.29. PrintJSONDocument(string jsonStr)
 
 Prints JSON Object string as a sale document. You have to sign in with Cashier 9 because products saved when selling.  
 
@@ -1275,6 +1585,7 @@ class Adjustment
         public decimal Quantity;
         public decimal Price;
         public string Name;
+        public string Barcode;
         public int DeptId;
         public int Status;
         public Adjustment Adj = null;
@@ -1376,6 +1687,21 @@ Sample JSON;
 	"FooterNotes" : null
 }
 
+
+Return value:
+
+    <ErrCode>|<Status>
+
+####3.2.30. PrintJSONDocumentDeptOnly(string jsonStr)
+Prints Hugin Json sales document. (You can find Hugin Json Sale Document Object under at PrintJSONDocument title) 
+ECR must be in selling state. It means PrintDocumentHeader called before.
+The sample Json document placed under PrintJSONDocument title.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _jsonStr_ | json object | string |
 
 Return value:
 
@@ -1588,6 +1914,14 @@ Return value:
 
     <ErrCode>|<Status>|<DocNo>|<ZNo>
 
+####3.3.11. string PrintEndDayReport()
+
+Prints end day report on EFT-POS
+
+Return value:
+
+    <ErrCode>|<Status>
+
 ###3.4.Utility
 
 ####3.4.1. string CheckPrinterStatus ()
@@ -1792,4 +2126,4 @@ Closes non-fiscal receipt
 
 Return value:
 
-    <ErrCode>|<Status>x
+    <ErrCode>|<Status>
