@@ -38,7 +38,7 @@
 [PrintDepartment](#329-string-printdepartmentint-deptid-decimal-quantity-decimal-amount-string-name-int-weighable)	
 [PrintAdjustment](#3210-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)		
 [Correction](#3211-string-correction-)	
-[Void](#3212-string-void-int-pluno-decimal-quantity)<br>
+[Void](#3212-string-voidint-pluno-decimal-quantity)<br>
 [VoidDepartment](#3213-string-voiddepartment-int-deptid-string-deptname-decimal-quantity)	
 [PrintSubtotal](#3214-string-printsubtotal-bool-hardcopy)	
 [PrintPayment](#3215-string-printpayment-int-paymenttype-int-index-decimal-paidtotal)	
