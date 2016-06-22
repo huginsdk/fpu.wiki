@@ -1367,7 +1367,7 @@ Errors:
 |    5                              |    ERR_INVALID_PRM             |
 |    176                            |    ERR_EFT_VOID_FAIL           |
 
-####3.2.20. string RefundEFTPayment (int acquierID)
+####3.2.20. string RefundEFTPayment(int acquierID)
 
 Starts refund operation on EFT-POS
 
@@ -1417,7 +1417,7 @@ Errors:
 |    5                              |    ERR_INVALID_PRM             |
 |    177                            |    ERR_EFT_RETURN_FAIL         |
 
-####3.2.22. string GetBankListOnEFT ()
+####3.2.22. string GetBankListOnEFT()
 
 Gets bank list on EFT-POS
 
@@ -1465,7 +1465,7 @@ Errors:
 |-----------------------------------|--------------------------------|
 |    3                              |    ERR_INVALID_STATE           |
 
-####3.2.24. string VoidPayment (int paymentSequenceNo)
+####3.2.24. string VoidPayment(int paymentSequenceNo)
 
 Voids payment if there is unpaid amount. Payments must be not printed.
 
@@ -1487,7 +1487,7 @@ Errors:
 |    54                             |    ERR_INVALID_VOID            |
 |    176                            |    ERR_EFT_VOID_FAIL           |
 
-####3.2.25. string CloseReceipt (bool slipCopy)
+####3.2.25. string CloseReceipt(bool slipCopy)
 
 Closes receipt
 
