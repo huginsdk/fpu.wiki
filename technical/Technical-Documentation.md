@@ -933,7 +933,8 @@ Errors:
 |    38                             |    ERR_EJ_FULL             |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
-####3.2.3. string PrintDocumentHeader ( int docType, string tckn_vkn, string docSerial, DateTime docDateTime )
+####3.2.3. string PrintDocumentHeader (int docType, string tckn_vkn, string docSerial, DateTime docDateTime)
+
 Starts invoice, e-invoice, e-archive
 
 Parameters:
