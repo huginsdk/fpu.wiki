@@ -27,7 +27,7 @@
 
 ###3.2 Sale  
 
-[PrintReceiptHeader](#321-string-printreceiptheader)	
+[PrintDocumentHeader](#321-string-printdocumentheader)	
 [PrintDocumentHeader](#322-string-printdocumentheader-string-tckn_vkn-decimal-amount-int-doctype)	
 [PrintItem](#323-string-printitem-int-pluno-decimal-quantity-decimal-amount-string-name-int-deptid-int-weighable)	
 [PrintAdjustment](#324-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)		
