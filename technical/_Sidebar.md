@@ -28,7 +28,8 @@
 ###3.2 Sale  
 
 [PrintDocumentHeader](#321-string-printdocumentheader)	
-[PrintDocumentHeader](#322-string-printdocumentheader-string-tckn_vkn-decimal-amount-int-doctype)	
+[PrintDocumentHeader](#322-string-printdocumentheader-string-tckn_vkn-decimal-amount-int-doctype)
+[PrintDocumentHeader](#323-string-printdocumentheader-int-doctype-string-tckn_vkn-string-docserial-datetime-docdatetime)	
 [PrintItem](#323-string-printitem-int-pluno-decimal-quantity-decimal-amount-string-name-int-deptid-int-weighable)	
 [PrintAdjustment](#324-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)		
 [Correction](#325-string-correction-)	
