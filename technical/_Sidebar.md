@@ -45,7 +45,7 @@
 [GetEFTCardInfo](#3216-string-geteftcardinfodecimal-amount)	
 [GetEFTAuthorisation](#3217-string-geteftauthorisationdecimal-amount-int-installment-string-cardnumber)<br>
 [SaveCardInfoList](#3218-string-savecardinfoliststring--cardlist)<br>
-[VoidEFTPayment](#3219-string-voideftpayment-int-acquierid-int-batchno-int-stanno)<br>
+[VoidEFTPayment](#3219-string-voideftpaymentint-acquierid-int-batchno-int-stanno)<br>
 [RefundEFTPayment](#3220-string-refundeftpaymentint-acquierid)<br>
 [GetEFTSlipCopy](#3221-string-geteftslipcopyint-acquierid-int-batchno-int-stanno-int-zno-int-receiptno)<br>
 [GetBankListOnEFT](#3222-getbanklistoneft-)<br>
@@ -70,7 +70,8 @@
 [PrintPeriodicZZReport](#337-string-printperiodiczzreport-int--firstz-int--lastz-int--hardcopy-bool--detail)	
 [PrintEJPeriodicDay](#338-string-printejperiodic-datetime--day-int--copy)	
 [PrintEJPeriodicDates](#339-string-printejperiodic-datetime--starttime-datetime--endtime-int--copy)	
-[PrintEJPeriodicIndexes](#3310-string-printejperiodic-int--zstartid-int--docstartid-int--zendid-int--docendid-int--copy)	
+[PrintEJPeriodicIndexes](#3310-string-printejperiodic-int--zstartid-int--docstartid-int--zendid-int--docendid-int--copy)
+[PrintEndDayReport](#3311-string-printenddayreport-)	
 
 
 ###3.4 Utility
