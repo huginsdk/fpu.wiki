@@ -39,24 +39,24 @@
 [PrintAdjustment](#3210-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)		
 [Correction](#3211-string-correction-)	
 [Void](#3212-string-voidint-pluno-decimal-quantity)<br>
-[VoidDepartment](#3213-string-voiddepartment-int-deptid-string-deptname-decimal-quantity)	
-[PrintSubtotal](#3214-string-printsubtotal-bool-hardcopy)	
-[PrintPayment](#3215-string-printpayment-int-paymenttype-int-index-decimal-paidtotal)	
-[GetEFTCardInfo](#3216-string-geteftcardinfodecimal-amount)<br>	
+[VoidDepartment](#3213-string-voiddepartmentint-deptid-string-deptname-decimal-quantity)	
+[PrintSubtotal](#3214-string-printsubtotalbool-hardcopy)	
+[PrintPayment](#3215-string-printpaymentint-paymenttype-int-index-decimal-paidtotal)	
+[GetEFTCardInfo](#3216-string-geteftcardinfodecimalamount)<br>	
 [GetEFTAuthorisation](#3217-string-geteftauthorisationdecimal-amount-int-installment-string-cardnumber)<br>
-[SaveCardInfoList](#3218-string-savecardinfolist-string--cardlist)<br>
-[VoidEFTPayment](#3219-string-voideftpayment-int-acquierid-intbatchno-int-stanno)<br>
-[RefundEFTPayment](#3220-string-refundeftpayment-int-acquierid)<br>
-[GetEFTSlipCopy](#3221-string-geteftslipcopy-int-acquierid-int-batchno-int-stanno-int-zno-int-receiptno)<br>
+[SaveCardInfoList](#3218-string-savecardinfoliststring--cardlist)<br>
+[VoidEFTPayment](#3219-string-voideftpaymentint-acquierid-intbatchno-int-stanno)<br>
+[RefundEFTPayment](#3220-string-refundeftpaymentint-acquierid)<br>
+[GetEFTSlipCopy](#3221-string-geteftslipcopyint-acquierid-int-batchno-int-stanno-int-zno-int-receiptno)<br>
 [GetBankListOnEFT](#3222-getbanklistoneft-)<br>
 [GetSalesInfo](#3223-string-getsalesinfo-)		
-[VoidPayment](#3224-string-voidpayment-int-paymentsequenceno)	
-[CloseReceipt](#3225-string-closereceipt-bool-slipcopy)		
+[VoidPayment](#3224-string-voidpaymentint-paymentsequenceno)	
+[CloseReceipt](#3225-string-closereceiptbool-slipcopy)		
 [VoidReceipt](#3226-string-voidreceipt-)	
 [PrintReceiptBarcode](#3227-string-printreceiptbarcodestring-barcode)	
-[PrintRemarkLine](#3228-string-printremarkline-string--lines)	
+[PrintRemarkLine](#3228-string-printremarklinestring--lines)	
 [PrintJSONDocument](#3229-string-printjsondocumentstring-jsonstr)
-[PrintJSONDocumentDeptOnly](#3230-string-printjsondocumentdeptonly-string-jsonstr)
+[PrintJSONDocumentDeptOnly](#3230-string-printjsondocumentdeptonlystring-jsonstr)
 
 ### 3.3Reports  
 
