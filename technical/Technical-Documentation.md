@@ -964,7 +964,8 @@ Errors:
 |    71                             |    ERR_VAT_NOT_DEFINED     |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
-####3.2.4. string PrintAdvanceDocumentHeader ( string tckn, string name, decimal amount )
+####3.2.4. string PrintAdvanceDocumentHeader (string tckn, string name, decimal amount)
+
 Prints advance document
 
 Parameters:
@@ -988,7 +989,8 @@ Errors:
 |    71                             |    ERR_VAT_NOT_DEFINED     |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
-####3.2.5. string PrintCollectionDocumentHeader ( string invoiceSerial, DateTime invoiceDate, decimal amount, string subscriberNo, string institutionName, decimal comissionAmount )
+####3.2.5. string PrintCollectionDocumentHeader (string invoiceSerial, DateTime invoiceDate, decimal amount, string subscriberNo, string institutionName, decimal comissionAmount)
+
 Prints collection document
 
 | _name_ | description | type
@@ -1013,7 +1015,8 @@ Errors:
 |    71                             |    ERR_VAT_NOT_DEFINED     |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
-####3.2.6. string PrintFoodDocumentHeader ( )
+####3.2.6. string PrintFoodDocumentHeader ()
+
 Starts food document
 
 Return value:
@@ -1028,7 +1031,7 @@ Errors:
 |    71                             |    ERR_VAT_NOT_DEFINED     |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
-####3.2.7. string PrintParkDocument (string plate, DateTime entrenceDate )
+####3.2.7. string PrintParkDocument (string plate, DateTime entrenceDate)
 
 Prints car parking document
 
@@ -1561,7 +1564,7 @@ Errors:
 |-----------------------------------|--------------------------------|
 |    3                              |    ERR_INVALID_STATE           |
 
-####3.2.29. PrintJSONDocument(string jsonStr)
+####3.2.29. string PrintJSONDocument(string jsonStr)
 
 Prints JSON Object string as a sale document. You have to sign in with Cashier 9 because products saved when selling.  
 
@@ -1693,7 +1696,8 @@ Return value:
 
     <ErrCode>|<Status>
 
-####3.2.30. PrintJSONDocumentDeptOnly(string jsonStr)
+####3.2.30. string PrintJSONDocumentDeptOnly(string jsonStr)
+
 Prints Hugin Json sales document. (You can find Hugin Json Sale Document Object under at PrintJSONDocument title) 
 ECR must be in selling state. It means PrintDocumentHeader called before.
 The sample Json document placed under PrintJSONDocument title.
