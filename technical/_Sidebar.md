@@ -43,6 +43,7 @@
 [PrintReceiptBarcode](#3214-string-printreceiptbarcodestring-barcode)	
 [PrintRemarkLine](#3215-string-printremarkline-string--lines)	
 [PrintJSONDocument](#3216-printjsondocumentstring-jsonstr)	
+[GetSalesInfo](#3223-string-getsalesinfo-)
 
 ### 3.3Reports  
 
