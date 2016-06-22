@@ -1231,7 +1231,7 @@ Errors:
 |-----------------------------------|---------------------------|
 |    3                              |    ERR_INVALID_STATE      |
 
-####3.2.15. string PrintPayment (int paymentType, int index, decimal paidTotal)
+####3.2.15. string PrintPayment(int paymentType, int index, decimal paidTotal)
 
 Keeps payment until payment amount equals to subtotal. If payments total equals to subtotal, all payment printed together. Sales application can void payment if payments has not printed.
 
