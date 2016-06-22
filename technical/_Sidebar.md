@@ -34,7 +34,7 @@
 [PrintCollectionDocumentHeader](#325-string-printcollectiondocumentheader-string-invoiceserial-datetime-invoicedate-decimal-amount-string-subscriberno-string-institutionname-decimal-comissionamount)
 [PrintFoodDocumentHeader](#326-string-printfooddocumentheader-)
 [PrintParkDocument](#327-string-printparkdocument-string-plate-datetime-entrancedate)	
-[PrintItem](#328-string-printitem-int-pluno-decimal-quantity-decimal-amount-string-name-int-deptid-int-weighable)
+[PrintItem](#328-string-printitem-int-pluno-decimal-quantity-decimal-amount-string-name-int-deptid-int-weighable)<br>
 [PrintDepartment](#329-string-printdepartment-int-deptid-decimal-quantity-decimal-amount-string-name-int-weighable)	
 [PrintAdjustment](#3210-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)		
 [Correction](#3211-string-correction-)	
