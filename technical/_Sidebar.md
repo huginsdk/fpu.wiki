@@ -42,7 +42,7 @@
 [VoidDepartment](#3213-string-voiddepartmentint-deptid-string-deptname-decimal-quantity)	
 [PrintSubtotal](#3214-string-printsubtotalbool-hardcopy)	
 [PrintPayment](#3215-string-printpaymentint-paymenttype-int-index-decimal-paidtotal)	
-[GetEFTCardInfo](#3216-string-geteftcardinfodecimalamount)<br>	
+[GetEFTCardInfo](#3216-string-geteftcardinfodecimalamount)	
 [GetEFTAuthorisation](#3217-string-geteftauthorisationdecimal-amount-int-installment-string-cardnumber)<br>
 [SaveCardInfoList](#3218-string-savecardinfoliststring--cardlist)<br>
 [VoidEFTPayment](#3219-string-voideftpaymentint-acquierid-intbatchno-int-stanno)<br>
