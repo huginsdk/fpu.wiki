@@ -1211,7 +1211,7 @@ Return value:
 
 
 
-####3.2.14. string PrintSubtotal (bool hardcopy)
+####3.2.14. string PrintSubtotal(bool hardcopy)
 
 Prints or gets subtotal of current document.
 
