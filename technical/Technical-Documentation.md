@@ -1568,7 +1568,7 @@ Errors:
 
 Prints JSON Object string as a sale document. You have to sign in with Cashier 9 because products saved when selling.  
 
-HUGIN JSON Sale Document Object:
+HUGIN JSON PLU Sale Document Object:
 
 ```csharp
 class Adjustment
@@ -1576,6 +1576,7 @@ class Adjustment
         public Adjustmenttype = AdjustmentType.Discount;
         public decimal Amount = 0m;
         public int percentage = 0;
+        public string Note;
     }
     class PaymentInfo
     {
@@ -1593,6 +1594,7 @@ class Adjustment
         public int DeptId;
         public int Status;
         public Adjustment Adj = null;
+        public string Note;
     }
     class JSONDocument
     {
@@ -1602,6 +1604,7 @@ class Adjustment
         public List<String> FooterNotes = new List<string>();
     }
 ```
+NOTE : Note areas on JSONItem and Adjustment, only used for PrintJSONDocumentDeptOnly
 
 Parameters:
 
@@ -1701,6 +1704,14 @@ Return value:
 Prints Hugin Json sales document. (You can find Hugin Json Sale Document Object under at PrintJSONDocument title) 
 ECR must be in selling state. It means PrintDocumentHeader called before.
 The sample Json document placed under PrintJSONDocument title.
+
+Note areas on JSONItem and Adjustment objects can be used for this function.
+Notes can be placed after sale item and item adjustments.
+Notes must be max 2 line:
+    2 x 48 characters for FP300 Printers
+    2 x 36 characters for FT202 Printers
+
+Note is a just one string, so for second line you must split your string with '\0' character.
 
 Parameters:
 
