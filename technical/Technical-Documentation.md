@@ -1298,7 +1298,7 @@ Parameters:
 | _name_ | description | type
 | --- | --- | --- |
 | amount | requested payment amount  | Decimal(999999,99) |
-| installment | installement | Int(99) |
+| installment | The number of installments selected by sales application| Int(99) |
 | cardNumber | First six characters of card number which get by GetCardInfo() function. This field is _optional_. |  String(6) |
 
 Return value:
@@ -1307,11 +1307,13 @@ Return value:
 
 | _name_             | description                  | type               |
 |--------------------|------------------------------|--------------------|
+| Subtotal           | Subtotal of document         | Decimal(999999,99) |
 | ProvisionID        | Provision id of transaction  | Int                |
-| Amount             | Paid amount                  | Decimal(999999,99) |
-| AppliedInstallment | Applied installment          | Int(99)            |
-| BankInfo           | Issuer bank info             | String(3)          |
+| Amount             | Amount which is paid by EFT   | Decimal(999999,99) |
+| AppliedInstallment | The number of installments which is applied to payment. Installments number may be different from given value as parameter because some bank application allows only entering installments number on EFT-POS.          | Int(99)            |
+| AcquirerId         | Acquirer bank id             | String(3)          |
 | BIN                | First six characters of card | String(6)          |
+| IssuerId           | Issuer bank id             | String(3)          |
 
 
 Errors:
@@ -1345,15 +1347,15 @@ Return value:
 
 ####3.2.19. string VoidEFTPayment(int acquierID, int batchNo, int stanNo)
 
-Voids payment that done by EFT-POS
+Voids payment that done by EFT-POS. This function allows void all amount of payment which paid by credit card after receipt closed.
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _acquierID_ | Bank acquier id on pos bank list | int(9999)
-| _batchNo_ | slip batch no | int(9999)
-| _stanNo_ | slip stan no | int(9999)
+| _acquierID_ | Acquier id is a bank institution that processes credit or debit card payments. Before the void payment, Sales application should get  bank application list from EFT device with calling GetBankListOnEFT() and then Operator choses the bank application that process void operation. | int(9999)
+| _batchNo_ | slip batch no which writes on slip. Operator enters this value according to slip copy. | int(9999)
+| _stanNo_ | slip stan(sequnece) no which writes on slip. Operator enters this value according to slip copy. | int(9999)
 
 Return value:
 
@@ -1369,14 +1371,14 @@ Errors:
 
 ####3.2.20. string RefundEFTPayment(int acquierID)
 
-Starts refund operation on EFT-POS
+Starts refund operation on EFT-POS. This function allows to partial refund of credit card payment after receipt is closed.
 
 
 Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _acquierID_ | Bank acquier id on pos bank list | int(9999)
+| _acquierID_ | Acquier id is a bank institution that processes credit or debit card payments. Before the refund partial payment amount, Sales application should get bank application list from EFT device with calling GetBankListOnEFT() and then Operator choses the bank application that process void operation. | int(9999)
 
 Return value:
 
