@@ -1303,7 +1303,7 @@ Parameters:
 
 Return value:
 
-	<ErrCode>|Status>|<ProvisionID>|<Amount>|<AppliedInstallment>|<BankInfo>|<BIN>
+	<ErrCode>|Status>|<Subtotal>|<ProvisionID>|<Amount>|<AppliedInstallment>|<AcquirerId>|<BIN>|<IssuerId>
 
 | _name_             | description                  | type               |
 |--------------------|------------------------------|--------------------|
