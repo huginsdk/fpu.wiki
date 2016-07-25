@@ -141,13 +141,16 @@ Sending connection object and device info, matching with device via Compact Prin
 MainForm.SetFiscalId(txtFiscalId.Text);
 
 DeviceInfo serverInfo = new DeviceInfo();
-serverInfo.Brand = System.Environment.MachineName;
+serverInfo.Brand = "APOS"; //Max size 20
+serverInfo.Model = "APOS NEW GEN" // //Max size 20
+serverInfo.TerminalNo = txtFiscalId.Text.PadLeft(10, '0'); // Fiscal ID of the ECR. Length is 10
+serverInfo.SerialNum  = CreateMD5(GetMBId()).Substring(0, 8); // Unique id of the External Device. Motherboard id or MAC address. Max length is 16
+serverInfo.Version = new FileInfo(System.Reflection.Assembly.GetExecutingAssembly().Location).LastWriteTime.ToShortDateString(); // Software version. Max length is 20.
+
+// For TCP connection, Set parameters were listed below for only TCP connection.
 serverInfo.IP = System.Net.IPAddress.Parse(GetIPAddress());
 serverInfo.IPProtocol = IPProtocol.IPV4;
-serverInfo.Model = CreateMD5(GetMBId()).Substring(0, 8);// "FP300";
 serverInfo.Port = Convert.ToInt32(txtTcpPort.Text);
-serverInfo.TerminalNo = txtFiscalId.Text.PadLeft(8, '0');
-serverInfo.Version = new FileInfo(System.Reflection.Assembly.GetExecutingAssembly().Location).LastWriteTime.ToShortDateString();
 
 if (conn.IsOpen)
 {
