@@ -1576,16 +1576,33 @@ Prints JSON Object string as a sale document. You have to sign in with Cashier 9
 HUGIN JSON PLU Sale Document Object:
 
 ```csharp
-class Adjustment
+	
+	enum PaymentType
+	{
+		CASH,
+		CREDIT,
+		CHECK,
+		F_CURRENCY
+	}
+	enum AdjustmentType : sbyte
+	{
+		FEE,
+		PERCENT_FEE,
+		DISCOUNT,
+		PERCENT_DISCOUNT
+	}
+	
+	class Adjustment
     {
-        public Adjustmenttype = AdjustmentType.Discount;
+        public AdjustmentType Type = AdjustmentType.Discount;
         public decimal Amount = 0m;
         public int percentage = 0;
-        public string Note;
+        public string NoteLine1;
+        public string NoteLine2;
     }
     class PaymentInfo
     {
-        public Paymenttype = 0;
+        public PaymentType Type = 0;
         public int Index = 0;
         public decimal PaidTotal = 0.00m;
     }
@@ -1599,8 +1616,16 @@ class Adjustment
         public int DeptId;
         public int Status;
         public Adjustment Adj = null;
-        public string Note;
+        public string NoteLine1;
+        public string NoteLine2;
     }
+	class EndOfReceipt
+	{
+		public bool CloseReceiptFlag = true;
+		public bool BarcodeFlag = false;
+		public string Barcode;	
+	} 
+	
     class JSONDocument
     {
         public List<JSONItem> FiscalItems = new List<JSONItem>();
@@ -1609,7 +1634,7 @@ class Adjustment
         public List<String> FooterNotes = new List<string>();
     }
 ```
-NOTE : Note areas on JSONItem and Adjustment, only used for PrintJSONDocumentDeptOnly
+NOTE : NoteLine1 and NoteLine2  areas on JSONItem and Adjustment, only used for PrintJSONDocumentDeptOnly and  PrintSalesDocument funcs.
 
 Parameters:
 
@@ -1619,85 +1644,86 @@ Parameters:
 
 Sample JSON;
 
-    {
-	"FiscalItems" : [{
-			"Id" : 13,
-			"Quantity" : 1.0,
-			"Price" : 7.0,
-			"Name" : "PARLIAMENT          ",
-			"DeptId" : 1,
-			"Status" : 0,
-			"Adj" : null
-		}, {
-			"Id" : 18,
-			"Quantity" : 5.0,
-			"Price" : 6.50,
-			"Name" : "COLGATE             ",
-			"DeptId" : 2,
-			"Status" : 0,
-			"Adj" : null
-		}, {
-			"Id" : 14,
-			"Quantity" : 1.0,
-			"Price" : 5.50,
-			"Name" : "WINSTON             ",
-			"DeptId" : 1,
-			"Status" : 0,
-			"Adj" : null
-		}, {
-			"Id" : 7,
-			"Quantity" : 8.0,
-			"Price" : 0.5,
-			"Name" : "YUMURTA             ",
-			"DeptId" : 2,
-			"Status" : 0,
-			"Adj" : null
-		}, {
-			"Id" : 4,
-			"Quantity" : 1.0,
-			"Price" : 15.88,
-			"Name" : "KAŞAR PEYNİR        ",
-			"DeptId" : 4,
-			"Status" : 1,
-			"Adj" : null
-		}, {
-			"Id" : 16,
-			"Quantity" : 1.0,
-			"Price" : 2.34,
-			"Name" : "ŞEFTALİ             ",
-			"DeptId" : 4,
-			"Status" : 1,
-			"Adj" : null
-		}, {
-			"Id" : 6,
-			"Quantity" : 1.0,
-			"Price" : 1.15,
-			"Name" : "ANKARA MAKARNA      ",
-			"DeptId" : 3,
-			"Status" : 0,
-			"Adj" : null
-		}, {
-			"Id" : 2,
-			"Quantity" : 1.0,
-			"Price" : 4.42,
-			"Name" : "BULGUR              ",
-			"DeptId" : 2,
-			"Status" : 1,
-			"Adj" : null
-		}
+   {
+	"FiscalItems":[{
+	"Id":13,
+	"Quantity":1.0,
+	"Price":11.0,
+	"Name":"PARLIAMENT",
+	"DeptId":1,
+	"Status":0,
+	"Adj":null,
+	"NoteLine1":"SİGARA SAĞLIĞA ZARARLIDIR"
+	},{
+	"Id":7,
+	"Quantity":25.0,
+	"Price":0.70,
+	"Name":"YUMURTA",
+	"DeptId":3,
+	"Status":0,
+	"Adj":{"Type":3,"Amount":-0.88,"percentage":5},
+	"NoteLine1":"DOĞAL KÖY YUMURTASI"
+	},{
+	"Id":9,
+	"Quantity":2.0,
+	"Price":1.2,
+	"Name":"ÜLKER ÇİZİ",
+	"DeptId":3,"Status":0,
+	"Adj":null
+	},{
+	"Id":3,
+	"Quantity":1.35,
+	"Price":11.95,
+	"Name":"BEYAZ PEYNİR",
+	"DeptId":3,
+	"Status":1,
+	"Adj":null
+	},{
+	"Id":5,
+	"Quantity":1.0,
+	"Price":8.95,
+	"Name":"YOĞURT",
+	"DeptId":3,
+	"Status":0,
+	"Adj":{"Type":1,"Amount":0.45,"percentage":5,"NoteLine1":"SÜT HAFTASI ÖZEL İNDİRİMİ"}
+	},{
+	"Id":2,
+	"Quantity":2.5,
+	"Price":4.49,
+	"Name":"BULGUR",
+	"DeptId":2,
+	"Status":1,
+	"Adj":null
+	}],
+"Adjustments":[{
+	"Type":3,
+	"Amount":-10.02,
+	"percentage":15,
+	"NoteLine1":"ÖZEL MÜŞTERİ İNDİRİMİ"
+	}],
+"Payments":[{
+	"Type":0,
+	"Index":0,
+	"PaidTotal":20.0,
+	"SequenceNo":0
+	},{
+	"Type":1,
+	"Index":0,
+	"PaidTotal":36.76,
+	"SequenceNo":1
+	}],
+"FooterNotes":[
+	"ÜRÜN İNDİRİMİ  :    *0,43",
+	"ARATOP İNDİRİMİ:   *10,02",
+	"TOPLAM İNDİRİM :   *10,45",
+	"   **** İYİ GÜNLER ****",
+	" www.hugin.com.tr",
+	" 0212 212 2121",
+	" MERSİS NO: 121244112344123124"
 	],
-	"Payments" : [{
-			"Type" : 0,
-			"Index" : 0,
-			"PaidTotal" : 37.10
-		}, {
-			"Type" : 0,
-			"Index" : 0,
-			"PaidTotal" : 35.69
-		}
-	],
-	"FooterNotes" : null
+"EndOfReceiptInfo":{"CloseReceiptFlag":false,"BarcodeFlag":false,"Barcode":null}
 }
+
 
 
 Return value:
@@ -1716,8 +1742,6 @@ Notes must be max 2 line:
     2 x 48 characters for FP300 Printers
     2 x 36 characters for FT202 Printers
 
-Note is a just one string, so for second line you must split your string with '\0' character.
-
 Parameters:
 
 | _name_ | description | type
@@ -1727,6 +1751,22 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>
+
+####3.2.31. string PrintSalesDocument(string jsonStr)
+
+Prints Hugin Json sales document. (Differents with PrintJSONDocumentDeptOnly, this function send sales document info in one packege to printer, so its more faster ) 
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _jsonStr_ | json object | string |
+
+Return value:
+
+    <ErrCode>|<Status>|<ZId>|<ReceiptId>|<Date>|<Time>|<DocumentType>|
+    Payment info block repeats for each payment
+    <PaymentType>|<Index>|<PaidTotal>|<PaymentNote>
 
 ###3.3.Reports
 Sales application can trigger ECR for take report. Functions for report listed at this subject. Sales application may reveive report content without print lines. In such a case, some function takes _copy_ paramter, it means print report on paper or get only report content or either print and get content. 
