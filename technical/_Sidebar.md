@@ -57,6 +57,7 @@
 [PrintRemarkLine](#3228-string-printremarklinestring--lines)	
 [PrintJSONDocument](#3229-string-printjsondocumentstring-jsonstr)
 [PrintJSONDocumentDeptOnly](#3230-string-printjsondocumentdeptonlystring-jsonstr)
+[PrintSalesDocument](#3231-string-printsalesdocumentstring-jsonstr)
 
 ### 3.3Reports  
 
