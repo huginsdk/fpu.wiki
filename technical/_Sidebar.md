@@ -21,12 +21,12 @@
 [SaveCashier](#3116-string-savecashier-int-cashierid-string-cashiername-string-cashierpass)<br>		
 [GetCashier](#3117-string-getcashier-int--cashierid)<br>	
 [SaveProduct](#3118-string-saveproduct-int-pluno-string-productname-int-deptid-decimal-price-int-weighable-string-barcode-int-subcatid)<br>		
-[GetProduct](#3119-string-getproductint-pluno)<br>	
+[GetProduct](#3119-string-getproduct-int--pluno)<br>	
 [LoadGraphicLogo](#3120-string-loadgraphiclogo-systemdrawingimage-imageobject)<br>	
 [SaveProgramOptions](#3121-string-saveprogramoptions-int--progname-string--progvalue)<br>	
 [GetProgramOptions](#3122-string-getprogramoptions-int--progname)<br>
 [GetEndOfReceiptNote](#3123-string-getendofreceiptnote-int--index)<br>
-[SetEndOfReceiptNote](#3124-string-setendofreceiptnoteint-index-string-line)<br>	
+[SetEndOfReceiptNote](#3124-string-setendofreceiptnote-int--index-string--line)<br>	
 
 ### 3.2 Sale  
 
