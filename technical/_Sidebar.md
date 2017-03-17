@@ -25,7 +25,7 @@
 [SaveProgramOptions](#3120string-saveprogramoptions-int--progname-string--progvalue)	
 [GetProgramOptions](#3121string-getprogramoptions-int--progname)	
 
-###3.2 Sale  
+### 3.2 Sale  
 
 [PrintDocumentHeader](#321-string-printdocumentheader)	
 [PrintDocumentHeader](#322-string-printdocumentheader-string-tckn_vkn-decimal-amount-int-doctype)
@@ -75,7 +75,7 @@
 [PrintEndDayReport](#3311-string-printenddayreport-)	
 
 
-###3.4 Utility
+### 3.4 Utility
 
 [CheckPrinterStatus](#341-string-checkprinterstatus-)	
 [SignInCashier](#342-string-signincashier-int--id-string--password)		
