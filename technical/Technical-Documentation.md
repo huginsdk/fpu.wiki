@@ -829,7 +829,7 @@ Errors:
 |    115          |    ERR_INVALID_NAME           |
 |    116          |    ERR_INVALID_BARCODE        |
 
-#### 3.1.19.string GetProduct(int pluNo)
+#### 3.1.19. string GetProduct (int pluNo)
 
 Gets product in given plu number
 
@@ -849,7 +849,7 @@ Errors:
 |-----------------|-------------------------------|
 |    114          |    ERR_INVALID_PLUNO          |
 
-#### 3.1.20.string LoadGraphicLogo (System.Drawing.Image imageObject)
+#### 3.1.20. string LoadGraphicLogo (System.Drawing.Image imageObject)
 
 Loads graphical logo
 
@@ -869,7 +869,7 @@ Return value:
 |-----------------|-------------------------------|
 |      6          |    ERR_OPERATION_FAILED       |
 
-#### 3.1.21.string SaveProgramOptions (int  progName, string  progValue)
+#### 3.1.21. string SaveProgramOptions (int  progName, string  progValue)
 
 Saves program option value
 
@@ -890,7 +890,7 @@ Return value:
 |-----------------|-------------------------------|
 |      117        |    ERR_INVALID_OPTION         |
 
-#### 3.1.22.string GetProgramOptions (int  progName)
+#### 3.1.22. string GetProgramOptions (int  progName)
 
 Gets program option value
 
@@ -904,7 +904,7 @@ Return value:
 
     <ErrCode>|<Status>|<ProgramOptionValue>
 
-#### 3.1.23.string GetEndOfReceiptNote (int  index)
+#### 3.1.23. string GetEndOfReceiptNote (int  index)
 
 Gets notes which programmed to end of receipt on ECR.
    
@@ -918,7 +918,7 @@ Return value:
 
     <ErrCode>|<Status>|<Line>    
 
-#### 3.1.24.string SetEndOfReceiptNote (int  index, string line)
+#### 3.1.24. string SetEndOfReceiptNote (int  index, string line)
 
 Sets end of receipt note lines to ECR.
    
@@ -937,7 +937,7 @@ Return value:
     
 ### 3. 2.Sale
 
-#### 3.2.1. string PrintDocumentHeader()
+#### 3.2.1. string PrintDocumentHeader ()
 
 Starts fiscal receipt.
 
@@ -1165,7 +1165,7 @@ Errors:
 |    59                             |    ERR_DAILY_PLU_LIMIT        |
 |    72                             |    ERR_SECTION_NOT_DEFINED    |
 
-#### 3.2.9. string PrintDepartment(int deptId, decimal quantity, decimal amount, string name, int weighable)
+#### 3.2.9. string PrintDepartment (int deptId, decimal quantity, decimal amount, string name, int weighable)
 
 Prints sale item
 
@@ -1242,7 +1242,7 @@ Errors:
 |    52                             |    ERR_RCPT_SALE_COUNT    |
 |    55                             |    ERR_INVALID_CORR       |
 
-#### 3.2.12. string Void(int PLUNo, decimal quantity)
+#### 3.2.12. string Void (int PLUNo, decimal quantity)
 
 Voids a sold item on document
 
@@ -1265,7 +1265,7 @@ Errors:
 |    54                             |    ERR_INVALID_VOID       |
 |    73                             |    ERR_PLU_NOT_DEFINED    |
 
-#### 3.2.13. string VoidDepartment(int deptId, string deptName, decimal quantity)
+#### 3.2.13. string VoidDepartment (int deptId, string deptName, decimal quantity)
 
 Voids a sold item on document
 
@@ -1282,7 +1282,7 @@ Return value:
 
 
 
-#### 3.2.14. string PrintSubtotal(bool hardcopy)
+#### 3.2.14. string PrintSubtotal (bool hardcopy)
 
 Prints or gets subtotal of current document.
 
@@ -1302,7 +1302,7 @@ Errors:
 |-----------------------------------|---------------------------|
 |    3                              |    ERR_INVALID_STATE      |
 
-#### 3.2.15. string PrintPayment(int paymentType, int index, decimal paidTotal)
+#### 3.2.15. string PrintPayment (int paymentType, int index, decimal paidTotal)
 
 Keeps payment until payment amount equals to subtotal. If payments total equals to subtotal, all payment printed together. Sales application can void payment if payments has not printed.
 
@@ -1329,7 +1329,7 @@ Errors:
 |    75                             |    ERR_CURRENCY_NOT_DEFINED    |
 |    94                             |    ERR_NOT_ENOUGH_MONEY        |
 
-#### 3.2.16. string GetEFTCardInfo(decimal amount);
+#### 3.2.16. string GetEFTCardInfo (decimal amount);
 
 To get Credit card info before EFT payment, this function called.  
 
@@ -1360,7 +1360,7 @@ Errors:
 |    74                             |    ERR_CREDIT_NOT_DEFINED      |
 |    172                            |    ERR_EFT_INCORRECT_CARD      |
 
-#### 3.2.17. string GetEFTAuthorisation(decimal amount, int installment, string cardNumber)
+#### 3.2.17. string GetEFTAuthorisation (decimal amount, int installment, string cardNumber)
 
 Takes payment from EFT-POS. To use this function, EFT-POS has to interated with ECR. EFT payment printed after payment total equals to subtotal.
 
@@ -1412,7 +1412,7 @@ Errors:
 |    58                             |    ERR_PAYMENT_LIMIT           |
 |    74                             |    ERR_CREDIT_NOT_DEFINED      |
 
-#### 3.2.18. string SaveCardInfoList(string[] cardList)
+#### 3.2.18. string SaveCardInfoList (string[] cardList)
 
 Saves BIN list
 
@@ -1432,7 +1432,7 @@ Return value:
 |    3                              |    ERR_INVALID_STATE           |
 |    5                              |    ERR_INVALID_PRM             |
 
-#### 3.2.19. string VoidEFTPayment(int acquierID, int batchNo, int stanNo)
+#### 3.2.19. string VoidEFTPayment (int acquierID, int batchNo, int stanNo)
 
 Voids payment that done by EFT-POS. This function allows void all amount of payment which paid by credit card after receipt closed.
 
@@ -1456,7 +1456,7 @@ Errors:
 |    5                              |    ERR_INVALID_PRM             |
 |    176                            |    ERR_EFT_VOID_FAIL           |
 
-#### 3.2.20. string RefundEFTPayment(int acquierID)
+#### 3.2.20. string RefundEFTPayment (int acquierID)
 
 Starts refund operation on EFT-POS. This function allows to partial refund of credit card payment after receipt is closed.
 
@@ -1480,7 +1480,7 @@ Errors:
 |    5                              |    ERR_INVALID_PRM             |
 |    177                            |    ERR_EFT_RETURN_FAIL         |
 
-#### 3.2.21. string  GetEFTSlipCopy(int acquierID, int batchNo, int stanNo, int zNo, int receiptNo)
+#### 3.2.21. string  GetEFTSlipCopy (int acquierID, int batchNo, int stanNo, int zNo, int receiptNo)
 
 Gets EFT slip copy. You can get with batch no & stan no or Z no & receipt no parameters. Acquier id area is neccesary both.
 
@@ -1506,7 +1506,7 @@ Errors:
 |    5                              |    ERR_INVALID_PRM             |
 |    177                            |    ERR_EFT_RETURN_FAIL         |
 
-#### 3.2.22. string GetBankListOnEFT()
+#### 3.2.22. string GetBankListOnEFT ()
 
 Gets bank list on EFT-POS
 
@@ -1524,7 +1524,7 @@ Errors:
 |    5                              |    ERR_INVALID_PRM             |
 |    177                            |    ERR_EFT_RETURN_FAIL         |
 
-#### 3.2.23. string GetSalesInfo()
+#### 3.2.23. string GetSalesInfo ()
 
 Gets sales info
 
@@ -1554,7 +1554,7 @@ Errors:
 |-----------------------------------|--------------------------------|
 |    3                              |    ERR_INVALID_STATE           |
 
-#### 3.2.24. string VoidPayment(int paymentSequenceNo)
+#### 3.2.24. string VoidPayment (int paymentSequenceNo)
 
 Voids payment if there is unpaid amount. Payments must be not printed.
 
@@ -1576,7 +1576,7 @@ Errors:
 |    54                             |    ERR_INVALID_VOID            |
 |    176                            |    ERR_EFT_VOID_FAIL           |
 
-#### 3.2.25. string CloseReceipt(bool slipCopy)
+#### 3.2.25. string CloseReceipt (bool slipCopy)
 
 Closes receipt
 
@@ -1611,7 +1611,7 @@ Errors:
 |-----------------------------------|--------------------------------|
 |    3                              |    ERR_INVALID_STATE           |
 
-#### 3.2.27. string PrintReceiptBarcode(string barcode)
+#### 3.2.27. string PrintReceiptBarcode (string barcode)
 
 Prints barcode on receipt footer. Barcode format is code128. Only one barcode can print for each receipt. This function is supported only FP300 model.
 
@@ -1653,7 +1653,7 @@ Errors:
 |-----------------------------------|--------------------------------|
 |    3                              |    ERR_INVALID_STATE           |
 
-#### 3.2.29. string PrintJSONDocument(string jsonStr)
+#### 3.2.29. string PrintJSONDocument (string jsonStr)
 
 Prints JSON Object string as a sale document. You have to sign in with Cashier 9 because products saved when selling.  
 
@@ -1814,7 +1814,7 @@ Return value:
 
     <ErrCode>|<Status>
 
-#### 3.2.30. string PrintJSONDocumentDeptOnly(string jsonStr)
+#### 3.2.30. string PrintJSONDocumentDeptOnly (string jsonStr)
 
 Prints Hugin Json sales document. (You can find Hugin Json Sale Document Object under at PrintJSONDocument title) 
 ECR must be in selling state. It means PrintDocumentHeader called before.
@@ -1836,7 +1836,7 @@ Return value:
 
     <ErrCode>|<Status>
 
-#### 3.2.31. string PrintSalesDocument(string jsonStr)
+#### 3.2.31. string PrintSalesDocument (string jsonStr)
 
 Prints Hugin Json sales document. (Differents with PrintJSONDocumentDeptOnly, this function send sales document info in one packege to printer, so its more faster ) 
 
@@ -1852,7 +1852,7 @@ Return value:
     Payment info block repeats for each payment
     <PaymentType>|<Index>|<PaidTotal>|<PaymentNote>
 
-#### 3.2.32. string PrintCurrentAccountCollectionDocumentHeader(string tcknVkn, string customerName, string docSerial, DateTime docDate, decimal amount)
+#### 3.2.32. string PrintCurrentAccountCollectionDocumentHeader (string tcknVkn, string customerName, string docSerial, DateTime docDate, decimal amount)
 
 Prints current acount collection document header 
 
@@ -1872,7 +1872,7 @@ Return value:
     <ErrCode>|<Status>|<DocumentNo>
 
 
-#### 3.2.33. string PrintReceiptBarcode(int barcodeType, string barcode)
+#### 3.2.33. string PrintReceiptBarcode (int barcodeType, string barcode)
 
 Prints barcode with choosen type to end of receipt. (For Vx675 model)
 
@@ -1924,7 +1924,7 @@ Common Error codes in report functions are,
 |    38                             |    ERR_EJ_FULL          |
 |    5                              |    ERR_INVALID_PRM      |
 
-#### 3.3.1. string PrintXReport(int copy)
+#### 3.3.1. string PrintXReport (int copy)
 
 Prints X report. X report includes all Z report contents but X report is not fiscal report. X report provides to see Z report contents without reset payments
 
@@ -1963,7 +1963,7 @@ Errors:
 |    59                             |    ERR_DAILY_PLU_LIMIT    |
 
 
-#### 3.3.3. PrintSystemInfoReport(int copy)
+#### 3.3.3. PrintSystemInfoReport (int copy)
 
 Prints system info report.
 
@@ -1973,7 +1973,7 @@ Parameters:
 | --- | --- | --- |
 | _copy_ | printer target copy option  | Int(1-3) |
 
-#### 3.3.4. PrintReceiptTotalReport(int copy)
+#### 3.3.4. PrintReceiptTotalReport (int copy)
 
 Prints receipt summary report. This report includes totals of sales grouped by receipt.
 
@@ -2102,7 +2102,7 @@ Return value:
 
     <ErrCode>|<Status>|<DocNo>|<ZNo>
 
-#### 3.3.11. string PrintEJDetail(int copy)
+#### 3.3.11. string PrintEJDetail (int copy)
 
 Prints report that general information about the use of EJ.
 EJ No, Frist Z no, Last Z no, First Receipt no, Last Receipt No, Total EJ Line, Used EJ Line
@@ -2116,7 +2116,7 @@ Return value:
     <ErrCode>|<Status>|<EJNo>|<FirstZNo>|<FirstReceiptNo>|<LastZNo>|<LastReceiptNo>|<TotalEJLine>|<UsedEJLine>
 
 
-#### 3.3.12. string PrintEndDayReport()
+#### 3.3.12. string PrintEndDayReport ()
 
 Prints end day report on EFT-POS
 
