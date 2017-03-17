@@ -433,6 +433,12 @@ Customer has to set some settings to start selling. To change settings authorize
 2- VAT
 3- Department
 4- PLU
+5- Credit Info
+6- Foreign Currency Info
+7- Main/Sub Product Category
+8- Cashier Info
+9- Graphic Logo
+10- End of Receipt Note
 
 Other settings are important as well as listed above, but not oppose to selling.
 
@@ -547,7 +553,38 @@ Errors:
 |    113    |    ERR_INVALID_DEPTNO     |
 |    115    |    ERR_INVALID_NAME       |
 
-####3.1.6. string GetDepartment (int  deptId)
+####3.1.6. string SetDepartment (int id, string name, int vatId, decimal price, int weighable, decimal limit)  
+
+Has the same features as the upper function with a difference. Extra parameter "limit", sets maximum departmant sales amount for each sales row.
+
+For Example:  Product unit price is 50. If you set its department limit to 500, you can sale maximum 10 pieces for each sales row.
+
+Parameters:  
+
+| _name_ | description | type |
+| --- | --- | --- |
+| _id_ | department id number | Int(1-8)
+| _name_ | department name | String(20)
+| _vatId_ | department vat id | Int(1-8)
+| _price_ | price | Decimal Max(999.999,99)
+| _weighable_ | weighable or not | Int (0 -> imponderable, 1 -> weighable)
+| _limit_ | department limit | Decimal (999.999,99)
+
+Return value:
+
+    <ErrCode>|<Status>|<Name>|<VatId>|<Price>|<Weighable>|<Limit>
+
+Errors:
+
+| [_Error Code_](#23error-codes) | Title |
+|-----------|---------------------------|
+|    71     |    ERR_VAT_NOT_DEFINED    |
+|    92     |    ERR_HAS_SALE           |
+|    113    |    ERR_INVALID_DEPTNO     |
+|    115    |    ERR_INVALID_NAME       |
+
+
+####3.1.7. string GetDepartment (int  deptId)
 
 Gets department info in given id  
 
@@ -566,7 +603,7 @@ Errors:
 |-----------|---------------------------|
 |    113    |    ERR_INVALID_DEPTNO     |
 
-####3.1.7. string SetCreditInfo (int id, string name)
+####3.1.8. string SetCreditInfo (int id, string name)
 
 Sets credit info. This payment generally uses if you payment taken from EFT-POS which is not connected with ECR.
 
@@ -587,7 +624,7 @@ Errors:
 |    92           |    ERR_HAS_SALE        |
 |    115          |    ERR_INVALID_NAME    |
 
-####3.1.8. string GetCreditInfo(int id)
+####3.1.9. string GetCreditInfo(int id)
 
  Gets credit info in given id
 
@@ -602,7 +639,7 @@ Return value:
 
     <ErrCode>|<Status>|<CreditName>
 
-####3.1.9. string SetCurrencyInfo (int id, string name, decimal exchangeRate)
+####3.1.10. string SetCurrencyInfo (int id, string name, decimal exchangeRate)
 
 Sets currency info.
 
@@ -628,7 +665,7 @@ Errors:
 |    115          |    ERR_INVALID_NAME      |
 |    120          |    ERR_INVALID_AMOUNT    |
 
-####3.1.10. string GetCurrencyInfo(int id)
+####3.1.11. string GetCurrencyInfo(int id)
 
  Gets currency info in given id
 
@@ -645,7 +682,7 @@ Return value:
 
 Note:  Only FP300 model ECR allows to payment by foreign currency.
 
-####3.1.11. string SetMainCategory (int id, string name)
+####3.1.12. string SetMainCategory (int id, string name)
 
 Sets main category. Main group info of products. 
 
@@ -668,7 +705,7 @@ Errors:
 
 Note: This property is not necessary for sales. 
 
-####3.1.12. string GetMainCategory (int  mainCatId)
+####3.1.13. string GetMainCategory (int  mainCatId)
 
 Gets main category info in given id. Main group info of products. 
 
@@ -684,7 +721,7 @@ Return value:
 
 Note: This property is not necessary for sales. 
 
-####3.1.13. string SetSubCategory (int id, string name, int mainCatId)
+####3.1.14. string SetSubCategory (int id, string name, int mainCatId)
 
 Sets sub category. Sub group info of products. Each sub category related with one main category.
 
@@ -709,7 +746,7 @@ Errors:
 
 Note: This property is not necessary for sales. 
 
-####3.1.14. string GetSubCategory (int  subCatId)
+####3.1.15. string GetSubCategory (int  subCatId)
 
 Gets sub category info in given id. Sub group info of products. Each sub category related with one main category.
 
@@ -725,7 +762,7 @@ Return value:
 
 Note: This property is not necessary for sales. 
 
-####3.1.15. string SaveCashier (int cashierId, string cashierName, string cashierPass)
+####3.1.16. string SaveCashier (int cashierId, string cashierName, string cashierPass)
 
 Saves cashier.
 
@@ -747,7 +784,7 @@ Errors:
 |-----------------|------------------------|
 |    115          |    ERR_INVALID_NAME    |
 
-####3.1.16. string GetCashier (int  cashierId)
+####3.1.17. string GetCashier (int  cashierId)
 
 Gets cashierinfo in given id
 
@@ -761,7 +798,7 @@ Return value:
 
     <ErrCode>|<Status>|<CashierName>
 
-####3.1.17. string SaveProduct (int pluNo, string productName, int deptId, decimal price, int weighable, string barcode, int subCatId)
+####3.1.18. string SaveProduct (int pluNo, string productName, int deptId, decimal price, int weighable, string barcode, int subCatId)
 
 Saves product in ECR
 
@@ -792,7 +829,7 @@ Errors:
 |    115          |    ERR_INVALID_NAME           |
 |    116          |    ERR_INVALID_BARCODE        |
 
-####3.1.18.string GetProduct(int pluNo)
+####3.1.19.string GetProduct(int pluNo)
 
 Gets product in given plu number
 
@@ -812,7 +849,7 @@ Errors:
 |-----------------|-------------------------------|
 |    114          |    ERR_INVALID_PLUNO          |
 
-####3.1.19.string LoadGraphicLogo (System.Drawing.Image imageObject)
+####3.1.20.string LoadGraphicLogo (System.Drawing.Image imageObject)
 
 Loads graphical logo
 
@@ -832,7 +869,7 @@ Return value:
 |-----------------|-------------------------------|
 |      6          |    ERR_OPERATION_FAILED       |
 
-####3.1.20.string SaveProgramOptions (int  progName, string  progValue)
+####3.1.21.string SaveProgramOptions (int  progName, string  progValue)
 
 Saves program option value
 
@@ -853,7 +890,7 @@ Return value:
 |-----------------|-------------------------------|
 |      117        |    ERR_INVALID_OPTION         |
 
-####3.1.21.string GetProgramOptions (int  progName)
+####3.1.22.string GetProgramOptions (int  progName)
 
 Gets program option value
 
@@ -866,6 +903,37 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>|<ProgramOptionValue>
+
+####3.1.23.string GetEndOfReceiptNote (int  index)
+
+Gets notes which programmed to end of receipt on ECR.
+   
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _index_ | line index | int(1-6)
+
+Return value:
+
+    <ErrCode>|<Status>|<Line>    
+
+####3.1.24.string SetEndOfReceiptNote (int  index, string line)
+
+Sets end of receipt note lines to ECR.
+   
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _index_ | line index | int(1-6)
+| _line_ | line | string(max. character count per line)
+
+Return value:
+
+    <ErrCode>|<Status>|<Line>
+
+    
     
 ###3. 2.Sale
 
@@ -1158,7 +1226,7 @@ Errors:
 |    51                             |    ERR_RCPT_TOTAL_LIMIT     |
 |    96                             |    ERR_DAILY_TOTAL_LIMIT    |
 
-####3.2.11. string Correction ()
+####3.2.11. string Correct ()
 
 Corrects last operation on document(sale, adjustment)
 
@@ -1306,7 +1374,7 @@ Parameters:
 
 Return value:
 
-	<ErrCode>|Status>|<Subtotal>|<ProvisionID>|<Amount>|<AppliedInstallment>|<AcquirerId>|<BIN>|<IssuerId>
+	<ErrCode>|Status>|<Subtotal>|<ProvisionID>|<Amount>|<AppliedInstallment>|<AcquirerId>|<BIN>|<IssuerId>|<SubOperationType>
 
 | _name_             | description                  | type               |
 |--------------------|------------------------------|--------------------|
@@ -1317,6 +1385,22 @@ Return value:
 | AcquirerId         | Acquirer bank id             | String(3)          |
 | BIN                | First six characters of card | String(6)          |
 | IssuerId           | Issuer bank id             | String(3)          |
+| SubOperationType   | Sub-Operation type id as enum           | Int(3)          |
+
+
+SUB-OPERATION TYPES:
+SATIS = 1,
+YBELGE = 10,
+TAKSITLI_SATIS = 04,
+VADE_FARKLI_SATIS = 16,
+E_IADE = 20,
+KISMI_IADE = 22,
+KONTOR_SATIS = 13,
+PUAN_SORGU = 14,
+KK_BORC_ODEME = 05,
+PREPAID_NAKIT_YUKLEME = 29,
+PREPAID_KARTLI_YUKLEME = 30,
+CASHBACK = 12
 
 
 Errors:
@@ -1768,6 +1852,49 @@ Return value:
     Payment info block repeats for each payment
     <PaymentType>|<Index>|<PaidTotal>|<PaymentNote>
 
+####3.2.32. string PrintCurrentAccountCollectionDocumentHeader(string tcknVkn, string customerName, string docSerial, DateTime docDate, decimal amount)
+
+Prints current acount collection document header 
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _tcknVkn_ | customer TCKN or VKN | string(10|11)
+| _customerName_ | customer name | string(30)
+| _docSerial_ | document serial | string(30)
+| _docDate_ | document date | DateTime
+| _amount_ | document amount | Decimal(999.999,99)
+
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo>
+
+
+####3.2.33. string PrintReceiptBarcode(int barcodeType, string barcode)
+
+Prints barcode with choosen type to end of receipt. (For Vx675 model)
+
+BARCODE TYPES:
+1- EAN
+2- QRN
+3- C039
+4- C128
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _barcodeType_ | barcode type as enum value | int(1-4)
+| _barcode_ | barcode | string
+
+
+
+Return value:
+
+    <ErrCode>|<Status>
+
 ###3.3.Reports
 Sales application can trigger ECR for take report. Functions for report listed at this subject. Sales application may reveive report content without print lines. In such a case, some function takes _copy_ paramter, it means print report on paper or get only report content or either print and get content. 
 
@@ -1975,7 +2102,21 @@ Return value:
 
     <ErrCode>|<Status>|<DocNo>|<ZNo>
 
-####3.3.11. string PrintEndDayReport()
+####3.3.11. string PrintEJDetail(int copy)
+
+Prints report that general information about the use of EJ.
+EJ No, Frist Z no, Last Z no, First Receipt no, Last Receipt No, Total EJ Line, Used EJ Line
+
+| _name_ | description | type
+| --- | --- | --- |
+| _copy_ | Printer target | Int(1-3)
+
+Return value:
+
+    <ErrCode>|<Status>|<EJNo>|<FirstZNo>|<FirstReceiptNo>|<LastZNo>|<LastReceiptNo>|<TotalEJLine>|<UsedEJLine>
+
+
+####3.3.12. string PrintEndDayReport()
 
 Prints end day report on EFT-POS
 
@@ -2188,3 +2329,11 @@ Closes non-fiscal receipt
 Return value:
 
     <ErrCode>|<Status>
+
+####3.4.14. string GetLastLog ()
+
+Gets last log info on ECR
+
+Return value:
+
+    <Command>|<SequenceNo>|<FPUState>|<ErrorCode>|<ErrorMessage>
