@@ -21,13 +21,12 @@
 [SaveCashier](#3116-string-savecashier-int-cashierid-string-cashiername-string-cashierpass)<br>		
 [GetCashier](#3117-string-getcashier-int--cashierid)<br>	
 [SaveProduct](#3118-string-saveproduct-int-pluno-string-productname-int-deptid-decimal-price-int-weighable-string-barcode-int-subcatid)<br>		
-[GetProduct](#3119-string-getproduct-int--pluno)<br>	
+[GetProduct](#3119-string-getproduct-int-pluno)<br>	
 [LoadGraphicLogo](#3120-string-loadgraphiclogo-systemdrawingimage-imageobject)<br>	
 [SaveProgramOptions](#3121-string-saveprogramoptions-int--progname-string--progvalue)<br>	
 [GetProgramOptions](#3122-string-getprogramoptions-int--progname)<br>
 [GetEndOfReceiptNote](#3123-string-getendofreceiptnote-int--index)<br>
-[SetEndOfReceiptNote](#3124-string-setendofreceiptnote-int--index-string--line)<br>
-[setee](#3124-string-setendofreceiptnote-int--index-string-line)
+[SetEndOfReceiptNote](#3124-string-setendofreceiptnote-int--index-string-line)<br>
 
 ### 3.2 Sale  
 
@@ -41,7 +40,7 @@
 [PrintItem](#328-string-printitem-int-pluno-decimal-quantity-decimal-amount-string-name-int-deptid-int-weighable)<br>
 [PrintDepartment](#329-string-printdepartmentint-deptid-decimal-quantity-decimal-amount-string-name-int-weighable)<br>	
 [PrintAdjustment](#3210-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)<br>		
-[Correction](#3211-string-correction-)<br>
+[Correct](#3211-string-correct-)<br>
 [Void](#3212-string-voidint-pluno-decimal-quantity)<br>
 [VoidDepartment](#3213-string-voiddepartmentint-deptid-string-deptname-decimal-quantity)<br>	
 [PrintSubtotal](#3214-string-printsubtotalbool-hardcopy)<br>	
