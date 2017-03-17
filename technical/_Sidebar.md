@@ -5,7 +5,7 @@
 
 [SetLogo](#311-string-setlogo-int-index-string-line)<br>
 [GetLogo](#312-string-getlogo-int-index)<br>	
-[SetVATRate](#313-string-setvatrate-int-index-decimal-vatrate)	<br>
+[SetVATRate](#313-string-setvatrate-int-index-decimal-vatrate)<br>
 [GetVATRate](#314-string-getvatrate-int-index-decimal-vatrate)<br>	
 [SetDepartment](#315-string-setdepartment-int-id-string-name-int-vatid-decimal-price-int-weighable)<br>
 [SetDepartment(with limit)](#316-string-setdepartment-int-id-string-name-int-vatid-decimal-price-int-weighable-decimal-limit)<br>	
@@ -40,7 +40,7 @@
 [PrintItem](#328-string-printitem-int-pluno-decimal-quantity-decimal-amount-string-name-int-deptid-int-weighable)<br>
 [PrintDepartment](#329-string-printdepartmentint-deptid-decimal-quantity-decimal-amount-string-name-int-weighable)<br>	
 [PrintAdjustment](#3210-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)<br>		
-[Correction](#3211-string-correction-)	<br>
+[Correction](#3211-string-correction-)<br>
 [Void](#3212-string-voidint-pluno-decimal-quantity)<br>
 [VoidDepartment](#3213-string-voiddepartmentint-deptid-string-deptname-decimal-quantity)<br>	
 [PrintSubtotal](#3214-string-printsubtotalbool-hardcopy)<br>	
