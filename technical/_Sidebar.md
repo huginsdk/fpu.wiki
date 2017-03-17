@@ -41,41 +41,44 @@
 [PrintDepartment](#329-string-printdepartmentint-deptid-decimal-quantity-decimal-amount-string-name-int-weighable)<br>	
 [PrintAdjustment](#3210-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)<br>		
 [Correct](#3211-string-correct-)<br>
-[Void](#3212-string-voidint-pluno-decimal-quantity)<br>
-[VoidDepartment](#3213-string-voiddepartmentint-deptid-string-deptname-decimal-quantity)<br>	
-[PrintSubtotal](#3214-string-printsubtotalbool-hardcopy)<br>	
-[PrintPayment](#3215-string-printpaymentint-paymenttype-int-index-decimal-paidtotal)<br>	
-[GetEFTCardInfo](#3216-string-geteftcardinfodecimal-amount)<br>	
-[GetEFTAuthorisation](#3217-string-geteftauthorisationdecimal-amount-int-installment-string-cardnumber)<br>
-[SaveCardInfoList](#3218-string-savecardinfoliststring--cardlist)<br>
-[VoidEFTPayment](#3219-string-voideftpaymentint-acquierid-int-batchno-int-stanno)<br>
-[RefundEFTPayment](#3220-string-refundeftpaymentint-acquierid)<br>
-[GetEFTSlipCopy](#3221-string-geteftslipcopyint-acquierid-int-batchno-int-stanno-int-zno-int-receiptno)<br>
-[GetBankListOnEFT](#3222-getbanklistoneft-)<br>
+[Void](#3212-string-void-int-pluno-decimal-quantity)<br>
+[VoidDepartment](#3213-string-voiddepartment-int-deptid-string-deptname-decimal-quantity)<br>	
+[PrintSubtotal](#3214-string-printsubtotal-bool-hardcopy)<br>	
+[PrintPayment](#3215-string-printpayment-int-paymenttype-int-index-decimal-paidtotal)<br>	
+[GetEFTCardInfo](#3216-string-geteftcardinfo-decimal-amount)<br>	
+[GetEFTAuthorisation](#3217-string-geteftauthorisation-decimal-amount-int-installment-string-cardnumber)<br>
+[SaveCardInfoList](#3218-string-savecardinfolist-string-cardlist)<br>
+[VoidEFTPayment](#3219-string-voideftpayment-int-acquierid-int-batchno-int-stanno)<br>
+[RefundEFTPayment](#3220-string-refundeftpayment-int-acquierid)<br>
+[GetEFTSlipCopy](#3221-string--geteftslipcopy-int-acquierid-int-batchno-int-stanno-int-zno-int-receiptno)<br>
+[GetBankListOnEFT](#3222-string-getbanklistoneft-)<br>
 [GetSalesInfo](#3223-string-getsalesinfo-)<br>		
-[VoidPayment](#3224-string-voidpaymentint-paymentsequenceno)<br>	
-[CloseReceipt](#3225-string-closereceiptbool-slipcopy)	<br>	
+[VoidPayment](#3224-string-voidpayment-int-paymentsequenceno)<br>	
+[CloseReceipt](#3225-string-closereceipt-bool-slipcopy)	<br>	
 [VoidReceipt](#3226-string-voidreceipt-)<br>	
-[PrintReceiptBarcode](#3227-string-printreceiptbarcodestring-barcode)<br>	
-[PrintRemarkLine](#3228-string-printremarklinestring--lines)<br>	
-[PrintJSONDocument](#3229-string-printjsondocumentstring-jsonstr)<br>
-[PrintJSONDocumentDeptOnly](#3230-string-printjsondocumentdeptonlystring-jsonstr)<br>
-[PrintSalesDocument](#3231-string-printsalesdocumentstring-jsonstr)<br>
+[PrintReceiptBarcode](#3227-string-printreceiptbarcode-string-barcode)<br>
+[PrintReceiptBarcode(with barcode type)](#3233-string-printreceiptbarcode-int-barcodetype-string-barcode)<br>	
+[PrintRemarkLine](#3228-string-printremarkline-string--lines)<br>	
+[PrintJSONDocument](#3229-string-printjsondocument-string-jsonstr)<br>
+[PrintJSONDocumentDeptOnly](#3230-string-printjsondocumentdeptonly-string-jsonstr)<br>
+[PrintSalesDocument](#3231-string-printsalesdocument-string-jsonstr)<br>
+[PrintCurrentAccountCollectionDocumentHeader](#3232-string-printcurrentaccountcollectiondocumentheader-string-tcknvkn-string-customername-string-docserial-datetime-docdate-decimal-amount)<br>
 
 ### 3.3Reports  
 
 
-[PrintXReport](#331-string-printxreportint-copy)<br>	
+[PrintXReport](#331-string-printxreport-int-copy)<br>	
 [PrintXPluReport](#332-string-printxplureport-int--firstplu-int--lastplu-int--copy)<br>		
-[PrintSystemInfoReport](#333-printsysteminforeportint-copy)<br>	
-[PrintReceiptTotalReport](#334-printreceipttotalreportint-copy)	<br>
+[PrintSystemInfoReport](#333-printsysteminforeport-int-copy)<br>	
+[PrintReceiptTotalReport](#334-printreceipttotalreport-int-copy)<br>
 [PrintZReport](#335-string-printzreport-)<br>	
 [PrintPeriodicDateReport](#336-string-printperiodicdatereport-datetime--firstday-datetime--lastday-int--copy-bool--detail)<br>	
 [PrintPeriodicZZReport](#337-string-printperiodiczzreport-int--firstz-int--lastz-int--hardcopy-bool--detail)<br>	
 [PrintEJPeriodicDay](#338-string-printejperiodic-datetime--day-int--copy)<br>	
 [PrintEJPeriodicDates](#339-string-printejperiodic-datetime--starttime-datetime--endtime-int--copy)<br>	
 [PrintEJPeriodicIndexes](#3310-string-printejperiodic-int--zstartid-int--docstartid-int--zendid-int--docendid-int--copy)<br>
-[PrintEndDayReport](#3311-string-printenddayreport-)<br>	
+[PrintEJDetail](#3311-string-printejdetail-int-copy)<br>
+[PrintEndDayReport](#3312-string-printenddayreport-)<br>	
 
 
 ### 3.4 Utility
@@ -92,7 +95,8 @@
 [OpenDrawer](#3410-string-opendrawer-)<br>	
 [StartNFReceipt](#3411-string-startnfreceipt-)<br>	
 [WriteNFLine](#3412-string-writenfline-string--lines)<br>	
-[CloseNFReceipt](#3413-string-closenfreceipt-)<br>	
+[CloseNFReceipt](#3413-string-closenfreceipt-)<br>
+[GetLastLog](#3414-string-getlastlog-)<br>	
 
 
 
