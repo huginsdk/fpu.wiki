@@ -26,7 +26,8 @@
 [SaveProgramOptions](#3121-string-saveprogramoptions-int--progname-string--progvalue)<br>	
 [GetProgramOptions](#3122-string-getprogramoptions-int--progname)<br>
 [GetEndOfReceiptNote](#3123-string-getendofreceiptnote-int--index)<br>
-[SetEndOfReceiptNote](#3124-string-setendofreceiptnote-int--index-string--line)<br>	
+[SetEndOfReceiptNote](#3124-string-setendofreceiptnote-int--index-string--line)<br>
+[setee](#3124-string-setendofreceiptnote-int--index-string-line)
 
 ### 3.2 Sale  
 
