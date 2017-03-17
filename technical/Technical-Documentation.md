@@ -1,4 +1,4 @@
-##1. Introduction
+## 1. Introduction
 
 1. Introduction
 
@@ -6,7 +6,7 @@ This document has been prepared for ensure communication between Fiscal Printer 
 
 CompactPrinter is a cross platform dynamic link library. For C# version, minimum requirement is .NET Framework 4 on Windows 7.
 
-##2. Library Implementation
+## 2. Library Implementation
 
  Library functions are grouped in five sections:
 
