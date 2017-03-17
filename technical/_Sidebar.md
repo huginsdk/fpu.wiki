@@ -25,8 +25,8 @@
 [LoadGraphicLogo](#3120-string-loadgraphiclogo-systemdrawingimage-imageobject)	
 [SaveProgramOptions](#3121-string-saveprogramoptions-int--progname-string--progvalue)	
 [GetProgramOptions](#3122-string-getprogramoptions-int--progname)
-[GetEndOfReceiptNote](#3123-string-getendofreceiptnote-int-index)
-[SetEndOfReceiptNote](#3123-string-setendofreceiptnote-int-index-string-line)	
+[GetEndOfReceiptNote](#3123-string-getendofreceiptnote-int--index)
+[SetEndOfReceiptNote](#3123-string-setendofreceiptnote-int--index-string--line)	
 
 ### 3.2 Sale  
 
