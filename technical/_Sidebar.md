@@ -1,7 +1,7 @@
-##1. Introduction
-##2. Library Implementation
-##3. Function Descriptions
-###3.1 Programming
+## 1. Introduction
+## 2. Library Implementation
+## 3. Function Descriptions
+### 3.1 Programming
 
 [SetLogo](#311-string-setlogo-int-index-string-line)	
 [GetLogo](#312-string-getlogo-int-index)	
