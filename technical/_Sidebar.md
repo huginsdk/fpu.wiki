@@ -96,7 +96,8 @@
 [StartNFReceipt](#3411-string-startnfreceipt-)<br>	
 [WriteNFLine](#3412-string-writenfline-string--lines)<br>	
 [CloseNFReceipt](#3413-string-closenfreceipt-)<br>
-[GetLastLog](#3414-string-getlastlog-)<br>	
+[GetLastLog](#3414-string-getlastlog-)<br>
+[GetECRVersion](#3415-string-getecrversion-)<br>	
 
 
 
