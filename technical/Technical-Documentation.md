@@ -2337,3 +2337,11 @@ Gets last log info on ECR
 Return value:
 
     <Command>|<SequenceNo>|<FPUState>|<ErrorCode>|<ErrorMessage>
+
+#### 3.4.15. string GetECRVersion ()
+
+Gets connected ECR version info.
+
+Retrun value:
+
+	<VersionInfo>
