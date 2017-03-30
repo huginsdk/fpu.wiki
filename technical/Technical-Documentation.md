@@ -1728,16 +1728,17 @@ Parameters:
 
 Sample JSON;
 
+```
    {
 	"FiscalItems":[{
 	"Id":13,
 	"Quantity":1.0,
 	"Price":11.0,
-	"Name":"PARLIAMENT",
+	"Name":"LIPTON ÇAY",
 	"DeptId":1,
 	"Status":0,
 	"Adj":null,
-	"NoteLine1":"SİGARA SAĞLIĞA ZARARLIDIR"
+	"NoteLine1":"DEMLIK POŞET"
 	},{
 	"Id":7,
 	"Quantity":25.0,
@@ -1808,7 +1809,7 @@ Sample JSON;
 "EndOfReceiptInfo":{"CloseReceiptFlag":false,"BarcodeFlag":false,"Barcode":null}
 }
 
-
+```
 
 Return value:
 
