@@ -1374,8 +1374,8 @@ Parameters:
 
 Return value:
 
-	<ErrCode>|Status>|<Subtotal>|<ProvisionID>|<Amount>|<AppliedInstallment>|<AcquirerId>|<BIN>|<IssuerId>|<SubOperationType>
-
+	<ErrCode>|Status>|<Subtotal>|<ProvisionID>|<Amount>|<AppliedInstallment>|<AcquirerId>|<BIN>|<IssuerId>|<SubOperationType>|<BatchNo>|<StanNo>
+	
 | _name_             | description                  | type               |
 |--------------------|------------------------------|--------------------|
 | Subtotal           | Subtotal of document         | Decimal(999999,99) |
@@ -1386,6 +1386,8 @@ Return value:
 | BIN                | First six characters of card | String(6)          |
 | IssuerId           | Issuer bank id             | String(3)          |
 | SubOperationType   | Sub-Operation type id as enum           | Int(3)          |
+| BatchNo            | EFT Payment batch number    | Int(3)  |
+| StanNo             | EFT Payment standing number| Int(3) |
 
 
 SUB-OPERATION TYPES:
@@ -1446,7 +1448,7 @@ Parameters:
 
 Return value:
 
-    <ErrCode>|<Status>
+    <ErrCode>|<Status>|<Amount>|<AcquierID>|<IssuerID>|<CardNumber>
 
 Errors:
 
@@ -1456,7 +1458,7 @@ Errors:
 |    5                              |    ERR_INVALID_PRM             |
 |    176                            |    ERR_EFT_VOID_FAIL           |
 
-#### 3.2.20. string RefundEFTPayment (int acquierID)
+#### 3.2.20. string RefundEFTPayment (int acquierID, decimal amount)
 
 Starts refund operation on EFT-POS. This function allows to partial refund of credit card payment after receipt is closed.
 
@@ -1466,10 +1468,11 @@ Parameters:
 | _name_ | description | type
 | --- | --- | --- |
 | _acquierID_ | Acquier id is a bank institution that processes credit or debit card payments. Before the refund partial payment amount, Sales application should get bank application list from EFT device with calling GetBankListOnEFT() and then Operator choses the bank application that process void operation. | int(9999)
+| _amount_  | amount of refund operation  | decimal(999999,99)
 
 Return value:
 
-    <ErrCode>|<Status>
+    <ErrCode>|<Status>|<Amount>|<AcquierID>|<IssuerID>|<CardNumber>
 
 
 Errors:
@@ -1890,6 +1893,22 @@ Parameters:
 | _barcodeType_ | barcode type as enum value | int(1-4)
 | _barcode_ | barcode | string
 
+
+
+Return value:
+
+    <ErrCode>|<Status>
+
+#### 3.2.34. string PrintEDocumentCopy(int docType, string[] lines)
+
+Prints E-Archieve or E-Invoice document on FP300.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _docType_ | document type enum value: E-Invoice = 2, E-Archieve = 3 | int(2 or 3)
+| _lines _ | lines to print | string array
 
 
 Return value:
@@ -2366,6 +2385,8 @@ Returns true if external device model is Vx675.
 
 You can set or get library logging directory with this property. 
 
+NOTE : In Java Library, this property equals to "SetDebugFolder(string path)"
+
 #### 3.5.5. int LogerLevel
 
 Provides you to set the log level. There are 6 log levels.
@@ -2381,6 +2402,7 @@ Provides you to set the log level. There are 6 log levels.
         HIDE_BUG = 6
     }
 ```
+NOTE: In Java Library, it equals to "SetDebugLevel(int level)"
 
 #### 3.5.6. string LibraryVersion
 
