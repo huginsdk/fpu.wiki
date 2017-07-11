@@ -2346,3 +2346,46 @@ Gets connected ECR version info.
 Retrun value:
 
 	<VersionInfo>
+
+
+### 3.5.Properties
+
+#### 3.5.1. ICompactPrinter Printer
+
+Returns current static CompactPrinter instance. If printer instance is null, creates new instance.
+
+#### 3.5.2. string FiscalRegisterNo
+
+You have to set printer fiscal serial info before calling Connect method. Get and Set accesors already exists in this property.
+
+#### 3.5.3. bool IsVx675
+
+Returns true if external device model is Vx675.
+
+#### 3.5.4. string LogDirectory
+
+You can set or get library logging directory with this property. 
+
+#### 3.5.5. int LogerLevel
+
+Provides you to set the log level. There are 6 log levels.
+
+```csharp
+	public enum LogLevel
+    {
+        FATAL = 1,
+        ERROR = 2,
+        WARN = 3,
+        INFO = 4,
+        DEBUG = 5,
+        HIDE_BUG = 6
+    }
+```
+
+#### 3.5.6. string LibraryVersion
+
+Gets current library assembly version info.
+
+#### 3.5.7. int PrinterBufferSize
+
+Gets supported buffer size info by library  serial port or TCP/IP connection.
