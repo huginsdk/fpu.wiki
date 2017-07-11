@@ -63,6 +63,8 @@
 [PrintJSONDocumentDeptOnly](#3230-string-printjsondocumentdeptonly-string-jsonstr)<br>
 [PrintSalesDocument](#3231-string-printsalesdocument-string-jsonstr)<br>
 [PrintCurrentAccountCollectionDocumentHeader](#3232-string-printcurrentaccountcollectiondocumentheader-string-tcknvkn-string-customername-string-docserial-datetime-docdate-decimal-amount)<br>
+[PrintReceiptBarcode](#3233-string-printreceiptbarcode-int-barcodetype-string-barcode)<br>
+[PrintEDocumentCopy](#3234-string-printedocumentcopyint-doctype-string-lines)<br>
 
 ### 3.3Reports  
 
