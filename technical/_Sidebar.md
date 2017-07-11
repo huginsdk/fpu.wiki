@@ -100,9 +100,15 @@
 [GetECRVersion](#3415-string-getecrversion-)<br>	
 
 
+### 3.5 Properties
 
-
-
+[Printer](#351-icompactprinter-printer)<br>
+[FiscalRegisterNo](#352-string-fiscalregisterno)<br>
+[IsVx675](#353-bool-isvx675)<br>
+[LogDirectory](#354-string-logdirectory)<br>
+[LogerLevel](#355-int-logerlevel)<br>
+[LibraryVersion](#356-string-libraryversion)<br>
+[PrinterBufferSize](#357-int-printerbuffersize)<br>
 
 
 
