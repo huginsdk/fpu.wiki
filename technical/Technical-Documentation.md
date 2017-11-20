@@ -1390,19 +1390,21 @@ Return value:
 | StanNo             | EFT Payment standing number| Int(3) |
 
 
-SUB-OPERATION TYPES:
-SATIS = 1,
-YBELGE = 10,
-TAKSITLI_SATIS = 04,
-VADE_FARKLI_SATIS = 16,
-E_IADE = 20,
-KISMI_IADE = 22,
-KONTOR_SATIS = 13,
-PUAN_SORGU = 14,
-KK_BORC_ODEME = 05,
-PREPAID_NAKIT_YUKLEME = 29,
-PREPAID_KARTLI_YUKLEME = 30,
-CASHBACK = 12
+SUB-OPERATION TYPES:<br>
+{<br>
+SATIS = 1, "Sale"<br>
+YBELGE = 10, "New document"<br>
+TAKSITLI_SATIS = 04, "Installment sales"<br>
+VADE_FARKLI_SATIS = 16, "Maturity different sales "<br>
+E_IADE = 20, "return document"<br>
+KISMI_IADE = 22,"partial return document"<br>
+KONTOR_SATIS = 13, "credits sale"<br>
+PUAN_SORGU = 14, "point query"<br>
+KK_BORC_ODEME = 05, "credit card debt payment"<br>
+PREPAID_NAKIT_YUKLEME = 29, "pre-paid cash load"<br>
+PREPAID_KARTLI_YUKLEME = 30, "pre-paid loading with payment card"<br>
+CASHBACK = 12, "cash back"<br>
+}<br>
 
 
 Errors:
