@@ -1385,7 +1385,7 @@ Return value:
 | AcquirerId         | Acquirer bank id             | String(3)          |
 | BIN                | First six characters of card | String(6)          |
 | IssuerId           | Issuer bank id             | String(3)          |
-| SubOperationType   | Sub-Operation type id as enum           | Int(3)          |
+| SubOperationType   | Sub-Operation type id as enum (It returns only Vx675 model integration. On the rest of models, returns 0)          | Int(3)          |
 | BatchNo            | EFT Payment batch number    | Int(3)  |
 | StanNo             | EFT Payment standing number| Int(3) |
 
