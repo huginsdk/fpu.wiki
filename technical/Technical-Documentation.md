@@ -1924,8 +1924,8 @@ _copy_ parameter takes these values,
 
 | value | description                                |
 |-------|--------------------------------------------|
-| 1     | Print only paper                           |
-| 2     | Get content don't print(not supported)     |
+| 1     | Get content only (not supported)           |               |
+| 2     | Print paper only                           |
 | 3     | Print paper and get content(not supported) |
 
 
