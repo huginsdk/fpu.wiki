@@ -38,7 +38,7 @@
 [PrintFoodDocumentHeader](#326-string-printfooddocumentheader-)<br>
 [PrintParkDocument](#327-string-printparkdocument-string-plate-datetime-entrencedate)<br>
 [PrintItem](#328-string-printitem-int-pluno-decimal-quantity-decimal-amount-string-name-int-deptid-int-weighable)<br>
-[PrintDepartment](#329-string-printdepartmentint-deptid-decimal-quantity-decimal-amount-string-name-int-weighable)<br>	
+[PrintDepartment](#329-string-printdepartment-int-deptid-decimal-quantity-decimal-amount-string-name-int-weighable)<br>	
 [PrintAdjustment](#3210-string-printadjustment-int-adjustmenttype-decimal-amount-int-percentage)<br>		
 [Correct](#3211-string-correct-)<br>
 [Void](#3212-string-void-int-pluno-decimal-quantity)<br>
