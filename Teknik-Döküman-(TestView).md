@@ -11,12 +11,11 @@ C++, C#, Java, Delphi entegrasyon kütüphanleri link altında mevcuttur.
 Kablolu entegrasyon LAN(TCP/IP) ve RS232 protokolleri üzerinden gerçekleşmektedir.
 Genel itibari ile akış aşağıdaki şekilde gerçekleşmektedir.
 
-```sequence
-UYGULAMA->KÜTÜPHANE: (1)Fiş başlat!
-KÜTÜPHANE->YNÖKC: (2)Fiş Başlat!
-YNÖKC->KÜTÜPHANE: (3)Fiş Başlatıldı!
-KÜTÜPHANE->UYGULAMA: (4)Fiş Başlatıldı!
-```
+​```sequence
+Alice->Bob: Hello Bob, how are you?
+Note right of Bob: Bob thinks
+Bob-->Alice: I am good thanks!
+​```
 
 Tüm kütüphanelerde kullanılan arayüzler aynıdır. Methodların aldığı argümanlar ve dönüş değerleri aynı yapıdadır. Bu dönüş değerleri boolean ya da string yapıdadır.
 
