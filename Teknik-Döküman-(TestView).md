@@ -11,9 +11,7 @@ C++, C#, Java, Delphi entegrasyon kütüphanleri link altında mevcuttur.
 Kablolu entegrasyon LAN(TCP/IP) ve RS232 protokolleri üzerinden gerçekleşmektedir.
 Genel itibari ile akış aşağıdaki şekilde gerçekleşmektedir.
 
-```mermaid
-
-sequenceDiagram
+```sequence
 
 UYGULAMA ->> KÜTÜPHANE: (1)Fiş başlat!
 KÜTÜPHANE ->>YNÖKC: (2)Fiş Başlat!
