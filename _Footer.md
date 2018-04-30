@@ -1,1 +1,1 @@
-Hugin Retail Solutions 2015
+Hugin Retail Solutions 2018
