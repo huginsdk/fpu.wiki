@@ -12,12 +12,10 @@ Kablolu entegrasyon LAN(TCP/IP) ve RS232 protokolleri üzerinden gerçekleşmekt
 Genel itibari ile akış aşağıdaki şekilde gerçekleşmektedir.
 
 ```sequence
-
-UYGULAMA ->> KÜTÜPHANE: (1)Fiş başlat!
-KÜTÜPHANE ->>YNÖKC: (2)Fiş Başlat!
-YNÖKC->>KÜTÜPHANE: (3)Fiş Başlatıldı!
-KÜTÜPHANE->>UYGULAMA: (4)Fiş Başlatıldı!
-
+UYGULAMA->KÜTÜPHANE: (1)Fiş başlat!
+KÜTÜPHANE->YNÖKC: (2)Fiş Başlat!
+YNÖKC->KÜTÜPHANE: (3)Fiş Başlatıldı!
+KÜTÜPHANE->UYGULAMA: (4)Fiş Başlatıldı!
 ```
 
 Tüm kütüphanelerde kullanılan arayüzler aynıdır. Methodların aldığı argümanlar ve dönüş değerleri aynı yapıdadır. Bu dönüş değerleri boolean ya da string yapıdadır.
