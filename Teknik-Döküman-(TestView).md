@@ -11,8 +11,6 @@ C++, C#, Java, Delphi entegrasyon kütüphanleri link altında mevcuttur.
 Kablolu entegrasyon LAN(TCP/IP) ve RS232 protokolleri üzerinden gerçekleşmektedir.
 Genel itibari ile akış aşağıdaki şekilde gerçekleşmektedir.
 
-<br>
-
 ```mermaid
 
 sequenceDiagram
@@ -23,8 +21,6 @@ YNÖKC->>KÜTÜPHANE: (3)Fiş Başlatıldı!
 KÜTÜPHANE->>UYGULAMA: (4)Fiş Başlatıldı!
 
 ```
-
-<br>
 
 Tüm kütüphanelerde kullanılan arayüzler aynıdır. Methodların aldığı argümanlar ve dönüş değerleri aynı yapıdadır. Bu dönüş değerleri boolean ya da string yapıdadır.
 
@@ -172,7 +168,7 @@ Kütüphanelerde yer alan methodları işlevlerine göre 5 ana başlık altında
  - Programlama Fonksiyonları
  - Satış Fonksiyonları
  - Rapor Fonksiyonları
- - Yardımcı Fonksiyonları
+ - Yardımcı Fonksiyonlar
  - Kütüphane Özelikleri
 
 <br>
@@ -877,3 +873,1632 @@ _Olası Hatalar_:
 
 Fatura tahsilat bilgi fişi yazdırır.
 
+<br>
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _invoiceSerial_ | fatura seri numarası (alfa-nümerik) ÖR: AA123456 | string(11)
+| _invoiceDate_ | düzenleme tarihi | Datetime
+| _amount_ | ödenecek tutar | Decimal(999.999,99)
+| _subscriberNo_ | abone numarası | string(15)
+| _instutionName_ | kurum adı | string(22)
+| _comissionAmount_ | komisyon tutarı | Decimal(9.999,99)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo> 
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu    | Enum Değer |  Açıklama
+|-----------------------------------|----------------------------|-----------------|
+|    5                              |    ERR_INVALID_PRM         | Geçersiz parametre
+|    71                             |    ERR_VAT_NOT_DEFINED     | Tanımsız KDV
+|    95                             |    ERR_DAILY_RCPT_COUNT    | Günlük fiş limiti aşıldı
+
+<br>
+
+### 2.6. string PrintFoodDocumentHeader ()
+
+Yemek bilgi fişini başlatır. 
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo> 
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu    | Enum Değer                      |  Açıklama
+|-----------------------------------|----------------------------|----------------|
+|    71                             |    ERR_VAT_NOT_DEFINED     | Tanımsız KDV
+|    95                             |    ERR_DAILY_RCPT_COUNT    | Günlük fiş limiti aşıldı
+
+<br>
+
+### 2.7. string PrintParkDocument (string plate, DateTime entrenceDate)
+
+Otopark bilgi fişi başlatır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _plate_ | araç plakası | string(11)
+| _entranceDate_ | giriş tarih/zaman |DateTime
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo> 
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer                   | Açıklama |
+|-----------------------------------|----------------------------| ------------- |
+|    5                              |    ERR_INVALID_PRM         | Geçersiz parametre, parametrelerinizi kontrol ediniz
+|    95                             |    ERR_DAILY_RCPT_COUNT    | Günlük fiş limiti aşıldı
+
+<br>
+
+### 2.8. PrintItem (int PLUNo, decimal quantity, decimal amount, string name, int deptId, int weighable)
+
+Satış ürününü yazdırır.
+
+>**NOT**: "deptId", "amount", "name", "weighable" parametreleri eğer PLU satışı yapacaksanız gereksizdir. (Eğer PLU daha önceden kaydedilmiş ise). Bu parametreler için "-1" değeri gönderebilirsiniz. (name->null). Bu sayede kütüphane YNÖKC cihazına bu parametreleri göndermeyecektir.
+ Ayrıca bu fonksiyon ile, YNÖKC programlanabilir modda ise (programlama yetkisine sahip kasiyer girişi mevcutsa) satış ile birlikte PLU kaydı da yapabilirsiniz.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _PLUno_ | ürün PLU nuamrası | Int (1-200000)
+| _quantity_ |  miktar/adet | Decimal(999,99)
+| _amount_ | ürün fiyatı | Decimal(999999,99) 
+| _name_ | ürün adı | String(20)
+| _deptId_ | ürünün ait olduğu departman ID  | Int(1-8)
+| _weighable_ | tartılabilirlik| Int(0-1)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Aratoplam>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|-------------------------------|------------------------|
+|    3                              |    ERR_INVALID_STATE          | Geçersiz YNÖKC durumu, cihaz satış konumunda olmalıdır
+|    51                             |    ERR_RCPT_TOTAL_LIMIT       | Fiş Tutar Limiti aşımı
+|    52                             |    ERR_RCPT_SALE_COUNT        | Satış kalem aşımı hatası (Maksimum 128 kalem satış yapılabilir)
+|    53                             |    ERR_INVALID_SALE           | Geçersiz satış
+|    59                             |    ERR_DAILY_PLU_LIMIT        | Günlük PLU satışı aşımı 
+|    72                             |    ERR_SECTION_NOT_DEFINED    | Tanımsız departman
+
+<br>
+
+### 2.9.  string PrintDepartment (int deptId, decimal quantity, decimal amount, string name, int weighable)
+
+Ürün satışını yazdırır. Satışı departman üzerinden yapar. PLU kullanmaz. PLU satışına göre daha hızlı ve efektif bir çözüm sunar.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| deptId | departman ID  | int(1-8)  |
+| quantity | miktar/adet | decimal(999,99) |
+| amount | tutar  | decimal(999999,99) |
+| name | ürün adı | string(20) |
+| weighable | tartılabilirlik, opsiyonel | int(0-1) |
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Aratoplam>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu  | Enum Değer | Açıklama |
+|-----------------------------------|-----------------------------|-----------------------|
+|    3                              |    ERR_INVALID_STATE        | Uygun olmayan ÖKC durumu, ÖKC satış durumunda olmalıdır.
+|    51 							|	 ERR_RCPT_TOTAL_LIMIT	  | Fiş toplamı aşıldı hatası 
+|    52                             |    ERR_RCPT_SALE_COUNT      | Maksimum Satış kalemi aşıldı
+|    53                             |    ERR_INVALID_SALE         | Geçersiz satış
+|    59                             |    ERR_DAILY_PLU_LIMIT      | Günlük PLU satış limiti aşımı
+|    60                             |    ERR_OVER_DEPT_LIMIT      | Departman limiti aşıldı
+|    72                             |    ERR_SECTION_NOT_DEFINED  | Tanımsız departman
+|    73                             |    ERR_PLU_NOT_DEFINED      | Tanımsız PLU
+|    96                             |    ERR_DAILY_TOTAL_LIMIT    | günlük toplam limiti aşımı
+|    119                            |    ERR_INVALID_QUANTITY     | geçersiz miktar
+|    120                            |    ERR_INVALID_AMOUNT       | geçersiz tutar
+
+<br>
+
+### 2.10.  string PrintAdjustment (int adjustmentType, decimal amount, int percentage)
+
+Satışı yapılan son ürüne indirim/arttırım uygular, indirim/arttırım satırını yazdırır. Son işlem ürün satışı ya da aratoplam olmalıdır. Son işlem ürün satışı ise sadece o ürüne uygulanır, aratoplam ise belge toplamına uygulanır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi |
+| --- | --- | --- |
+| adjustmentType | indirim/arttırım türü | 0 : tutar arttırım<br>1 : yüzde arttırım<br>2 : tutar indirim<br>3: yüzde indirim |
+| amount | eğer tutar indirim ya da tutar arttırım ise işlemin tutarı| Decimal(999999,98)
+| percentage | eğer yüzde indirim ya da yüzde arttırım ise yüzde miktarı | Int(1-99)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Aratoplam>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|-----------------------------|------------------------|
+|    3                              |    ERR_INVALID_STATE        | Uygunsuz ÖKC durumu, belge başlatılmış olup satış ya da aratoplam durumlarında olmalıdır
+|    56                             |    ERR_INVALID_ADJ          | geçersiz indirim/arttırım, parametrelerinizi kontrol ediniz
+|    52                             |    ERR_RCPT_SALE_COUNT      | satış kalemi aşıldı
+|    51                             |    ERR_RCPT_TOTAL_LIMIT     | belge toplamı aşıldı
+|    96                             |    ERR_DAILY_TOTAL_LIMIT    | günlük toplam aşıldı
+
+<br>
+
+### 2.11. string Correct ()
+
+Son yapılan işlemi geri alır (satış, indirim, arttırım..)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Aratoplam>
+    
+<br>    
+    
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|---------------------------|----------------------|
+|    3                              |    ERR_INVALID_STATE      | Uygun olmayan ÖKC durumu
+|    52                             |    ERR_RCPT_SALE_COUNT    | satış kalemi aşıldı
+|    55                             |    ERR_INVALID_CORR       | Geçersiz düzeltme işlemi
+
+<br>
+
+### 2.12. string Void (int PLUNo, decimal quantity)
+
+Belge üzerinde PLU satışı yapılmış bir ürünü verilen miktar kadar iptal eder.
+
+>**NOT**: Ürün birden fazla kalemde yer alıyor ise, son kalemden iptal işlemine başlar.
+
+<br>
+
+_Parametreler_:
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| PLUNo | Ürün PLU numarası | Int(1-200000)
+| quantity | miktar | Decimal(999,99)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Aratoplam>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu  | Enum Değer | Açıklama | 
+|-----------------------------------|---------------------------|--------------------------|
+|    3                              |    ERR_INVALID_STATE      | Uygunsuz ÖKC durumu
+|    52                             |    ERR_RCPT_SALE_COUNT    | Satış kalemi aşıldı
+|    54                             |    ERR_INVALID_VOID       | Geçersiz iptal işlemi
+|    73                             |    ERR_PLU_NOT_DEFINED    | Tanımsız PLU
+
+<br> 
+
+### 2.13. string VoidDepartment (int deptId, string deptName, decimal quantity)
+
+Yapılan departman satışını iptal eder. 
+
+<br>
+
+_Parametreler_:
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _deptId_ | departman ID numarası | int(1-8)
+| _deptName_ | departman ismi | string(20)
+| _quantity_ | iptal edilecek miktar | decimal(999,99)
+
+<br>
+
+_Dönüş Değeri_:
+
+    <HataKodu>|<DurumKodu>|<Aratoplam>
+
+<br>
+
+### 2.14. string PrintSubtotal (bool hardcopy)
+
+YNÖKC üzerinde o an açık olan dökümanın aratoplamını yazdırmanızı ya da sadece değerini çekmenizi sağlar.
+
+<br>
+
+_Parametreler_:
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| harcopy | aratoplamı yazdır ya da sadece değerini çek | boolean(true: yazdır)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Aratoplam>|<ÖdemeToplamı>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama
+|-----------------------------------|---------------------------|-----------------------------|
+|    3                              |    ERR_INVALID_STATE      | Uygunsuz ÖKC durumu
+
+<br>
+
+### 2.15. string PrintPayment (int paymentType, int index, decimal paidTotal)
+
+Ödeme bilgilerini yazdırır. Eğer parçalı ödeme yapıyorsanız, ödeme tutarları toplamı aratoplama eşit olana kadar bekler. Eşit olunca tüm ödemeleri birlikte yazdırır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _paymentType_ | ödeme tipi |0 : Nakit<br>1 : Kredi<br>2 : Çek<br>3: Döviz|
+| _index_ | indeks parametresinin kullanım amacı ödeme tipine göre değişklik gösterir. Nakit ile ödemede kullanılmaz. Kredi ile ödeme de ÖKC üzerinde tanımlı kredi tiplerinin ID sine göre seçiminde kullanılır. Döviz için de aynı şekilde ÖKC üzerinde tanımlı döviz birimlerinin seçiminde kullanılır. Çek ile ödemede ise çek nuamrası gönderilir, fakat zorunlu değildir. | Int
+| _paidTotal_ | ödeme tutarı | Decimal(999999,99)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Aratoplam>|<ÖdenenTutar>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama
+|-----------------------------------|--------------------------------|------------------------ |
+|    3                              |    ERR_INVALID_STATE           | Uygun olmayan ÖKC durumu
+|    57                             |    ERR_INVALID_PAYMENT         | Geçersiz ödeme
+|    58                             |    ERR_PAYMENT_LIMIT           | Ödeme limiti aşıldı
+|    74                             |    ERR_CREDIT_NOT_DEFINED      | Tanımsız kredi tipi
+|    75                             |    ERR_CURRENCY_NOT_DEFINED    | Tanımsız döviz
+|    94                             |    ERR_NOT_ENOUGH_MONEY        | Çekmecede yeterli para yok (paraüstü için)
+
+<br>
+
+### 2.16. string GetEFTCardInfo (decimal amount)
+
+Kart bilgisini çekmek için kullanılır. EFT ödemesinden önce kullanılabilir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| amount | sorgulanacak ödeme tutarı  | Decimal(999999,99) |
+
+<br>
+
+_Dönüş Değeri_:
+
+	<HataKodu>|DurumKodu>|<Hgnccid>|<Hgnccname>|<CardHolderName>|<CardNumber>|<DiscountEnable>
+
+| Dönüş Değeri| tanım| data tipi|
+|----------------|--------------------------------------------------------------------------------------------------------|---------------------|
+|  Hgnccid       | Kart tipinin HUGIN ID karşılığı                          | Int(8)              |
+| Hgnccname      | Kart ismi  WORLD, MAXIMUM, GARANTİ PLAY gibi                                                         | String(20)          |
+| CardHolderName | kart sahibinin ismi                                                                                       | String(20)          |
+| CardNumber     | BIN                                                                                          | String(16)          |
+| DiscountEnable | Bu kartla ödemeye devam ederken GetEFTAuthorisation çağrıldığında ödeme tutarı farklı olabilir | boolean(true/false) |
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama
+|-----------------------------------|--------------------------------|-------------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygun olmayan ÖKC durumu
+|    74                             |    ERR_CREDIT_NOT_DEFINED      | Tanımlı olmayan kredi
+|    172                            |    ERR_EFT_INCORRECT_CARD      | Hatalı kart
+
+<br>
+
+### 2.17.  string GetEFTAuthorisation (decimal amount, int installment, string cardNumber)
+
+Bağlı olan EFT-POS cihazından ödeme almak için kullanılır.  EFT-POS cihazı YNÖKC ile daha önceden eşlenmiş durumda olmalıdır. Ödeme toplamı aratoplama eşit olduğunda EFT ödemesi yazdırılır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| amount | ödeme tutarı  | Decimal(999999,99) |
+| installment | taksit sayısı| Int(99) |
+| cardNumber | GetCardInfo() ile alınan kart numarasının ilk 6 hanesi, bu alan opsiyoneldir, zorunlu değildir |  String(6) |
+
+<br>
+
+_Dönüş Değerleri_:
+
+	<HataKodu>|DurumKodu>|<Aratoplam>|<ProvisionID>|<Tutar>|<OnaylananTaksitSayısı>|<AcquirerId>|<BIN>|<IssuerId>|<AltİşlemTipi>|<BatchNo(GrupNo)>|<StanNo(SıraNo)>
+	
+<br>
+	
+| Dönüş Değeri             | tanım                  | data tipi               |
+|--------------------|------------------------------|--------------------|
+| Subtotal           | Belge aratoplamı        | Decimal(999999,99) |
+| ProvisionID        | gerçekleştirilen işlemin banka provision ID  | Int                |
+| Amount             | EFT tarafından yapılan ödeme miktarı   | Decimal(999999,99) |
+| AppliedInstallment | Ödemede kabul edilen taksit sayısı. Taksit sayısı bazen methodda verilen değerden farklı olabilir çünkü bazı bankalar sadece EFT cihazı üzerinden girilen taksit değerlerini kabul eder.          | Int(99)            |
+| AcquirerId         | Acquirer bank id             | String(3)          |
+| BIN                | Kart ilk 6 hanesi | String(6)          |
+| IssuerId           | Issuer bank id             | String(3)          |
+| AltİşlemTipi   | Altişlem tipi oalrak enum değer döner (Sadece Vx675 modelleri için, diğer cihazlarda 0 döner)          | Int(3)          |
+| BatchNo            | EFT Ödeme batch(grup) numarası    | Int(3)  |
+| StanNo             | EFT Ödeme standing(sıra) numarası | Int(3) |
+
+<br>
+
+
+ALT İŞLEM TİPLERİ:<br>
+{<br>
+SATIS = 1, "Sale"<br>
+YBELGE = 10, "New document"<br>
+TAKSITLI_SATIS = 04, "Installment sales"<br>
+VADE_FARKLI_SATIS = 16, "Maturity different sales "<br>
+E_IADE = 20, "return document"<br>
+KISMI_IADE = 22,"partial return document"<br>
+KONTOR_SATIS = 13, "credits sale"<br>
+PUAN_SORGU = 14, "point query"<br>
+KK_BORC_ODEME = 05, "credit card debt payment"<br>
+PREPAID_NAKIT_YUKLEME = 29, "pre-paid cash load"<br>
+PREPAID_KARTLI_YUKLEME = 30, "pre-paid loading with payment card"<br>
+CASHBACK = 12, "cash back"<br>
+}<br>
+
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama 
+|-----------------------------------|--------------------------------|------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygunsuz ÖKC durumu
+|    57                             |    ERR_INVALID_PAYMENT         | Geçersiz ödeme
+|    58                             |    ERR_PAYMENT_LIMIT           | Ödeme limiti aşımı
+|    74                             |    ERR_CREDIT_NOT_DEFINED      | Tanımsız kredi
+
+<br>
+
+### 2.18. string VoidEFTPayment (int acquierID, int batchNo, int stanNo)
+
+EFT-POS tarafından alınmış ödemeyi POS üzerinden iptal eder. Bu method, fiş kapatıldıktan sonra ilgili bilgileri verilen EFT ödemesinin tüm tutarını iptal eder.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi 
+| --- | --- | --- |
+| _acquierID_ | Kredi kartı ve debit kart ödemelerinde bankayı tanımlayan id değeridir.
+ EFT ödeme iptalinden önce uygulama  GetBankListOnEFT() methodunu çağırarak uygun banka id sini kullanmalıdır. | int(9999)
+| _batchNo_ |  batch no ya da grup no slip üzerinde yer alır. İptal edilmek istenen ödememnin yer aldığı slipteki bu değer girilmelidir.  | int(9999)
+| _stanNo_ | stanno ya da sıra no slip üzerinde yer alır. İptal edlmek istenen ödemenin yer aldığı slipteki bu değer girilmelidir. | int(9999)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Tutar>|<AcquierID>|<IssuerID>|<KartNumarası>
+
+_Olası Hatalar_:
+
+| Hata Kodu  | Enum Değer | Açıklama |
+|-----------------------------------|--------------------------------|-----------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygun olmayan ÖKC durumu
+|    5                              |    ERR_INVALID_PRM             | Geçersiz parametre, parametrelerinizi kontrol ediniz
+|    176                            |    ERR_EFT_VOID_FAIL           | Başarısız EFT iptal işlemi
+
+<br>
+
+### 2.19. string RefundEFTPayment (int acquierID, decimal amount)
+
+EFT-POS cihazı üzerinde iade işlemi başlatır. Bu method fiş kapandıktan sonra, miktarsal olarak EFT iade alınmasını sağlar.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _acquierID_ |  Kredi kartı ve debit kart ödemelerinde bankayı tanımlayan id değeridir.
+ EFT ödeme iadeden önce uygulama  GetBankListOnEFT() methodunu çağırarak uygun banka id sini kullanmalıdır. | int(9999)
+| _amount_  | iade miktarı  | decimal(999999,99)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Tutar>|<AcquierID>|<IssuerID>|<KartNumarası>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|--------------------------------|----------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygunsuz ÖKC durumu
+|    5                              |    ERR_INVALID_PRM             | Geçersiz parametre, parametrelerinizi kontrol ediniz
+|    177                            |    ERR_EFT_RETURN_FAIL         | Başarısız EFT iade işlemi
+
+<br>
+
+### 2.20. string  GetEFTSlipCopy (int acquierID, int batchNo, int stanNo, int zNo, int receiptNo)
+
+EFT slip kopyası almanızı sağlar. Slip Z no - Fiş no ikilisi ya da batch(grup) no - stan(sıra) no ikilisi kullanıalrak çağıralabilir. Acquier ID her iki çağırım için de zorunludur.
+
+>**Not**: Kullanılmayan ikili için 0 (sıfır) değeri gönderebilirsiniz.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _acquierID_ | Banka acquier id nuamrası, banka listesinde yer alan | int(9999)
+| _batchNo_ | slip batch(grup) no | int(9999)
+| _stanNo_ | slip stan(sıra) no | int(9999)
+| _zNo_ | slip Z numarası | int(999)
+| _receiptNo_ | slip belge no | int(9999) 
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama
+|-----------------------------------|--------------------------------|----------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygunsuz ÖKC durumu
+|    5                              |    ERR_INVALID_PRM             | Geçersiz parametre, parametrelerinizi kontrol ediniz
+
+<br>
+
+### 2.21.  string GetBankListOnEFT ()
+
+EFT-POS üzerinde kayıtlı banka listesini getirir. Banka listesinde yer alan banka bilgileri acquier ID ve banka ismi bilgisinden oluşur.
+
+*String BankInfo = Banka Acquier ID (4) + Banka İsmi*
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu> |<BankInfo_1>|<BankInfo_2>|<BankInfo_3>|......|<BankInfo_N> 
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|--------------------------------|-------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygunsuz ÖKC durumu
+
+<br>
+
+### 2.22. string GetSalesInfo ()
+
+İçinde bulunan satış durumunun bilgilerini getirir.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu> |<BelgeNo>|<ZNo>|<BelgeTipi>|<Tarih>|<Zaman>|<Aratoplam>|
+    Ödemeler(<ÖdemeTipi>|<Ödemeİndeksi>|<Tutar>|<Not>)
+
+BELGE TİPLERİ:
+ 0. Z Raporu
+ 1. Fiş
+ 2. İptal Fişi
+ 3. Bilgi Raporu, X Raporu, Departman Satış raporu gibi..
+ 4. Mali Rapor
+ 5. EKÜ periyodik raporu
+ 6. Elektrik kesinitisi sonrası iptal fişi
+ 7. Mali olmayan belge
+ 8. not in use,
+ 9. İptal mali olmayan belge,
+10. Fatura
+11. E-Fatura, E-Arşiv
+12. E-Fatura, E-Arşiv iptali
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama 
+|-----------------------------------|--------------------------------|-------------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygunsuz ÖKC durumu
+
+<br>
+
+### 2.23.  string VoidPayment (int paymentSequenceNo)
+
+Ödeme iptal edilmesini sağlar. Dikkat edilmesi gereken nokta ödemelerin yazdırılmamış olması gerektiğidir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+|paymentSequenceNo| Gönderilen ödemelerin sıra numarası. İlk gönderilen ödeme sıra numarası 0 dır. | Int(0-8)|
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama
+|-----------------------------------|--------------------------------|----------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygunsuz ÖKC durumu
+|    54                             |    ERR_INVALID_VOID            | Geçersiz iptal
+|    176                            |    ERR_EFT_VOID_FAIL           | Geçersiz EFT iptali
+
+<br>
+
+### 2.24. string CloseReceipt (bool slipCopy)
+
+Belgeyi kapatır. 
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _slipCopy_ | Eğer ödemelerde EFT ödemesi var ise kapatılan belgenin ardına slip kopyasının yazdırılmasını sağlar. | boolean(true; slip kopya yazdır). 
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu  | Enum Değer | Açıklama |
+|-----------------------------------|--------------------------------|-----------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygun olmayan ÖKC durumu
+
+<br>
+
+### 2.25. string VoidReceipt ()
+
+Başlatılmış olan belgeyi iptal eder.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu  | Enum Değer  | Açıklama |
+|-----------------------------------|--------------------------------|------------------------
+|    3                              |    ERR_INVALID_STATE           | Uygun olmayan ÖKC durumu
+
+<br>
+
+### 2.26.  string PrintReceiptBarcode (string barcode)
+
+Ödemelerden sonra belgenin footer kısmında barkod yazdırır. Barkod formatı code128 olmalıdır. Bir belge dahilinde sadece bir kez barkod yazdırılabilir. Bu method sadece FP300 modellerinde desteklenir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi |
+| --- | --- | --- |
+| _barcode_ | yazdırılacak barkod (code128) | String(17)|
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer| Açıklama
+|-----------------------------------|--------------------------------| ----------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygun Olmayan ÖKC durumu
+
+<br>
+
+### 2.27. string PrintRemarkLine (string[]  lines)
+
+Not(yorum) satırı yazdırır. ÖKC,  SELLING(satış) ya da OPEN_SALE (ödeme sonrası belge kapatılmadan önce) durumlarında olmalıdır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi 
+| --- | --- | --- |
+| _lines_ | yazdırılıcak satır | String Array(Satır maksimum uzunluk: FP300-> 45, FT202,Vx675-> 29)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+_Olası Hatalar_:
+
+| [_Error Code_](#23error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE           |
+
+<br>
+
+### 2.28. string PrintJSONDocument (string jsonStr)
+
+JSON formatta hazırlanan Hugin Satış Belgesini yazdırır. PLU satışı yapar. Bu yüzden ürünler satılırken aynı zamanda kaydedilmesi için 9 kasiyer ile giriş yapılmış olmalıdır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _jsonStr_ | Hugin JSONDocument satış belgesi nesnesi JSON string değeri | String
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+### 2.29. string PrintJSONDocumentDeptOnly (string jsonStr)
+
+Hugin JSON satış belgesini yazdırır. JSON içerik de yer alan ürünler PLU değil departman bilgileri ile satılırlar. Bu yüzden yukarıda yer alan JSON PLU satışına istinaden daha efektif ve hızlı sonuç verir. 
+
+_JSONItem_ ve _Adjustment_ sınıflarında yer alan _NoteLine1_ ve _NoteLine2_ alanları bu methodda kullanılabilir.
+FP300 modeli için maksimum 48, FT202 ve Vx675 modelleri için 36 karakter olabilir.
+
+>**NOT**: Bu method çağırılmadan önce belgenin başlatılmış olması gereklidir. ÖKC satış(SELLING) durumunda olmalıdır.
+
+<br>
+
+_Parametreler_:
+
+| parametre tipi| tanım| data tipi
+| --- | --- | --- |
+| _jsonStr_ | Hugin satış belgesi JSON karşılığı | String|
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+### 2.30.  string PrintSalesDocument (string jsonStr)
+
+Hugin JSON satış belgesini departman satışı ile yazdırır. _PrintJSONDocumentDeptOnly_ methodundan farkı tek paket olarak ÖKC ye gönderim yapar bu yüzden daha hızlıdır.
+
+>**NOT**: Veriler tek paket halinde gönderildiği için, satış içeriği tamamlanmış halde olmalıdır. Yani ödeme bilgileri ile birlikte tamamlanmış bir belge olmalıdır.
+> Uygulama tarafında oluşturulan JSON belgeniz yukarıda bahsedilen gibi tamamlanmış ise bu method ile gönderiniz, farklı bir durumda ise _PrintJSONDocumentDeptOnly_ methodunu çağırınız.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım | data tipi
+| --- | --- | --- |
+| _jsonStr_ | Hugin JSON satış nesnesi | String|
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<ZNo>|<FişNo>|<Tarih>|<Saat>|<BelgeTipi>|
+    Ödeme bloğu (Her ödeme için tekrarlar)
+    <ÖdemeTipi>|<İndeks>|<Tutar>|<Not>
+ 
+ <br>
+
+### 2.31. string PrintCurrentAccountCollectionDocumentHeader (string tcknVkn, string customerName, string docSerial, DateTime docDate, decimal amount)
+
+Cari hesap tahsilat fişini başlatır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _tcknVkn_ | müşteri TCKN veya VKN | string(10 veya 11)
+| _customerName_ | müşteri isim | string(30)
+| _docSerial_ | belge seri | string(30)
+| _docDate_ | belge tarih-zaman | DateTime
+| _amount_ | belge tutarı | Decimal(999.999,99)
+
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>
+
+<br>
+
+### 2.32. string PrintReceiptBarcode (int barcodeType, string barcode)
+
+Fiş sonunda seçilen barkod tipine göre barkod değerini yazdırır. 
+
+>**NOT**: Bu method sadece Vx675 model ÖKC'lerde kullanılabilir.
+
+<br>
+
+**_BARKOD TİPLERİ_**:
+1- EAN
+2- QRN
+3- C039
+4- C128
+
+_Parametreler_:
+
+| parametre tipi | tanım | data tipi
+| --- | --- | --- |
+| _barcodeType_ | barkod tipi | int(1-4)
+| _barcode_ | barkod| string
+
+
+
+_Dönüş Değerleri_
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+### 2.33. string PrintEDocumentCopy(int docType, string[] lines)
+
+E-Arşiv ve E-Fatura belgelerini FP300 modeli ÖKC üzerinde yazdırır. Diğer modeller desteklememektedir.
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _docType_ | belge tipi enum değer: E-Invoice = 2, E-Archieve = 3 | int(2 veya 3)
+| _lines _ | yazdırılacak satırlar | string[]
+
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+## 3. RAPOR FONKSİYONLARI
+
+Uygulama, ÖKC'yi rapor yazdırmak için tetikleyebilir. İlgili methodlar rapoarları kağıda yazdırabildiği gibi, yazdırmadan da içerik olarak alabilirler. _copy_ parametresi bu amaç için  kullanılır.
+
+_copy_ parametresi aşağıdaki değerleri alır;
+
+| değer| tanım |
+|-------|--------------------------------------------|
+| 1     | Sadece içerik al (desteklenmiyor)           |               |
+| 2     | Sadece kağıda yazdır                           |
+| 3     | Hem içerik al hem kağıda yazdır(desteklenmiyor) |
+
+
+Rapor fonksiyonlarında alınabilecek genel hatalar;
+
+
+| Hata Kodu  | Enum Değer | Açıklama
+|-----------------------------------|-------------------------|--------------------|
+|    3                              |    ERR_INVALID_STATE    | Uygun olmayan ÖKC durumu
+|    20                             |    ERR_FM_CLOSED        | Mali bellek kapalı
+|    91                             |    ERR_CAHIER_AUTH      | Kasiyer yetkisi yetersiz, yetkili kasiyer girişi yapınız
+|    8                              |    ERR_NO_PAPER         | Kağıt yok
+|    32                             |    ERR_EJ_REMOVED       | EKÜ çıkarılmış
+|    33                             |    ERR_EJ_MISMATCH      | EKÜ uyuşmazlık hatası
+|    34                             |    ERR_EJ_OLD           | EKÜ eski
+|    35                             |    ERR_NEW_EJ           | EKÜ yeni
+|    36                             |    ERR_EJ_ZREQUIRED     | Z raporu alınmalı
+|    38                             |    ERR_EJ_FULL          | EKÜ dolu
+|    5                              |    ERR_INVALID_PRM      | Geçersiz parametre
+
+<br>
+
+### 3.1. string PrintXReport (int copy)
+
+X raporunu yazdırır. X raporu, Z raporu ile aynı içeriği içerir fakat mali değildir. X raporu, hiç bir mali değeri sıfırlamadan, Z rapor içeriğini görmek için kullanılır.
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _copy_ | içerik hedefi | Int(1-3) |
+
+Return value:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+
+<br>
+
+### 3.2.  string PrintXPluReport (int  firstPlu, int  lastPlu, int  copy)
+
+Verilen  PLU değerleri arasında X raporu yazdırır.
+
+> **NOT**: Verilen PLU aralığı 1000'den küçük olmalıdır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _firstPlu_ | İlk PLU numarası | Int(1-200000)
+| _lastPlu_ | Son PLU numarası | Int(1-200000)
+| _copy_ | yazdırma opsiyonu  | Int(1-3) |
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<DocNo>|<ZNo>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|---------------------------|-----------------------|
+|    59                             |    ERR_DAILY_PLU_LIMIT    | PLU limit aşım hatası
+
+
+<br>
+
+### 3.3. PrintSystemInfoReport (int copy)
+
+Sistem bilgi raporunu yazdırır. Bu rapor içinde, ÖKC sicil bilgisi, yazılım versiyon bilgileri, network bilgileri, KDV bilgileri, Departman bilgileri ve program ayarları yer alır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _copy_ | yazdırma opsiyonu  | Int(1-3) |
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+### 3.4. PrintReceiptTotalReport (int copy)
+
+Fiş özetleri raporunu yazdırır. Bu rapor fişler şeklinde gruplanmış olarak toplam satış bilgilerini içerir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _copy_ | yazdırma opsiyonu  | Int(1-3) |
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum değer | Açıklama
+|-----------------------------------|------------------------------|--------------------|
+|    97                             |    ERR_ECR_NONFISCAL         | ÖKC mali değil
+
+<br>
+
+### 3.5. string PrintZReport ()
+
+Z Raporunu yazdırır. Z raporu bir çeşit gün sonu raporudur. Satılan ürünlerin departman ve toplam tutar bilgilerini içerir. Gün toplam değerlerini sıfırlar.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer| Açıklama
+|-----------------------------------|--------------------------|----------------------|
+|    17                             |    ERR_FM_DAILY_LIMIT    | Mali bellek günlük limit hatası
+|    18                             |    ERR_FM_FULL           | Mali bellek dolu
+
+<br>
+
+### 3.6. string PrintPeriodicDateReport (DateTime  firstDay, DateTime  lastDay, int  copy, bool  detail)
+
+İki tarih arasında periyodik raporu yazdırır. Bu iki tarih arasındaki ödeme bilgilerini içerir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _firstDay_ | ilk tarih | DateTime(Fiscalization date to Last receipt date) |
+| _lastDay_ | son tarih | DateTime(Fiscalization date to Last receipt date) |
+| _copy_ | yazdırma opsiyonu | Int(1-3) |
+| _detail_ | detaylı ya da değil | boolean(true: her fişin toplam değeri raporda yer alsın)|
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum değer | Açıklama |
+|-----------------------------------|------------------------------|--------------------|
+|    77                             |    ERR_FMSEARCH_NO_RESULT    | Uygun sonuç bulunamadı
+|    97                             |    ERR_ECR_NONFISCAL         | ÖKC mali değil
+
+<br>
+
+### 3.7. string PrintPeriodicZZReport (int  firstZ, int  lastZ, int  hardcopy, bool  detail)
+
+Tek Z ya da birden fazla Z içeriğinin yer aldığı periyodik raporu yazdırır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _firstZ_ | İlk Z no | Int(1-3650) |
+| _lastZ_ | Son Z No | Int(1-3650) |
+| _copy_ | yazdırma opsiyonu | Int(1-3) |
+| _detail_ | detaylı veya değil | boolean(true: her bir fiş için total değer yazdırılacak) |
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama
+|-----------------------------------|------------------------------|---------------------|
+|    77                             |    ERR_FMSEARCH_NO_RESULT    | Uygun sonuç bulunamadı
+|    97                             |    ERR_ECR_NONFISCAL         | ÖKC mali değil
+
+<br>
+
+### 3.8. string PrintEJPeriodic (DateTime  day, int  copy)
+
+Günlük periyodik rapor yazdırır. Bu rapor sadece mali modda alınabilir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _day_ | raporlanacak gün | DateTime
+| _copy_ | yazdırma opsiyonu | Int(1-3) |
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+
+<br>
+
+### 3.9. string PrintEJPeriodic (DateTime  startTime, DateTime  endTime, int  copy)
+
+İki tarih arası periyodik raporu yazdırır. Bu rapor sadece mali modda alınabilir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _startTime_ | Başlangıç tarihi | DateTime(Fiscalization date to Last receipt date) |
+| _endTime_ | Bitiş tarihi | DateTime(Fiscalization date to Last receipt date) |
+| _copy_ | yazdırma opsiyonu | Int(1-3) |
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+
+<br>
+
+### 3.10. string PrintEJPeriodic (int  ZStartId, int  docStartId, int  ZEndId, int  docEndId, int  copy)
+
+İki Z arası periyodik rapor yazdırır. Bu rapor sadece mali modda alınabilir.
+
+<br>
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _ZStartId_ | Başlangıç Z numarası| Int(1-3650)
+| _docStartId_ | Başlangıç belge no |  Int(9999)
+| _ZEndId_ | Bitiş Z numarası |  Int(1-3650)
+| _docEndId_ | Bitiş belge no | Int(9999)
+| _copy_ | yazdırma opsiyonu | Int(1-3) |
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+
+<br>
+
+### 3.11. string PrintEJDetail (int copy)
+
+Genel EKÜ kullanımı ile ilgili bilgileri içeren rapor yazdırır.
+EKÜ no, ilk Z no, son Z no, ilk fiş no, son fiş no, toplam EKÜ satırı, kullanılan EKÜ satırı gibi..
+
+<br>
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _copy_ | yazdırma opsiyonu | Int(1-3)
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<EKÜNo>|<İlkZno>|<İlkBelgeNo>|<SonZno>|<SonBelgeNo>|<ToplamEKÜSatırı>|<KullanılanEKÜSatırı>
+
+### 3.12. string PrintEndDayReport ()
+
+EFT-POS cihazı üzerinde gün sonu raporunu yazdırır.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+
+
+<br>
+
+## YARDIMCI FONKSİYONLAR
+
+ÖKC yöetiminde sıklıkla kullanılan, satış, programlama ve rapor harici fonksiyonlardır.
+
+<br>
+
+### 4.1. string CheckPrinterStatus ()
+
+O anki ÖKC durumu hakkında bilgi verir. Satış uygulaması bu method ile ÖKC durumunu ya da ÖKC'yi bloklayan hata sebebini öğrenebilir. Hiçbir mali işlevi yoktur, sadece durum bilgisi öğrenilir.
+
+>**NOT**: Her ne kadar mali bir işlevi olmasa da, gerek olmayan durumlar dışında sürekli kasa durumunu sorgulatmak, satış uygulaması tarafında da işlem akışının yavaşlamasına sebep olacaktır.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Tarih>|<Zaman>
+
+<br>
+
+### 4.2. string SignInCashier (int  id, string  password)
+
+ÖKC üzerinde kayıtlı olan bilgiler ile kasiyer girişini sağlar. 
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _id_ | kasiyer numarası | Int(1-9)
+| _password_ | kasiyer şifresi (nümerik) | String(5)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<KasiyerAdı>|<YetkiSeviyesi>
+    
+
+    
+Default Kasiyer Bilgilerir:
+
+| id | şifre |Yetki Seviyesi | tanım
+| --- | --- | --- | --- |
+| 1,2,3,4,5 | 1234 | Satış | Bu kasiyerler sadece satış yapabilirler
+| 6,7,8, | 1357 | Satış, Z Raporu | Bu kasiyerler satış yapabilirler, Z raporu alabilirler.
+| 9 | 14710 | Satış, Z Raporu, Programlama | Bu kasiyerler ÖKC üzerinde ayarları değiştirebilirler. Satış yapabilirler ve Z raporu alabilirler.
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|------------------------|---------------------------|
+|    91                             |    ERR_CASHIER_AUTH    | Kasiyer Yetkisi yetersiz
+
+<br>
+
+### 4.3. CheckCashierIsValid (int  id, string  password)
+
+Kasiyer şifresini kontrol etmek amacı ile kullanılır.  Maksimum hatalı giriş sayısı günlük 5 kezdir. Bu sayının aşılması durumunda kasiyer 24 saat boyunca kilitlenir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _id_ | kontrol edilecek kasiyer id | Int(1-9)
+| _password_ | şifre (nümerik)| String(5)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<KasiyerID>|<HatalıGirişSayısı>| <YetkiSeviyesi>|
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|------------------------|---------------------|
+|    91                             |    ERR_CASHIER_AUTH    | Kasiyer yetki hatası
+
+<br>
+
+### 4.4. string CashIn (decimal  amount)
+
+ÖKC' ye nakit girdi yapar.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _amount_ | nakit girdi tutarı | Decimal(999999,99)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Tutar>|
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|-----------------------------|--------------------|
+|    96                             |    ERR_DAILY_TOTAL_LIMIT    | Günlük toplam limit hatası
+
+<br>
+
+### 4.5. string CashOut (decimal  amount)
+
+ÖKC nakit çıktı yapar.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi 
+| --- | --- | --- |
+| _amount_ | nakit miktarı | Decimal(999999,99)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<Tutar>|
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|-----------------------------|-----------------------|
+|    94                             |    ERR_NOT_ENOUGH_MONEY     | Çekmecede yeterli nakit yok
+
+<br>
+
+### 4.6. bool Connect (Object connObj, Hugin.Common.DeviceInfo serverInfo)
+
+ÖKC ile eşleşmeyi başlatır. 
+Connected durumda olan connection nesnesi _System.IO.Ports.SerialPort_ ya da _System.Net.Sockets.Socket_ sınıflarından birine ait olmalıdır.
+_DeviceInfo_ sınıfına Hugin.Common kütüphanesi üzerinden ulaşılabilinir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _connObj_ | uygulama tarafındaki connection nesnesi |
+| _serverInfo_ | server cihaz bilgileri |
+
+<br>
+
+_Dönüş Değerleri_:
+true (eğer işlem başarılı ise)
+false(eğer işlem başarısız ise)
+
+<br>
+
+
+
+
+
+
+
+
+<br>
+
+**_ÖDEME TİPLERİ_**:
+
+| İNDEKS   | ENUM DEĞER   |  AÇIKLAMA
+|-----------------|--------------|-------------------|
+| 0 | CASH | Nakit Ödeme tipi |
+| 1 | CREDIT | Kredi ile Ödeme Tipi |
+| 2 | CHECK | Çek ile Ödeme Tipi |
+| 3 | F_CURRENCY| Döviz ile Ödeme Tipi |
+
+<br>
+
+**_İNDİRİM/ARTTIRIM TİPLERİ_**:
+
+| İNDEKS   | ENUM DEĞER   |  AÇIKLAMA
+|-----------------|--------------|-------------------|
+| 0 | FEE | Tutarsal yapılan arttırım |
+| 1 | PERCENT_FEE | Yüzde ile yapılan arttırım |
+| 2 | DISCOUNT | Tutarsal yapılan indirim |
+| 3 | PERCENT_FEE | Yüzde ile yapılan indirim |
+
+<br>
+
+**_JSONDocument_**
+
+| ALAN ADI   | TANIM   | VERİ TİPİ  | 
+|-----------------|--------------|-------------------|
+| _FiscalItems[]_ | Satılan ürünler bu alan altında *JSONItem* tipinde gönderilir. | JSONItem(0..128) |
+| _Adjustments[]_  | Belge toplamına yapılan indirim/arttırım bilgilerinin yer aldığı alan.  | Adjustment(0..1) |
+| _Payments[]_ | Ödeme bilgilerinin yer aldığı alan| PaymentInfo(0..10) |
+| _FooterNotes[]_ | Fiş sonuna yazdırılmak istenen belge sonu notlarının yer aldığı alan. Bu alan kullanılırken ilgili cihazın bir satırda yer alabilecek maksimum karakter sayısına dikkat edilmelidir. | String(0..10) |
+| _EndOfReceiptInfo_  | Fiş sonu bilgileri ve ayarları içeren alandır. | EndOfReceipt |
+
+<br>
+
+**_JSONItem_**
+
+| ALAN ADI   | TANIM   | VERİ TİPİ  | 
+|-----------------|--------------|-------------------|
+| _Id_ | Ürün PLU numarasını belirtir. PLU satışlarında mutlaka uygun değer verilmelidir. Departman satışların da ise 0 gelebilir. | Int(0..100.000) |
+| _Quantity_ | Ürün tartılabilir ise kilogram cinsinden, tartılamaz ise adet cinsinden miktarını belirtir. | Decimal (max. 999.999,99) |
+| _Price_ | Birim ürüne ait liste fiyatı | Decimal (max. 999.999,99) |
+| _Name_ | Ürün adı | String(max. 20 karakter)  |
+| _Barcode_ | Ürün barkod bilgisi. Sadece PLU satışında kullanılabilir.  | String(max. 20) |
+| _DeptId_ | Ürün departman numarası.  | Int(1..8) |
+| _Status_ | Ürün tartılabilirlik bilgisi. Tartılabilir ise 1, tartılamaz ise 0 gönderilmelidir. | Int(0..1) |
+| _Adj_ | Ürün üzerinde uygulanan indirim/arttırım bilgilerini içerir. Eğer uygulama tarafında birden fazla indirim ya da arttırım uygulanmış ise bunların genel toplamı sonucu oluşan indirim ya da arttırım bilgisi bu alana işlenir. | Adjustment |
+| _NoteLine1_ | Üründen sonraki satırda herhangi bir bilgi yazdırılmak istenirse kullanılır.  | String(ÖKC modeline göre maksimum karakter sayısı) |
+| _NoteLine2_ | Üründen sonraki yazdırılan not satırı ardına 2.satır yazdırılmak istenirse kullanılır. | String(ÖKC modeline göre maksimum karakter sayısı) |
+
+<br>
+
+**_Adjustment_**
+
+| ALAN ADI   | TANIM   | VERİ TİPİ  | 
+|-----------------|--------------|-------------------|
+| _Type_ | Yapılan indirim ya da arttırım bilgisinin tipini belirtir | AdjustmentType |
+| _Amount_ | Yapılan indirim ya da arttırım bilgisinin tutarsal miktarı. Yüzdesel indirimlerde/arttırımlarda herhangi bir değer atamaya gerek yoktur. | Decimal (max. 999.999,99) |
+| _percentage_ | Yapılan indirim ya da arttırımın yüzdesel miktarı. Tutarsal indirim ya da arttırımlarda herhangi bir değer atamaya gerek yoktur.  | Int(1-99) |
+| _NoteLine1_ | İndirim/arttırım bilgisinden sonra herhangi bir açıklama ya da bilgi satırı girilicekse bu alan kullanılır. | String(ÖKC modeline göre maksimum karakter sayısı) |
+| _NoteLine2_ | İndirim/arttırım bilgisinden sonra ikinci açıklama ya da bilgi satırı girilecekse bu alan kullanılır. | String(ÖKC modeline göre maksimum karakter sayısı) |
+
+<br>
+
+**_PaymentInfo_**
+
+| ALAN ADI   | TANIM   | VERİ TİPİ  | 
+|-----------------|--------------|-------------------|
+| _PaymentType_ | Ödeme bilgisinin tipini belirtir | PaymentType |
+| _Index_ | Ödeme tipine göre değişen amaçlarla kullanılır.Kredili ödeme ve Döviz ödemelerinde kasa üzerinde tanımlı alanların indeks değerini içerir, zorunludur. Çek ile ödemede çek numarası olarak kullanılır, zorunlu değildir. | Int |
+| _PaidTotal_ | Ödeme tutarı | Decimal (max. 999.999,99) |
+| _viaByEFT_ | Yapılan kredili ödemenin EFT-POS cihazının bağlı olması durumunda, cihaza yönlendirilmesini sağlar. Şu anda desteklenmemektedir. | Boolean |
+
+<br>
+
+**_EndOfReceipt_**
+
+| ALAN ADI   | TANIM   | VERİ TİPİ  | 
+|-----------------|--------------|-------------------|
+| _CloseReceiptFlag_ | JSON departman satışında (PrintJSONDocumentDeptOnly), ödeme sonrası fişin kapatılıp kapatılmayacağını belirtir. _true_ ise fiş kapatılır, değil ise kapatılmaz. | Boolean |
+| _BarcodeFlag_ | Fiş sonu barkodunun basılıp basılmayacağını belirtir. Eğer true atanıp barkod basılmak isteniyor ise _Barcode_ alanı da doldurulmalıdır. | Boolean |
+| _Barcode_ | _BarcodeFlag_ true set edildikten sonra basılmak istenen fiş sonu barkod değeri bu alana girilir. | String(20) |
+
+<br>
+
+>**NOT**: JSONItem ve Adjustment veri tiplerinde yer alan _NoteLine1_ ve _NoteLine2_ alanları sadece _PrintJSONDocumentDeptOnly_ ve _PrintSalesDocument_ methodlarında kullanılır. 
+
+<br>
+
+
+**HUGIN JSON PLU Satış Belgesi Nesnesi (C#)**:
+
+```csharp
+	
+	enum PaymentType
+	{
+		CASH,
+		CREDIT,
+		CHECK,
+		F_CURRENCY
+	}
+	enum AdjustmentType
+	{
+		FEE,
+		PERCENT_FEE,
+		DISCOUNT,
+		PERCENT_DISCOUNT
+	}
+	
+	class Adjustment
+    {
+        public AdjustmentType Type = AdjustmentType.Discount;
+        public decimal Amount = 0m;
+        public int percentage = 0;
+        public string NoteLine1;
+        public string NoteLine2;
+    }
+    class PaymentInfo
+    {
+        public PaymentType Type = 0;
+        public int Index = 0;
+        public decimal PaidTotal = 0.00m;
+        public bool viaByEFT = false;
+    }
+    class JSONItem
+    {
+        public int Id;
+        public decimal Quantity;
+        public decimal Price;
+        public string Name;
+        public string Barcode;
+        public int DeptId;
+        public int Status;
+        public Adjustment Adj = null;
+        public string NoteLine1;
+        public string NoteLine2;
+    }
+	class EndOfReceipt
+	{
+		public bool CloseReceiptFlag = true;
+		public bool BarcodeFlag = false;
+		public string Barcode;	
+	} 
+	
+    class JSONDocument
+    {
+        public List<JSONItem> FiscalItems = new List<JSONItem>();
+        public List<Adjustment> Adjustments = new List<Adjustment>();
+        public List<PaymentInfo> Payments = new List<PaymentInfo>();
+        public List<String> FooterNotes = new List<string>();
+        public EndOfReceipt EndOfReceiptInfo = new EndOfReceipt();
+    }
+```
+
+<br>
+
+**_JSON ÖRNEK_**:
+
+```
+   {
+	"FiscalItems":[{
+	"Id":13,
+	"Quantity":1.0,
+	"Price":11.0,
+	"Name":"LIPTON ÇAY",
+	"DeptId":1,
+	"Status":0,
+	"Adj":null,
+	"NoteLine1":"DEMLIK POŞET"
+	},{
+	"Id":7,
+	"Quantity":25.0,
+	"Price":0.70,
+	"Name":"YUMURTA",
+	"DeptId":3,
+	"Status":0,
+	"Adj":{"Type":3,"Amount":-0.88,"percentage":5},
+	"NoteLine1":"DOĞAL KÖY YUMURTASI"
+	},{
+	"Id":9,
+	"Quantity":2.0,
+	"Price":1.2,
+	"Name":"ÜLKER ÇİZİ",
+	"DeptId":3,"Status":0,
+	"Adj":null
+	},{
+	"Id":3,
+	"Quantity":1.35,
+	"Price":11.95,
+	"Name":"BEYAZ PEYNİR",
+	"DeptId":3,
+	"Status":1,
+	"Adj":null
+	},{
+	"Id":5,
+	"Quantity":1.0,
+	"Price":8.95,
+	"Name":"YOĞURT",
+	"DeptId":3,
+	"Status":0,
+	"Adj":{"Type":1,"Amount":0.45,"percentage":5,"NoteLine1":"SÜT HAFTASI ÖZEL İNDİRİMİ"}
+	},{
+	"Id":2,
+	"Quantity":2.5,
+	"Price":4.49,
+	"Name":"BULGUR",
+	"DeptId":2,
+	"Status":1,
+	"Adj":null
+	}],
+"Adjustments":[{
+	"Type":3,
+	"Amount":-10.02,
+	"percentage":15,
+	"NoteLine1":"ÖZEL MÜŞTERİ İNDİRİMİ"
+	}],
+"Payments":[{
+	"Type":0,
+	"Index":0,
+	"PaidTotal":20.0,
+	"SequenceNo":0
+	},{
+	"Type":1,
+	"Index":0,
+	"PaidTotal":36.76,
+	"SequenceNo":1
+	}],
+"FooterNotes":[
+	"ÜRÜN İNDİRİMİ  :    *0,43",
+	"ARATOP İNDİRİMİ:   *10,02",
+	"TOPLAM İNDİRİM :   *10,45",
+	"   **** İYİ GÜNLER ****",
+	" www.hugin.com.tr",
+	" 0212 212 2121",
+	" MERSİS NO: 121244112344123124"
+	],
+"EndOfReceiptInfo":{"CloseReceiptFlag":false,"BarcodeFlag":false,"Barcode":null}
+}
+
+```
+
+<br>
+
+
+### Banka Kodları ve İsimleri
+
+| Banka Kodu | Banka İsmi |
+| --- | --- |
+|0010|TC ZIRAAT BANKASI|
+|0100|ADABANK A.S.|
+|0103|MILLENNIUM BANK A.S.|
+|0106|WESTDEUTSCHE LANDESBANK GIROZENTRAL|
+|0108|TURKLAND BANK A.S.|
+|0109|TEKSTIL BANKASI A.S.|
+|0111|FINANSBANK A.S.|
+|0115|DEUTSCHE BANK A.S.|
+|0116|TAIB YATIRIMBANK A.S.|
+|0012|HALK BANKASI|
+|0121|CALYON YATIRIM BANKASI TURK A.S.|
+|0122|SOCIETE GENERALE|
+|0123|HSBC BANK A.S.|
+|0124|ALTERNATIFBANK A.S.|
+|0125|EUROBANK TEKFEN A.S.|
+|0129|MERRILL LYNCH YATIRIM BANK A.S.|
+|0132|IMKB TAKAS VE SAKLAMA BANKASI|
+|0134|DENIZ BANK A.S.|
+|0135|ANADOLUBANK A.S.|
+|0138|DİLER YATIRIM BANKASI A.S.|
+|0139|GSD YATIRIM BANKASI A.S.|
+|0014|T.SINAİ KALK. BANKASI A.S.|
+|0141|NUROL YATIRIM BANKASI A.S.|
+|0142|BANKPOZITIF KREDI VE KALK.BANK.A.S.|
+|0143|AKTIF YATIRIM BANKASI A.S.|
+|0015|T.VAKIFLAR BANKASI T.A.O.
+|0016|T.IHRACAT KREDI BANKASI A.S.|
+|0017|T.KALKINMA BANKASI A.S.|
+|0203|ALBARAKA TURK KATILIM BANKASI A.S.|
+|0205|KUVEYT TURK KATILIM BANKASI A.S.|
+|0206|TURKIYE FINANS KATILIM BANKASI A.S.|
+|0208|ASYA KATILIM BANKASI A.S.|
+|0029|BIRLESIK FON BANKASI A.S.|
+|0032|T.EKONOMİ BANKASI A.S.|
+|0004|İLLER BANKASI|
+|0046|AKBANK T.A.S.|
+|0059|ŞEKERBANK T.A.S.|
+|0062|T.GARANTİ BANKASI A.S.|
+|0064|T.IŞ BANKASI A.S.|
+|0067|YAPI VE KREDI BANKASI A.S.|
+|0071|FORTIS BANK A.S.|
+|0087|BANCO DI ROMA|
+|0088|ABN AMRO BANK N.V.|
+|0091|ARAP TÜRK BANKASI A.S.|
+|0092|CITIBANK A.S.|
+|0096|TURKISHBANK|
+|0098|JP MORGAN CHASE BANK NA MERK COL.OH|
+|0099|ING BANK A.S.|
