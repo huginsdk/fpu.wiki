@@ -179,10 +179,13 @@ Note: Hata kodu 0 (sıfır) ise işlem başarılıdır.
 | 13 | ST\_INVOICE | Fatura | Satış, Ödeme, Belge iptal
 | 14 | ST\_CONFIRM\_REQUIRED | ÖKC onay için bekliyor | ClearError()
 
+<br>
+
 </p>
 </details>
 
-<br>
+<details><summary>KÜTÜPHANE FONKSİYONLARI</summary>
+<p>
 
 Kütüphanelerde yer alan methodları işlevlerine göre 5 ana başlık altında toplayabiliriz.
 
@@ -2421,6 +2424,11 @@ Seri port ve TCP/IP haberleşmeleri için kütüphane tarafından desteklenen bu
 
 <br>
 
+</p>
+</details>
+
+<details><summary>JSON SATIŞ BELGESİ </summary>
+<p>
 
 
 ## HUGIN JSON SATIŞ BELGESİ ALANLARI
@@ -2670,6 +2678,11 @@ Seri port ve TCP/IP haberleşmeleri için kütüphane tarafından desteklenen bu
 
 <br>
 
+</p>
+</details>
+
+<details><summary>BANKA KODLARI</summary>
+<p>
 
 ### Banka Kodları ve İsimleri
 
@@ -2723,3 +2736,7 @@ Seri port ve TCP/IP haberleşmeleri için kütüphane tarafından desteklenen bu
 |0096|TURKISHBANK|
 |0098|JP MORGAN CHASE BANK NA MERK COL.OH|
 |0099|ING BANK A.S.|
+
+
+</p>
+</details>
