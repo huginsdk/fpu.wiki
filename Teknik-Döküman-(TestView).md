@@ -1,7 +1,7 @@
 
 # TEKNİK DÖKÜMAN
 
-<details><summary>**GİRİŞ**</summary>
+<details><summary>GİRİŞ</summary>
 <p>
 Bu döküman, GMP entegrasyon protokolleri  dahilindeki Yeni Nesil Hugin ÖKC'ler ile bilgisayar bağlantılı sistemler arasında iletişimi, Hugin arayüzleri ile sağlamak ve bu yapıların oluşturulmasına kılavuzluk etmek amacı ile hazırlanmıştır.
 Dökümanın ve dökümanda adı geçen ürünlerin tüm hakları [HUGİN YAZILIM TEKNOLOJİLERİ A.Ş.](http://www.hugin.com.tr) firmasına aittir.
