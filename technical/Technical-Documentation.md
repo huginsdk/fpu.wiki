@@ -248,59 +248,6 @@ Closing sale document:
 CPResponse response = new CPResponse(bridge.Printer.CloseReceipt());
 ```
 
-## 2.2.Getting report content while printing report
-
-CompactPrinter send report lines to your application while printing a report at the same time. There is a event handler mechanism named "OnReportLineHandler"  for applying this.
-
-```csharp
-public delegate void OnReportLineHandler(object sender, OnReportLineEventArgs e);
-
-public class OnReportLineEventArgs : EventArgs
-{
-string line;
-
-public string Line
-{
-get { return line; }
-}
-
-public OnReportLineEventArgs(string line)
-{
-this.line = line;
-}
-}
-```
-
-On your application side firstly you have to bind this event to your target function.
-
-```csharp
-bridge.Printer.OnReportLine += new OnReportLineHandler(Printer_OnReportLine);
-```
-
-In your target function you can get report content line by line. If you want to set report content to applicaiton components, do not forget invoke is required. You can see one of example below.
-
-```csharp
-void Printer_OnReportLine(object sender, OnReportLineEventArgs e)
-{
-AddReportLine(e.Line); 
-}
-
-private delegate void AddReportLineDelegate(string line);
-private void AddReportLine(string line)
-{
-if (txtResult.InvokeRequired)
-{
-txtResult.Invoke(new AddReportLineDelegate(AddReportLine), line);
-}
-else
-{
-txtResult.AppendText(line + Environment.NewLine);
-txtResult.ScrollToCaret();
-}
-}
-```
-
-
 ## 2.3.Error Codes
 
 | **Error Code** | **Enum** | **Definition**  <br>*Detail* |
