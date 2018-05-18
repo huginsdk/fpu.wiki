@@ -2198,11 +2198,211 @@ false(eğer işlem başarısız ise)
 
 <br>
 
+### 4.7. string GetDrawerInfo ()
+
+ÖKC çekmece bilgilerini çeker.
+
+<br>
+
+_Dönüş Değerleri_:
+
+     <HataKodu>|<DurumKodu>|<ToplamBelgeSayısı>|<ToplamTutar>|<MaliFişSayısı>| <MaliFişTutarları>|<İptalBelgeSayısı>|<İptalTutarı>|<ToplamİndirimTutarı>
+
+Tekrarlanabilir Tahsilat Bloğu:
+
+	<TahsilatTipi>|<TahsilatSayısı>|<TahsilatMiktarı>
+
+Tekrarlanabilir Ödemeler Bloğu:
+
+	<ÖdemeTipi>|<Index>|<Tutar>
+
+<br>
+
+### 4.8. string GetLastDocumentInfo (bool  lastZ)
+
+ÖKC üzerinde yazılan son belge ile ilgili bilgileri getirir.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _lastZ_ | Son belge tipini belirtir, Z raporu mu? Normal Fiş mi? | boolean(true: Son Z bilgisini getirir)
+
+<br>
+
+_Dönüş Değerleri_:
+
+     <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<EKÜNo>|<BelgeTipi>| <BelgeTarihi>| <BelgeZamanı>
+
+<br>
+
+### 4.9. string ClearError ()
+
+Interruptable raporların durdurulmasını sağlar.(Rapor alınırken)
+
+Buna ek olarak hata sonrası kasiyer onayı gibi bir görevi de vardır. Örneğin 24 saat geçmesi itibariyle ÖKC nin 24 Saat Z raporu uyarısı vermesinden sonra Z raporunu aldırmak için bu komut gönderilir.
+
+ÖKC üzerinde kağıt rulo bitmesi sonrası yeni rulo takıldıktan sonra da ÖKC işleme devam etmek için sizden bu komutu bekler.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+### 4.10. string OpenDrawer ()
+
+Çekmece açma komutu. ÖKC üzerinde entegre çekmece var ise bu komut ile açılır.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+### 4.11. string StartNFReceipt ()
+
+ÖKC üzerinde  mali değeri olmayan fiş başlatır. Free-text raporlar ve belgeler için kullanılabilinir.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu  | Enum Değer | Açıklama
+|-----------------------------------|----------------------------|--------------------|
+|    95                             |    ERR_DAILY_RCPT_COUNT    | Günlük Fiş sayısı limiti
+
+<br>
+
+### 4.12. string WriteNFLine (string[]  lines)
+
+Mali olmayan fişe, satır yazdırır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _lines_ | yazdırılacak satıalr| String Array (Line length is 48 for FP300, 32 for FT202 and Vx675 models)|
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+### 4.13. string CloseNFReceipt ()
+
+Mali olmayan fişi kapatır.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+
+<br>
+
+### 4.14. string GetLastLog ()
+
+Kütüphane üzerinden son log bilgisini getirir.
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <Komut>|<İşlemSıraNo>|<ÖKCDurum>|<HataKodu>|<HataMesajı>
+
+<br>
+
+### 4.15. string GetECRVersion ()
+
+ÖKC versiyon bilgisini getirir.
+
+_Dönüş Değerleri_:
+
+		<VersiyonBilgisi>
+
+<br>
+
+## 5. KÜTÜPHANE ÖZELİKLERİ
+
+### 5.1. ICompactPrinter Printer
+
+O anki static _CompactPrinter_ instance değerini döner. Eğer bu özelik **_null_** ise, yeni instance oluşturulmalıdır.
+
+<br>
+
+### 5.2. string FiscalRegisterNo
+
+Bu özelik ÖKC sicil numarasının kütüphaneye set edilmesi amacı ile kullanılır. Eşeleme sırasında *Connect* methodu çağrılmadan önce ÖKC sicil numarası bu method ile set edilmelidir. Ayrıca get ulaşımı da bulunduğu için set edilen sicil numarası öğrenilebilinir.
+
+<br>
+
+### 5.3. bool IsVx675
+
+Eğer eşleme yapılan cihazın modeli Vx675 ise bu özellik true döner, diğer modellerde false döner. Yanlızca *get* ulaşımı bulunmaktadır.
+
+<br>
+
+### 5.4. string LogDirectory
+
+Bu özellik ile kütüphane loglama dizinini belirleyebilir, set edebilirsiniz.
+
+>**NOT**: Java kütüphanesinde bu özeliğe karşılık gelen özelik -> "SetDebugFolder(string path)"
+
+<br>
+
+### 5.5. int LogerLevel
+
+Loglama levelini belirlemenizde kullanılır. 6 log leveli bulunmaktadır.
+
+```csharp
+	public enum LogLevel
+    {
+        FATAL = 1, 
+        ERROR = 2,
+        WARN = 3,
+        INFO = 4,
+        DEBUG = 5,
+        HIDE_BUG = 6
+    }
+```
+
+>**NOT**: Java kütüphanesinde bu özeliğe karşılık gelen özelik -> "SetDebugLevel(int level)"
+
+<br>
+
+### 5.6. string LibraryVersion
+
+Kütüphane versiyon bilgisini getirir.
+
+<br>
+
+### 5.7.  int PrinterBufferSize
+
+Seri port ve TCP/IP haberleşmeleri için kütüphane tarafından desteklenen buffer boyutu bilgisini getirir.
+
+<br>
 
 
 
-
-
+## HUGIN JSON SATIŞ BELGESİ ALANLARI
 
 
 <br>
