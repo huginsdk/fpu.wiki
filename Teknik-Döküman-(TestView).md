@@ -1,6 +1,7 @@
 
 # TEKNİK DÖKÜMAN
 
+
 <details><summary>GİRİŞ</summary>
 <p>
 
@@ -10,11 +11,10 @@ Dökümanın ve dökümanda adı geçen ürünlerin tüm hakları [HUGİN YAZILI
 </p>
 </details>
 
-## Giriş
-Bu döküman, GMP entegrasyon protokolleri  dahilindeki Yeni Nesil Hugin ÖKC'ler ile bilgisayar bağlantılı sistemler arasında iletişimi, Hugin arayüzleri ile sağlamak ve bu yapıların oluşturulmasına kılavuzluk etmek amacı ile hazırlanmıştır.
-Dökümanın ve dökümanda adı geçen ürünlerin tüm hakları [HUGİN YAZILIM TEKNOLOJİLERİ A.Ş.](http://www.hugin.com.tr) firmasına aittir.
 
-## Entegrasyon Kütüphanleri
+<details><summary>ENTEGRASYON KÜTÜPHANELERİ</summary>
+<p>
+
 Entegrasyon yapılacak kütüphanlere [buradan](https://github.com/huginsdk/fpu) erişebilirsiniz.
 C++, C#, Java, Delphi entegrasyon kütüphanleri link altında mevcuttur.
 Kablolu entegrasyon LAN(TCP/IP) ve RS232 protokolleri üzerinden gerçekleşmektedir.
@@ -45,7 +45,12 @@ Bu değerlerden, ilk iki string değeri **Hata Kodu** ve **ÖKC Durum Kodu** dur
 ```
 <br>
 
-**HATA KODLARI**
+</p>
+</details>
+
+
+<details><summary>HATA KODLARI</summary>
+<p>
 
 | **Hata Kodu** | **Enum Değer** | **Açıklama**  <br>*Detay* |
 | --- | -------------------- | -------------------------------------------------------- |
@@ -150,7 +155,12 @@ Note: Hata kodu 0 (sıfır) ise işlem başarılıdır.
 
 <br>
 
-**DURUM KODLARI**
+</p>
+</details>
+
+
+<details><summary>DURUM KODLARI</summary>
+<p>
 
 | **Durum Kodu** | **Enum Değer** | **Açıklama** | **Operasyonlar**
 | --- | --- | --- | --- |
@@ -169,6 +179,8 @@ Note: Hata kodu 0 (sıfır) ise işlem başarılıdır.
 | 13 | ST\_INVOICE | Fatura | Satış, Ödeme, Belge iptal
 | 14 | ST\_CONFIRM\_REQUIRED | ÖKC onay için bekliyor | ClearError()
 
+</p>
+</details>
 
 <br>
 
