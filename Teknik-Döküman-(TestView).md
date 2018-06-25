@@ -2751,7 +2751,7 @@ Seri port ve TCP/IP haberleşmeleri için kütüphane tarafından desteklenen bu
 ÖKC ile kütüphane üzerinden bağlantı kurmak için temel olarak
 
 ```csharp
-	   /// <summary>
+/// <summary>
        /// Starts matching with ECR
        /// </summary>
        /// <param name="commObj">connection object(SerialPort or TCP/IP)</param>
@@ -2773,7 +2773,7 @@ System.Net.Sockets.Socket
 sınıflarından türemiş olmalıdır. Öncelikle bu bağlantılar oluşturulmalıdır. 
 
 ```csharp
-					if (tabConn.SelectedTab == tabComPort)
+			if (tabConn.SelectedTab == tabComPort)
                     {
                         // Seri port bağlantısı oluşturulur
                         this.Connection = new SerialConnection(cmbPorts.Text, int.Parse(txtBaudrate.Text));
@@ -2804,7 +2804,7 @@ Bağlantılar kurulduktan sonra  Hugin.Common kütüphanesinde yer alan _DeviceI
 Bu alanlar eşleşme sağlayacak olan bilgisayar bağlantılı sistemin, IP adres bilgisi, port, IP protokolü, marka, model, sicil numarası, versiyon ve anakart serisi gibi alanlardır.
 
 ```csharp
-			// DeviceInfo sınıfı gerekli bilgiler ile doldurulur
+	// DeviceInfo sınıfı gerekli bilgiler ile doldurulur
             DeviceInfo serverInfo = new DeviceInfo();
             serverInfo.IP = System.Net.IPAddress.Parse(GetIPAddress());
             serverInfo.IPProtocol = IPProtocol.IPV4;
@@ -2836,7 +2836,7 @@ Bu alanlar eşleşme sağlayacak olan bilgisayar bağlantılı sistemin, IP adre
 Artık gerekli parametreler hazırdır ve _Connect_ methodunu çağırabiliriz.
 
 ```csharp
-				if (isMatchedBefore)
+		if (isMatchedBefore)
                 {
                     // Eğer önceden eşleme yapıldıysa sadece connection objesinin kütüphaneye set edlmesi yeterli olacaktır.
                     printer.SetCommObject(conn.ToObject());
@@ -2896,7 +2896,7 @@ Ardından hazır olan parametrelerimiz ile birlikte _Connect_ methodu çağırı
 Başarılı eşlemeden sonra, CompactPrinter'ın PrinterBufferSize özeliğinden desteklenen bağlantı buffer boyutu alınarak kurulan bağlanıtının buffer boyutu ile karşılaştırma yapılır. Eğer aynı değil ise, mevcut bağlantının buffer boyutu printer buffer boyutu ile set edilir. Ardından _SetCommObject_ ile güncellenen mevcut bağlantı tekrar printer bağlantısı olarak set edilir. İşleme ait örnek uygulamada yer alan kod bloğu aşağıdadır.
 
  ```csharp
-					   // ÖKC üzerinde desteklenen bağlantı kapasitesi kontrol edilir, oluşturulan connection ile farklı ise düzenleme yapılır.
+			// ÖKC üzerinde desteklenen bağlantı kapasitesi kontrol edilir, oluşturulan connection ile farklı ise düzenleme yapılır.
                     // Check supported printer size and set if it is different
                     if (printer.PrinterBufferSize != conn.BufferSize)
                     {
@@ -2915,7 +2915,7 @@ Kasiyer girişi sonrası ÖKC, IDLE yani bekleme durumuna geçecektir. Yazdırac
 
 Fiş başlatılacak ise;
 ```csharp
-		/// <summary>
+/// <summary>
         /// Starts fiscal receipt
         /// </summary>
         /// <returns>
@@ -2925,7 +2925,7 @@ Fiş başlatılacak ise;
 ```
  fatura, e-fatura ve e-arşiv bilgi fişleri başlatılacak ise ;
 ```csharp
-		/// <summary>
+/// <summary>
         /// Starts  invoice, e-invoice, e-archive
         /// </summary>
         /// <param name="docType">doc type id</param>
@@ -2937,7 +2937,7 @@ Fiş başlatılacak ise;
 ```
 Avans belgesi bilgi fişi  için;
 ```csharp
-		/// <summary>
+/// <summary>
         /// Prints advance document
         /// </summary>
         /// <param name="tckn">customer TCKN</param>
@@ -2948,7 +2948,7 @@ Avans belgesi bilgi fişi  için;
 ```
 Fatura tahsilat bilgi fişi için;
 ```csharp
-		/// <summary>
+/// <summary>
         /// Prints collection document
         /// </summary>
         /// <param name="invoiceNo">collection invoice number</param>
@@ -2961,7 +2961,7 @@ Fatura tahsilat bilgi fişi için;
 ```
 Cari hesap tahsilat bilgi fişi için;
 ```csharp
-		/// <summary>
+/// <summary>
         /// Prints Current Account Collection Document
         /// </summary>
         /// <param name="tcknVkn">TCKN/VKN</param>
@@ -2973,7 +2973,7 @@ Cari hesap tahsilat bilgi fişi için;
 ```
 Yemek fişi için;
 ```csharp
-		/// <summary>
+/// <summary>
         /// Starts food document
         /// </summary>
         /// <returns></returns>
@@ -2981,7 +2981,7 @@ Yemek fişi için;
 ```
 Otopark bilgi fişi için;
 ```csharp
-		/// <summary>
+/// <summary>
         /// Prints otopark document
         /// </summary>
         /// <param name="plate">vehicle plate num</param>
@@ -2997,7 +2997,7 @@ methodları kullanılır. Methodlar ve aldıkları parametreler ile ilgili daha 
 #### Tek Kalem PLU Satışı
 
 ```csharp
-	/// <summary>
+/// <summary>
         /// Prints sale item 
         /// </summary>
         /// <param name="PLUNo">PLU number of item</param>
@@ -3014,7 +3014,7 @@ methodları kullanılır. Methodlar ve aldıkları parametreler ile ilgili daha 
 
 #### Tek Kalem Departman Satışı
 ```csharp
-		/// <summary>
+/// <summary>
         /// Prints sale item 
         /// </summary>
         /// <param name="deptId">department id </param>
@@ -3029,7 +3029,7 @@ methodları kullanılır. Methodlar ve aldıkları parametreler ile ilgili daha 
 ```
 ####  JSON PLU Çoklu Ürün Satışı
 ```csharp
-		/// <summary>
+/// <summary>
         /// prints JSON DOC
         /// </summary>
         /// <param name="jsonStr"></param>
@@ -3038,7 +3038,7 @@ methodları kullanılır. Methodlar ve aldıkları parametreler ile ilgili daha 
 ```
 #### JSON Departman Çoklu Ürün Satışı
 ```csharp
-		/// <summary>
+/// <summary>
         /// Prints sales document which json format. ECR must be in selling state 
         /// it means StartDocument called before. 
         /// </summary>
@@ -3048,7 +3048,7 @@ methodları kullanılır. Methodlar ve aldıkları parametreler ile ilgili daha 
 ```
 ya da 
 ```csharp
-		/// <summary>
+/// <summary>
         /// Send sale document to print 
         /// </summary>
         /// <param name="jsonStr">Sales document info in JSON format</param>
@@ -3062,7 +3062,7 @@ Hız bakımından departman satışları PLU satışlarına göre daha hızlıd�
 
 Belge kapatma;
 ```csharp
-		/// <summary>
+/// <summary>
         /// Closes receipt
         /// </summary>
         /// <param name="slipCopy">prints slip copy </param>
@@ -3080,7 +3080,7 @@ için yukarıdaki method kullanılabileceği gibi, JSON satışlarda ilgili JSON
 Kendi içlerinde de; yüzdesel indirim, yüzdesel arttırım, tutarsal indirim, tutarsal arttırım olarak dörde ayırabiliriz.
 
 ```csharp
-		/// <summary>
+/// <summary>
         /// Prints adjustment
         /// </summary>
         /// <param name="adjustmentType">
@@ -3117,7 +3117,7 @@ JSON satışlarında ise ilgili alanlar doldurulmalıdır. Adjustment sınıfı 
 
 PLU satışı,
 ```csharp
-		/// <summary>
+/// <summary>
         /// Voids a sold item on document
         /// </summary>
         /// <param name="PLUNo">PLU number of item</param>
@@ -3129,7 +3129,7 @@ PLU satışı,
 ```
 departman satışı ise,
 ```csharp
-		/// <summary>
+/// <summary>
         /// Voids a sold item on document
         /// </summary>
         /// <param name="deptId">Department id to be void</param>
@@ -3145,7 +3145,7 @@ methodları kullanılarak iptal edilebilir.
 
 Belge iptalinde ise 
 ```csharp
-		/// <summary>
+/// <summary>
         /// Voids receipt
         /// </summary>
         /// <returns>
@@ -3163,7 +3163,7 @@ kullanılır. Bu methodlarda ÖKC durumuna dikkat edilmelidir. Bu işlemlerin ge
 İşlem sırasında kağıt bitmesi durumunda ÖKC ilgili hata kodunu fırlatır. Hata alındıktan sonra kasiyer yeni rulo takar. Bu adımdan sorna ÖKC  "7" hata kodu ile SİLME GEREKLİ mesajı yollayacaktır. Rulo takıldıktan sonra _CheckPrinterStatus_ komutu ile ÖKC durumunu kontrol etmekte fayda vardır. İlgili hata kodu alındıktan sonra  
 
 ```csharp
-		/// <summary>
+/// <summary>
         /// this function called if ECR returns error codes below
         /// 7	ERR_CLEAR_REQUIRED
         /// 35	ERR_NEW_EJ
@@ -3181,7 +3181,7 @@ komutu ile SİLME işlemi gerçekleştirilir.  Bu işlemin ardından ÖKC ile ka
 
 ÖKC üzerinde 24 saat dahilinde Z raporu alınmaması durumunda fırlatılır. Bu durumda dikkat edilmesi gereken nokta; bu hata alındıktan sonra _PrintZReport_ methodu ile Z raporunu yazdıramazsınız. Z raporunun yazdırılabilmesi için _ClearError_ komutu kullanılmalıdır. Devamında işlemlerinize devam edebilirsiniz.
 ```csharp
-		/// <summary>
+/// <summary>
         /// this function called if ECR returns error codes below
         /// 7	ERR_CLEAR_REQUIRED
         /// 35	ERR_NEW_EJ
