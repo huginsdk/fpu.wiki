@@ -2740,3 +2740,458 @@ Seri port ve TCP/IP haberleşmeleri için kütüphane tarafından desteklenen bu
 
 </p>
 </details>
+
+<br>
+
+<details><summary>ÖRNEK AKIŞLAR VE KODLAR</summary>
+<p>
+
+### ÖKC İLE BAĞLANTI KURULMASI
+
+ÖKC ile kütüphane üzerinden bağlantı kurmak için temel olarak
+
+```csharp
+	   /// <summary>
+       /// Starts matching with ECR
+       /// </summary>
+       /// <param name="commObj">connection object(SerialPort or TCP/IP)</param>
+       /// <param name="serverInfo">device info object</param>
+       /// <returns>true if operations are done successfully</returns>
+        bool Connect(Object commObj, DeviceInfo serverInfo);
+```
+
+methodu kullanılacaktır. Göründüğ üzere methodun iki parametresi bulunmaktadır.  Öncelikli olarak _commObj_  olarak belirtilen connection nesnesi oluşturulmalıdır. Seriport ve TCP bağlantıları desteklendiği için bu nesne;
+
+```csharp
+System.IO.Ports.SerialPort
+```
+ya da 
+
+```csharp
+System.Net.Sockets.Socket
+```
+sınıflarından türemiş olmalıdır. Öncelikle bu bağlantılar oluşturulmalıdır. 
+
+```csharp
+					if (tabConn.SelectedTab == tabComPort)
+                    {
+                        // Seri port bağlantısı oluşturulur
+                        this.Connection = new SerialConnection(cmbPorts.Text, int.Parse(txtBaudrate.Text));
+                    }
+                    else
+                    {
+                        // TCP/IP bağlantı oluşturulur
+                        int port = Convert.ToInt32(txtTcpPort.Text);
+                        this.Connection = new TCPConnection(txtTCPIP.Text, port);
+                    }
+
+                    this.Log(FormMessage.CONNECTING + "... ("+FormMessage.PLEASE_WAIT+")");
+                    this.Connection.Open();
+
+                    errPrefix = FormMessage.MATCHING_ERROR + ": ";
+
+                    // ÖKC ile eşleme adımı
+                    MatchExDevice();
+```
+Örnek uygulama projesinde yer alan yukarıdaki kod bloğunda da bu işlem yapılmıştır. Öncelikle Seriport ve TCP bağlantıları kurulmuş daha sonra eşleme adımına geçilmiştir.
+
+>**NOT**: Java kütüphanesinde _TCPConnect_ ve _SerialConnect_ methodları mevcuttur. Bu methodlar üzerinden gerekli bağlantılar sağlanabilir. Devamında akış aynıdır.
+
+<br>
+
+Bağlantılar kurulduktan sonra  Hugin.Common kütüphanesinde yer alan _DeviceInfo_ sınıfının alanları doldurulmalıdır. Bu _Connect_ methodunun ikinci parametresidir.
+
+Bu alanlar eşleşme sağlayacak olan bilgisayar bağlantılı sistemin, IP adres bilgisi, port, IP protokolü, marka, model, sicil numarası, versiyon ve anakart serisi gibi alanlardır.
+
+```csharp
+			// DeviceInfo sınıfı gerekli bilgiler ile doldurulur
+            DeviceInfo serverInfo = new DeviceInfo();
+            serverInfo.IP = System.Net.IPAddress.Parse(GetIPAddress());
+            serverInfo.IPProtocol = IPProtocol.IPV4;
+
+            serverInfo.Brand = "HUGIN";
+
+            if (!String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["Brand"]))
+            {
+                serverInfo.Brand = System.Configuration.ConfigurationManager.AppSettings["Brand"];
+            }
+            
+            serverInfo.Model = "HUGIN COMPACT";
+            serverInfo.Port = Convert.ToInt32(txtTcpPort.Text);
+            serverInfo.TerminalNo = txtFiscalId.Text.PadLeft(8, '0');
+            serverInfo.Version = new FileInfo(System.Reflection.Assembly.GetExecutingAssembly().Location).LastWriteTime.ToShortDateString();
+            try
+            {
+                // Motherboard serisi alınır
+                serverInfo.SerialNum = CreateMD5(GetMBId()).Substring(0, 8);
+            }
+            catch
+            {
+                // Seri alınırken sıkıntı yaşanırsa default bir değer verilebilir
+                serverInfo.SerialNum = "ABCD1234";
+            }
+```
+Örnek uygulamada yer alan yukarıda kod blokunda örnek giriş gösterilmektedir. Anakart serisi tekillik sağlama amaçlıdır. İllaki anakart serisi olacak diye bir koşul yoktur.
+
+Artık gerekli parametreler hazırdır ve _Connect_ methodunu çağırabiliriz.
+
+```csharp
+				if (isMatchedBefore)
+                {
+                    // Eğer önceden eşleme yapıldıysa sadece connection objesinin kütüphaneye set edlmesi yeterli olacaktır.
+                    printer.SetCommObject(conn.ToObject());
+                    return;
+                }
+                try
+                {
+                    printer = new CompactPrinter();
+
+                    // Eşleme öncesi ÖKC sicil numarası kütüphane üzerinde ilgili alana set edilir.
+                    printer.FiscalRegisterNo = fiscalId;
+
+                    try
+                    {
+                        // Loglama yapılacak dizin ve log seviyesi istenirse set edilir. Opsiyonel seçeneklerdir. 
+                        //Set edilmemesi durumunda default değerler kullanılır.
+                        if (!String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["LogDirectory"]))
+                        {
+                            printer.LogDirectory = System.Configuration.ConfigurationManager.AppSettings["LogDirectory"];
+                        }
+
+                        printer.LogerLevel = int.Parse(System.Configuration.ConfigurationManager.AppSettings["LogLevel"]);
+                    }
+                    catch { }
+
+                    // Eşleme başlatılır. Başarılı ise true, başarısız ise false döner.
+                    if (!printer.Connect(conn.ToObject(), serverInfo))
+                    {
+                        throw new OperationCanceledException(FormMessage.UNABLE_TO_MATCH);
+                    }
+
+                    // ÖKC üzerinde desteklenen bağlantı kapasitesi kontrol edilir, oluşturulan connection ile farklı ise düzenleme yapılır.
+                    // Check supported printer size and set if it is different
+                    if (printer.PrinterBufferSize != conn.BufferSize)
+                    {
+                        conn.BufferSize = printer.PrinterBufferSize;
+                    }
+                    printer.SetCommObject(conn.ToObject());
+                    isMatchedBefore = true;
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+```
+
+Eğer daha önceden ÖKC ile eşleme sağlanmış ise, kurulan yeni bağlantının _SetCommObject_ ile bağlantı nesnesinin set edilmesi yeterli olacaktır. Tekrar eşleme yapmaya ya da _Connect_ methodu kullanmaya gerek yoktur.
+
+Diğer durumda ise, öncelikel _CompactPrinter_ instance edilir ve ilk iş olarak ÖKC sicil numarası _FiscalRegisterNo_ alanına set edilir.
+
+Opsiyonel olarak, log dosyalarının oluşturulacağı dizin ve log seviyesi set edilebilir. Bu alanlara ait gerekli bilgiler  _KÜTÜPHANE FONKSİYONLARI_ bölümünde mevcuttur. Herhangi bir işlem yapılmaması durumunda default dizin ve log seviyesi kullanılacaktır. Default log dizini uygulamanın çalıştığı dizin, default log seviyesi de _INFO_ seviyesi yani 4.  seviyedir.
+
+Ardından hazır olan parametrelerimiz ile birlikte _Connect_ methodu çağırılır. _true_ dönerse eşleşme başarılıdır. _false_ dönmesi halinde başarısız olmuştur.
+
+>**NOT**: İlk eşleme sırasında Connect methodu çağırılmadan önce, ÖKC servis konumunda ve harici cihaz eşleme başlatılmış olmalıdır. Servis menüsünden bir kere başarılı eşleme yapıldıktan sonra ikincisine gerek yoktur.
+
+Başarılı eşlemeden sonra, CompactPrinter'ın PrinterBufferSize özeliğinden desteklenen bağlantı buffer boyutu alınarak kurulan bağlanıtının buffer boyutu ile karşılaştırma yapılır. Eğer aynı değil ise, mevcut bağlantının buffer boyutu printer buffer boyutu ile set edilir. Ardından _SetCommObject_ ile güncellenen mevcut bağlantı tekrar printer bağlantısı olarak set edilir. İşleme ait örnek uygulamada yer alan kod bloğu aşağıdadır.
+
+ ```csharp
+					   // ÖKC üzerinde desteklenen bağlantı kapasitesi kontrol edilir, oluşturulan connection ile farklı ise düzenleme yapılır.
+                    // Check supported printer size and set if it is different
+                    if (printer.PrinterBufferSize != conn.BufferSize)
+                    {
+                        conn.BufferSize = printer.PrinterBufferSize;
+                    }
+                    printer.SetCommObject(conn.ToObject());
+```
+
+Buraya kadar herhangi bir hata alınmamış ise bilgisayar bağlantılı harici sistem ÖKC ile başarılı bir şekilde eşleşmiştir.
+
+### BELGE BAŞLATILMASI, ÜRÜN SATIŞI, ÖDEME, BELGE KAPATIMI
+
+ÖKC ile bağlantı kurulması sonucu ÖKC  "KASİYER GİRİŞİ"  durumunda olacaktır. Sizden kasiyer girişi yapılması beklenmektedir. _SignInCashier_ methodu ile kasiyer girişi yapılır. ÖKC üzerinde yer alan default kasiyer bilgilerini ilgili birimlerimizden temin edebilirsiniz.
+
+Kasiyer girişi sonrası ÖKC, IDLE yani bekleme durumuna geçecektir. Yazdıracağımız belge tipine göre uygun belge başlığı yazdırma methodu çağırılmalıdır. Bazı belgelerin kalem ürün yazdırma opsiyonu yoktur ve bu belge başlığı yazdırma methodunda gerekli tüm parametrelere sahiptir. Fatura tahsilatı, Avans gibi..
+
+Fiş başlatılacak ise;
+```csharp
+		/// <summary>
+        /// Starts fiscal receipt
+        /// </summary>
+        /// <returns>
+        /// "ErrorCode"|"Status"|"ReceiptNo"
+        /// </returns>
+        string PrintDocumentHeader();
+```
+ fatura, e-fatura ve e-arşiv bilgi fişleri başlatılacak ise ;
+```csharp
+		/// <summary>
+        /// Starts  invoice, e-invoice, e-archive
+        /// </summary>
+        /// <param name="docType">doc type id</param>
+        /// <param name="tckn_vkn">TCKN or VKN</param>
+        /// <param name="docSerial">document serial number</param>
+        /// <param name="docDateTime">documnet issue date and time</param>
+        /// <returns>"ErrorCode"|"Status"|"DocumentNo"</returns>
+        string PrintDocumentHeader(int docType, string tckn_vkn, string docSerial, DateTime docDateTime);
+```
+Avans belgesi bilgi fişi  için;
+```csharp
+		/// <summary>
+        /// Prints advance document
+        /// </summary>
+        /// <param name="tckn">customer TCKN</param>
+        /// <param name="name">customer name</param>
+        /// <param name="amount">advance amount</param>
+        /// <returns>"ErrorCode"|"Status"|"DocumentNo"</returns>
+        string PrintAdvanceDocumentHeader(string tckn, string name, decimal amount);
+```
+Fatura tahsilat bilgi fişi için;
+```csharp
+		/// <summary>
+        /// Prints collection document
+        /// </summary>
+        /// <param name="invoiceNo">collection invoice number</param>
+        /// <param name="amount">collection amount</param>
+        /// <param name="subscriberNo">subscriber number</param>
+        /// <param name="institutionName">instution name</param>
+        /// <param name="comissionAmount">comission amount</param>
+        /// <returns></returns>
+        string PrintCollectionDocumentHeader(string invoiceSerial, DateTime invoiceDate, decimal amount, string subscriberNo, string institutionName, decimal comissionAmount);
+```
+Cari hesap tahsilat bilgi fişi için;
+```csharp
+		/// <summary>
+        /// Prints Current Account Collection Document
+        /// </summary>
+        /// <param name="tcknVkn">TCKN/VKN</param>
+        /// <param name="customerName">Customer name</param>
+        /// <param name="docSerial">document serial</param>
+        /// <param name="amount">document amount</param>
+        /// <returns>"ErrorCode"|"Status"|"DocumentNo"</returns>
+        string PrintCurrentAccountCollectionDocumentHeader(string tcknVkn, string customerName, string docSerial, DateTime docDate, decimal amount);
+```
+Yemek fişi için;
+```csharp
+		/// <summary>
+        /// Starts food document
+        /// </summary>
+        /// <returns></returns>
+        string PrintFoodDocumentHeader();
+```
+Otopark bilgi fişi için;
+```csharp
+		/// <summary>
+        /// Prints otopark document
+        /// </summary>
+        /// <param name="plate">vehicle plate num</param>
+        /// <param name="entrenceDate">entrence date-time</param>
+        /// "ErrorCode"|"Status"|"InvoiceNo"
+        string PrintParkDocument(string plate, DateTime entrenceDate);
+```
+
+methodları kullanılır. Methodlar ve aldıkları parametreler ile ilgili daha detaylı açıklamalar KÜTÜPHANE FONKSİYONLARI kısmında yer almaktadır.
+
+ÖKC üzerinde iki çeşit satış yapılabilmektedir. PLU ya da departman(kısım) satışı. Belge başlatıldıktan sorna satışlar kalem kalem yazdırılabilir ya da JSON formatta uygun methodlar ile toplu halde ÖKC ye gönderilebilir. En hızlı belge gönderimi ve basımı, tutarlılık ve daha az problem için JSON formatta departman satışı yapılmasını önermekteyiz.
+
+#### Tek Kalem PLU Satışı
+
+```csharp
+	/// <summary>
+        /// Prints sale item 
+        /// </summary>
+        /// <param name="PLUNo">PLU number of item</param>
+        /// <param name="quantity">item quantity</param>
+        /// <param name="amount">item amount</param>
+        /// <param name="name">item name</param>
+        /// <param name="barcode">item barcode</param>
+        /// <param name="deptId">department id of item</param>
+        /// <returns>
+        /// "ERrorCode"|"Status"|"SubTotal"
+        /// </returns>
+        string PrintItem(int PLUNo, decimal quantity, decimal amount, string name, string barcode, int deptId, int weighable);
+```
+
+#### Tek Kalem Departman Satışı
+```csharp
+		/// <summary>
+        /// Prints sale item 
+        /// </summary>
+        /// <param name="deptId">department id </param>
+        /// <param name="quantity">item quantity</param>
+        /// <param name="amount">item amount</param>
+        /// <param name="name">item name</param>
+        /// <param name="weighable">item is weighable or not</param>
+        /// <returns>
+        /// "ErrorCode"|"Status"|"SubTotal"
+        /// </returns>
+        string PrintDepartment(int deptId, decimal quantity, decimal amount, string name, int weighable);
+```
+####  JSON PLU Çoklu Ürün Satışı
+```csharp
+		/// <summary>
+        /// prints JSON DOC
+        /// </summary>
+        /// <param name="jsonStr"></param>
+        /// <returns></returns>
+        string PrintJSONDocument(string jsonStr);
+```
+#### JSON Departman Çoklu Ürün Satışı
+```csharp
+		/// <summary>
+        /// Prints sales document which json format. ECR must be in selling state 
+        /// it means StartDocument called before. 
+        /// </summary>
+        /// <param name="jsonStr"></param>
+        /// <returns></returns>
+        string PrintJSONDocumentDeptOnly(string jsonStr);
+```
+ya da 
+```csharp
+		/// <summary>
+        /// Send sale document to print 
+        /// </summary>
+        /// <param name="jsonStr">Sales document info in JSON format</param>
+        /// <returns>returns printer response</returns>
+        string PrintSalesDocument(string jsonStr);
+```
+
+Bu iki method aynı işi yapıyor gibi görünse de farklılıkları mevcuttur. _PrintJSONDocumentDeptOnly_ ile sadece satışlar ya da sadece ödemeler gönderilebilir. Fakat _PrintSalesDocument_ ile sadece tamamlanmış belgeler yani ödemesi ile birlikte kapatılmış belgeler gönderilebilir. 
+
+Hız bakımından departman satışları PLU satışlarına göre daha hızlıdır. _PrintJSONDocumentDeptOnly_ methoduna göre de _PrintSalesDocument_ methodu daha hızlıdır.
+
+Belge kapatma;
+```csharp
+		/// <summary>
+        /// Closes receipt
+        /// </summary>
+        /// <param name="slipCopy">prints slip copy </param>
+        /// <returns>
+        /// "ErrorCode"|"Status"|"ReceiptNumber"
+        /// </returns>
+        string CloseReceipt(bool slipCopy);
+```
+
+için yukarıdaki method kullanılabileceği gibi, JSON satışlarda ilgili JSON alanı ile de yapılabilir. Detaylar için JSON satış belgesi kısmını inceleyebilirsiniz.
+
+### ÜRÜN ve BELGE İNDİRİMLERİ/ARTTIRIMLARI
+
+İndirim ve arttırımlar genel olarak ürüne yapılan ya da belge toplamına yapılan şekilde ikiye ayırlabilir.
+Kendi içlerinde de; yüzdesel indirim, yüzdesel arttırım, tutarsal indirim, tutarsal arttırım olarak dörde ayırabiliriz.
+
+```csharp
+		/// <summary>
+        /// Prints adjustment
+        /// </summary>
+        /// <param name="adjustmentType">
+        /// enum number having the following meanings
+        /// {
+        ///     0 : Fee
+        ///     1 : Percent Fee
+        ///     2 : Discount
+        ///     3 : Percent Discount
+        /// }
+        /// </param>
+        /// <param name="amount">amount of adjustment</param>
+        /// <param name="percentage">percentage value if adjustment type is fee or discount</param>
+        /// <returns>
+        /// "ErrorCode"|"Status"|"SubTotal"
+        /// </returns>
+        string PrintAdjustment(int adjustmentType, decimal amount, int percentage);
+```
+İndirim/arttırım işlemleri için _PrintAdjustment_ methodu kullanılır. Ürün satışından sonra çağırılırsa en son satılan ürüne uygulanır. Aratoplam alınır ve ondan sonra çağırılırsa belge toplamına uygulanır.  Belge aratoplamı _PrintSubtotal_ methodu ile alınır.
+
+JSON satışlarında ise ilgili alanlar doldurulmalıdır. Adjustment sınıfı kullanılır. JSONItem dahilinde yer alırsa ilgili ürüne uygular, JSONDocument dahilindeki ise belge toplamına uygulanır.
+```csharp
+	class Adjustment
+    {
+        public AdjustmentType Type = AdjustmentType.Discount;
+        public decimal Amount = 0m;
+        public int Percentage = 0;
+        public string NoteLine1;
+        public string NoteLine2;
+    }
+```
+
+### ÜRÜN ve BELGE İPTALİ
+
+PLU satışı,
+```csharp
+		/// <summary>
+        /// Voids a sold item on document
+        /// </summary>
+        /// <param name="PLUNo">PLU number of item</param>
+        /// <param name="quantity">item quantity</param>
+        /// <returns>
+        /// "ErrorCode"|"Status"|"SubTotal"
+        /// </returns>
+        string Void(int PLUNo, decimal quantity);
+```
+departman satışı ise,
+```csharp
+		/// <summary>
+        /// Voids a sold item on document
+        /// </summary>
+        /// <param name="deptId">Department id to be void</param>
+        /// <param name="deptName">Department name to be void</param>
+        /// <param name="quantity">item quantity</param>
+        /// <returns>
+        /// "ErrorCode"|"Status"|"SubTotal"
+        /// </returns>
+        string VoidDepartment(int deptId, string deptName, decimal quantity);
+```
+
+methodları kullanılarak iptal edilebilir.
+
+Belge iptalinde ise 
+```csharp
+		/// <summary>
+        /// Voids receipt
+        /// </summary>
+        /// <returns>
+        /// "ErrorCode"|"Status"|"ReceiptNumber"
+        /// </returns>
+        string VoidReceipt();
+```
+
+kullanılır. Bu methodlarda ÖKC durumuna dikkat edilmelidir. Bu işlemlerin gerçekleşebileceği uygun durumlarda olmalıdır, aksi takdirde hata alınır.
+
+
+### ÖKC ÜZERİNDE KAĞIT BİTMESİ DURUMU
+
+ÖKC, IDLE konumda iken yani üzerinde bir işlem yok iken kağıt bitmesi ya da rulo değiştirilmesi durumunda herhangi bir işlem yapmaya gerek yoktur. 
+İşlem sırasında kağıt bitmesi durumunda ÖKC ilgili hata kodunu fırlatır. Hata alındıktan sonra kasiyer yeni rulo takar. Bu adımdan sorna ÖKC  "7" hata kodu ile SİLME GEREKLİ mesajı yollayacaktır. Rulo takıldıktan sonra _CheckPrinterStatus_ komutu ile ÖKC durumunu kontrol etmekte fayda vardır. İlgili hata kodu alındıktan sonra  
+
+```csharp
+		/// <summary>
+        /// this function called if ECR returns error codes below
+        /// 7	ERR_CLEAR_REQUIRED
+        /// 35	ERR_NEW_EJ
+        /// 134	ERR_BLK_Z_REQUIRED
+        /// </summary>
+        /// <returns>
+        /// "ErrorCode"|"Status"
+        /// </returns>
+        string ClearError();
+```
+komutu ile SİLME işlemi gerçekleştirilir.  Bu işlemin ardından ÖKC ile kaldığınız yerden çalışmaya devam edebilirsiniz. Ayrıca JSON belge satışı sırasında kağıt bitimi gerçekleşirse ve basılmayan ürünler mevcut ise bu komut ardına basılmayan kısımlar da basılarak belge kapatılır.
+
+
+### 24 SAAT Z RAPORU HATASI
+
+ÖKC üzerinde 24 saat dahilinde Z raporu alınmaması durumunda fırlatılır. Bu durumda dikkat edilmesi gereken nokta; bu hata alındıktan sonra _PrintZReport_ methodu ile Z raporunu yazdıramazsınız. Z raporunun yazdırılabilmesi için _ClearError_ komutu kullanılmalıdır. Devamında işlemlerinize devam edebilirsiniz.
+```csharp
+		/// <summary>
+        /// this function called if ECR returns error codes below
+        /// 7	ERR_CLEAR_REQUIRED
+        /// 35	ERR_NEW_EJ
+        /// 134	ERR_BLK_Z_REQUIRED
+        /// </summary>
+        /// <returns>
+        /// "ErrorCode"|"Status"
+        /// </returns>
+        string ClearError();
+```
+
+</p>
+</details>
