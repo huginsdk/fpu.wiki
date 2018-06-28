@@ -49,7 +49,7 @@
 [GetEFTAuthorisation](#3217-string-geteftauthorisation-decimal-amount-int-installment-string-cardnumber)<br>
 [SaveCardInfoList](#3218-string-savecardinfolist-string-cardlist)<br>
 [VoidEFTPayment](#3219-string-voideftpayment-int-acquierid-int-batchno-int-stanno)<br>
-[RefundEFTPayment](#3220-string-refundeftpayment-int-acquierid)<br>
+[RefundEFTPayment](#3220-string-refundeftpayment-int-acquierid-decimal-amount)<br>
 [GetEFTSlipCopy](#3221-string--geteftslipcopy-int-acquierid-int-batchno-int-stanno-int-zno-int-receiptno)<br>
 [GetBankListOnEFT](#3222-string-getbanklistoneft-)<br>
 [GetSalesInfo](#3223-string-getsalesinfo-)<br>		
