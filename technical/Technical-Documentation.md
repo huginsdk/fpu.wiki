@@ -1863,6 +1863,35 @@ Parameters:
 Return value:
 
     <ErrCode>|<Status>
+    
+### 2.35. string PrintSlip(int type, string[] lines)
+
+Prints EFT payment content on FP300 ECR. This function used only when EFT-POS device managed by Sales Application, that means EFT-POS connected to PC directly.
+Function allows to print Customer copy, Merchant copy and Error slips.
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _type_ | Slip types: <br>1- Customer copy<br>2- Merchant copy<br> 3- Error Slips| int
+| _lines_ | Slip contents. First character of line indicates font information of line.<br>1- Normal <br>2- Medium <br>3- Bold | string[]
+
+
+
+Return value:
+
+    <ErrCode>|<Status>
+    
+
+<br>_Errors_:
+
+| [_Error Code_](#23error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE<br>_Call this function after payments are completed._         |
+|    5                              |    ERR_INVALID_PRM             |
+|    111                            |    ERR_LINE_LEN<br>_Invalid line length_           |
+
+<br>
 
 ### 3.3.Reports
 Sales application can trigger ECR for take report. Functions for report listed at this subject. Sales application may reveive report content without print lines. In such a case, some function takes _copy_ paramter, it means print report on paper or get only report content or either print and get content. 

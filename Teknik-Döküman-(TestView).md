@@ -1761,6 +1761,34 @@ _Dönüş Değerleri_:
 
 <br>
 
+### 2.34. string PrintSlip(int type, string[] lines)
+
+EFT-POS yönetimi satış uygulaması tarafından yapıldığı durumlarda(EFT-POS ÖKC'ye bağlı olmadığı durumda), alınan EFT ödeme içeriğini fiş içerisinde yazdırmak için bu komut kullanılır. Müşteri kopyası, İşyeri Nüshası ve Hata slipleri basılır. Bu işlem sadece  FP300 modeli ÖKC üzerinde yazdırır. Diğer modeller desteklememektedir.
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _type_ | Slip tipi değeri: <br>1- Müşteri kopyası <br>2- İşyeri nüshası<br> 3- Hata bilgisi| int
+| _lines_ | Slip içeriği. Satır başlarındaki _ilk_ karakter font bilgisini içerir.<br>1- Normal <br>2- Medium <br>3- Bold | string[]
+
+
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+    
+
+<br>_Olası Hatalar_:
+
+| [_Error Code_](#23error-codes)   | Title                          |
+|-----------------------------------|--------------------------------|
+|    3                              |    ERR_INVALID_STATE<br>_Slipler ödeme başlayıp fiş kapatılmadan önce gönderilmelidir._         |
+|    5                              |    ERR_INVALID_PRM             |
+|    111                            |    ERR_LINE_LEN<br>_Satır uzunluğu beklenenden fazla_           |
+
+<br>
+
 ## 3. RAPOR FONKSİYONLARI
 
 Uygulama, ÖKC'yi rapor yazdırmak için tetikleyebilir. İlgili methodlar rapoarları kağıda yazdırabildiği gibi, yazdırmadan da içerik olarak alabilirler. _copy_ parametresi bu amaç için  kullanılır.
