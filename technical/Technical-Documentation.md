@@ -1864,7 +1864,7 @@ Return value:
 
     <ErrCode>|<Status>
     
-### 2.35. string PrintSlip(int type, string[] lines)
+#### 3.2.35. string PrintSlip(int type, string[] lines)
 
 Prints EFT payment content on FP300 ECR. This function used only when EFT-POS device managed by Sales Application, that means EFT-POS connected to PC directly.
 Function allows to print Customer copy, Merchant copy and Error slips.
