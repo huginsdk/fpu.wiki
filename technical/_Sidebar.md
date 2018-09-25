@@ -65,6 +65,7 @@
 [PrintCurrentAccountCollectionDocumentHeader](#3232-string-printcurrentaccountcollectiondocumentheader-string-tcknvkn-string-customername-string-docserial-datetime-docdate-decimal-amount)<br>
 [PrintReceiptBarcode](#3233-string-printreceiptbarcode-int-barcodetype-string-barcode)<br>
 [PrintEDocumentCopy](#3234-string-printedocumentcopyint-doctype-string-lines)<br>
+[PrintSlip](#3235-string-printslipint-type-string-lines)<br>
 
 ### 3.3Reports  
 
