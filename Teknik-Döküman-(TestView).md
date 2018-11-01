@@ -234,6 +234,7 @@ _Dönüş Değerleri_:
 
     <HataKodu>|<Durumkodu>|<LogoSatırı>
 
+
 <br>
 
 ### 1.2.  string GetLogo (int index)
@@ -574,7 +575,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>
+    <HataKodu>|<DurumKodu>|<DepartmanAdı>|<DepartmanID>|<Fiyat>|<Tartılabilirlik>|<Barkod>|<AltKategori>
 
 <br>
 
@@ -976,7 +977,7 @@ _Olası Hatalar_:
 
 <br>
 
-### 2.8. PrintItem (int PLUNo, decimal quantity, decimal amount, string name, int deptId, int weighable)
+### 2.8. PrintItem (int PLUNo, decimal quantity, decimal amount, string name, string barcode, int deptId, int weighable)
 
 Satış ürününü yazdırır.
 
@@ -993,6 +994,7 @@ _Parametreler_:
 | _quantity_ |  miktar/adet | Decimal(999,99)
 | _amount_ | ürün fiyatı | Decimal(999999,99) 
 | _name_ | ürün adı | String(20)
+| _barcode_ |ürün barkod bilgisi| String(15)
 | _deptId_ | ürünün ait olduğu departman ID  | Int(1-8)
 | _weighable_ | tartılabilirlik| Int(0-1)
 
@@ -1463,8 +1465,7 @@ _Olası Hatalar_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu> |<BelgeNo>|<ZNo>|<BelgeTipi>|<Tarih>|<Zaman>|<Aratoplam>|
-    Ödemeler(<ÖdemeTipi>|<Ödemeİndeksi>|<Tutar>|<Not>)
+    <HataKodu>|<DurumKodu> |<BelgeNo>|<ZNo>|<BelgeTipi>|<Tarih>|<Zaman>|<Aratoplam>|Ödemeler(<ÖdemeTipi>|<Ödemeİndeksi>|<Tutar>|<Not>)|KDV Bloğu(<KdvOranı>|<Tutar>|<KDVTutarı>)
 
 BELGE TİPLERİ:
  0. Z Raporu
@@ -1789,6 +1790,124 @@ _Dönüş Değerleri_:
 
 <br>
 
+### 2.35. string PrintInvoiceHeader(DateTime invoiceDT, string serial, string orderNo, Customer customerInfo)
+
+Dahili yazıcıda fatura başlatır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _invoiceDT_ | fatura tarihi |DateTime
+| _serial_ | belge seri numarası |string(10)
+| _orderNo_ | belge sıra numarası| string(10)
+| _customerInfo_ | müşteri bilgileri |Hugin.Common.Customer
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<KDVOranı>|<KDVTutarı>
+
+<br>
+
+### 2.36.  string PrintReturnDocumentHeader(DateTime invoiceDT, string serial, string orderNo, Customer customerInfo)
+
+İade belgesi (Gider Pusulası) başlatmak için kullanılır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _invoiceDT_ | fatura tarihi |DateTime
+| _serial_ | belge seri numarası |string(10)
+| _orderNo_ | belge sıra numarası| string(10)
+| _customerInfo_ | müşteri bilgileri |Hugin.Common.Customer
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<KDVOranı>|<KDVTutarı>
+
+<br>
+
+### 2.37. string PrintSelfEmployementHeader(Customer customer, Service[] services)
+
+Serbest Meslek Makbuzu başlatmak için kullanılır.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _customerInfo_ | müşteri bilgileri |Hugin.Common.Customer
+| _services_ | hizmetlerin listesi| Hugin.Common.Service[]
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<KDVOranı>|<KDVTutarı>
+
+<br>
+
+### 2.38 string PrintSubtotal(decimal stoppageAmount)
+
+YNÖKC üzerindeki dökümanın aratoplam değerini stopaj miktarı kullanarak çekmenizi sağlar.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _stoppageAmount_ |stopaj miktarı|Decimal(999999,98)
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<KDVOranı>|<KDVTutarı>
+
+<br>
+
+### 2.39 string RefundEFTPayment(int acquierID)
+
+
+
+<br>
+
+_Parametreler_:
+
+| parametre adı| tanım| data tipi
+| --- | --- | --- |
+| _acquierID_ |  Kredi kartı ve debit kart ödemelerinde bankayı tanımlayan id değeridir.
+
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>
+    
+<br>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer | Açıklama |
+|-----------------------------------|--------------------------------|----------------------|
+|    3                              |    ERR_INVALID_STATE           | Uygunsuz ÖKC durumu
+|    5                              |    ERR_INVALID_PRM             | Geçersiz parametre, parametrelerinizi kontrol ediniz
+|    177                            |    ERR_EFT_RETURN_FAIL         | Başarısız EFT iade işlemi
+
+<br>
+
+
 ## 3. RAPOR FONKSİYONLARI
 
 Uygulama, ÖKC'yi rapor yazdırmak için tetikleyebilir. İlgili methodlar rapoarları kağıda yazdırabildiği gibi, yazdırmadan da içerik olarak alabilirler. _copy_ parametresi bu amaç için  kullanılır.
@@ -1833,7 +1952,7 @@ _Parametreler_:
 
 Return value:
 
-    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<Raporİçeriği>
 
 <br>
 
@@ -1857,7 +1976,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<DocNo>|<ZNo>
+    <HataKodu>|<DurumKodu>|<DocNo>|<ZNo>|<Raporİçeriği>
 
 _Olası Hatalar_:
 
@@ -1878,13 +1997,13 @@ _Parametreler_:
 
 | parametre adı | tanım | data tipi
 | --- | --- | --- |
-| _copy_ | yazdırma opsiyonu  | Int(1-3) |
+| _copy_ | yazdırma opsiyonu  |int değerler: <br>0 : Kağıt <br>1 : Ana Ünite<br>2 : İkisi
 
 <br>
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>
+    <HataKodu>|<DurumKodu>|<DocNo>|<Raporİçeriği>
 
 <br>
 
@@ -1899,6 +2018,12 @@ _Parametreler_:
 | parametre adı | tanım | data tipi
 | --- | --- | --- |
 | _copy_ | yazdırma opsiyonu  | Int(1-3) |
+
+<br>
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<DocNo>|<Raporİçeriği>
 
 <br>
 
@@ -1918,7 +2043,7 @@ Z Raporunu yazdırır. Z raporu bir çeşit gün sonu raporudur. Satılan ürün
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<Raporİçeriği>
 
 _Olası Hatalar_:
 
@@ -2083,6 +2208,50 @@ _Dönüş Değerleri_:
 
 <br>
 
+### 3.13. string PrintZReport(int copy)
+
+Z Raporunu yazdırır. Z raporu bir çeşit gün sonu raporudur. Satılan ürünlerin departman ve toplam tutar bilgilerini içerir. Gün toplam değerlerini sıfırlar.
+
+<br>
+
+_Parametreler_:
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _copy_ | yazdırma opsiyonu  |int değerler: <br>0 : Kağıt <br>1 : Ana Ünite<br>2 : İkisi
+
+<br>
+
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<Raporİçeriği>
+
+_Olası Hatalar_:
+
+| Hata Kodu   | Enum Değer| Açıklama
+|-----------------------------------|--------------------------|----------------------|
+|    17                             |    ERR_FM_DAILY_LIMIT    | Mali bellek günlük limit hatası
+|    18                             |    ERR_FM_FULL           | Mali bellek dolu
+
+<br>
+
+### 3.14.  string PrintZReport(int count, decimal amount, bool isAffectDrawer)
+
+
+
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| _count_ | yazdırma opsiyonu | Int(1-3)
+| _amount_ | miktar | Int(1-3)
+| _isAffectDawer_ | yazdırma opsiyonu | boolean(true/false)
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<EKÜNo>|<İlkZno>|<İlkBelgeNo>|<SonZno>|<SonBelgeNo>|<ToplamEKÜSatırı>|<KullanılanEKÜSatırı>
+
+
+
 ## YARDIMCI FONKSİYONLAR
 
 ÖKC yöetiminde sıklıkla kullanılan, satış, programlama ve rapor harici fonksiyonlardır.
@@ -2099,7 +2268,7 @@ O anki ÖKC durumu hakkında bilgi verir. Satış uygulaması bu method ile ÖKC
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<Tarih>|<Zaman>
+    <HataKodu>|<DurumKodu>|<Tarih>|<Zaman>|NULL|NULL|NULL|NULL|NULL|NULL|NULL
 
 <br>
 
@@ -2120,7 +2289,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<KasiyerAdı>|<YetkiSeviyesi>
+    <HataKodu>|<DurumKodu>|NULL|NULL|<KasiyerAdı>|NULL|NULL|NULL|<YetkiSeviyesi>
     
 
     
@@ -2159,7 +2328,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<KasiyerID>|<HatalıGirişSayısı>| <YetkiSeviyesi>|
+    <HataKodu>|<DurumKodu>|NULL|NULL|<KasiyerID>|NULL|NULL| <HatalıGirişSayısı>|<YetkiSeviyesi>|
 
 <br>
 
@@ -2187,7 +2356,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<Tutar>|
+    <HataKodu>|<DurumKodu>|NULL|NULL|NULL|<Tutar>|NULL|NULL|NULL|
 
 <br>
 
@@ -2215,7 +2384,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<Tutar>|
+    <HataKodu>|<DurumKodu>|NULL|NULL|NULL|<Tutar>|NULL|NULL|NULL|
 
 <br>
 
@@ -2258,11 +2427,9 @@ false(eğer işlem başarısız ise)
 
 _Dönüş Değerleri_:
 
-     <HataKodu>|<DurumKodu>|<ToplamBelgeSayısı>|<ToplamTutar>|<MaliFişSayısı>| <MaliFişTutarları>|<İptalBelgeSayısı>|<İptalTutarı>|<ToplamİndirimTutarı>
+     <HataKodu>|<DurumKodu>|<ToplamBelgeSayısı>|<ToplamTutar>|<MaliFişSayısı>| <MaliFişTutarları>|<İptalBelgeSayısı>|<İptalTutarı>|<ToplamİndirimTutarı>|<NakitGirişID>|<NakitGirişSayısı>|<NakitGirişMiktarı>|<NakitÇıkışID>|<NakitÇıkışSayısı>|<NakitÇıkışMiktarı>|<ÖdemeTipi>|<Index>|<Tutar>
 
-Tekrarlanabilir Tahsilat Bloğu:
 
-	<TahsilatTipi>|<TahsilatSayısı>|<TahsilatMiktarı>
 
 Tekrarlanabilir Ödemeler Bloğu:
 
@@ -2391,6 +2558,16 @@ _Dönüş Değerleri_:
 		<VersiyonBilgisi>
 
 <br>
+
+### 4.16. string GetLastResponse() 
+ÖKC tarafından verilen son cevabı görüntüler.
+
+_Dönüş Değerleri_:
+
+		<HataKodu>|<DurumKodu>|Tarih|Zaman|NULL|NULL|NULL|NULL|NULL|
+
+<br>
+
 
 ## 5. KÜTÜPHANE ÖZELİKLERİ
 
