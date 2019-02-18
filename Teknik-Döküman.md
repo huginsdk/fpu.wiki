@@ -1,6 +1,5 @@
 
-# TEKNİK DÖKÜMAN
-
+# Teknik Döküman
 
 <details><summary>GİRİŞ</summary>
 <p>
