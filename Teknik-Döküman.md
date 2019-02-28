@@ -1,4 +1,4 @@
-
+﻿
 # Teknik Döküman
 
 <details><summary>GİRİŞ</summary>
@@ -278,6 +278,13 @@ _Dönüş Değerleri_:
 
 <br>
 
+#### 1.3.1. string SetVATRate(int index, int taxRate)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
+
 ### 1.4. string GetVATRate (int index) 
 
 YNÖKC üzerinde tanımlı KDV değerlerini getirir.
@@ -334,6 +341,11 @@ _Olası Hatalar_:
 
 <br>
 
+####  1.5.1. string SetDepartment(int id, string name, int vatId, int price, int weighable)
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 ### 1.6. string SetDepartment (int id, string name, int vatId, decimal price, int weighable, decimal limit)
 
 Bir önceki method ile aynı özelliklere sahiptir. Sadece bir parametre fazla almaktadır. *limit* parametresi  departman üzerinden yapılabilecek maksimum satış tutarını belirlemek için kullanılır.
@@ -369,6 +381,13 @@ _Olası Hatalar_:
 |    115    |    ERR_INVALID_NAME       | Geçersiz departman adı
 
 <br>   
+
+#### 1.6.1 string SetDepartment(int id, string name, int vatId, int price, int weighable, int limit)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 
 ### 1.7. string GetDepartment (int  deptId)
 
@@ -484,6 +503,14 @@ _Olası Hatalar_:
 
 <br>
 
+#### 1.10.1. string SetCurrencyInfo(int id, string name, int exchangeRate)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
+
+
 ### 1.11. string GetCurrencyInfo(int id)
 
 YNÖKC üzerinde tanımlı döviz bilgilerini getirmek için kullanılır.
@@ -590,6 +617,13 @@ _Olası Hatalar_:
 |    116          |    ERR_INVALID_BARCODE        | Geçersiz barkod bilgisi
 
 <br>
+
+#### 1.14.1. string SaveProduct(int productId, string productName, int deptId, int price,int weighable, string barcode, int subCatId)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 
 ### 1.15. string GetProduct (int pluNo)
 
@@ -823,6 +857,13 @@ _Olası Hatalar_:
 
 <br>
 
+#### 2.2.1. string PrintDocumentHeader(string tckn_vkn, int amount, int docType)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
+
 ### 2.3. string PrintDocumentHeader (int docType, string tckn_vkn, string docSerial, DateTime docDateTime)
 
 Fatura, e-fatura, e-arşiv belgelerini başlatmak için kullanılır.
@@ -893,6 +934,12 @@ _Olası Hatalar_:
 
 <br>
 
+#### 2.4.1. string PrintAdvanceDocumentHeader(string tckn, string name, int amount)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 ### 2.5. string PrintCollectionDocumentHeader (string invoiceSerial, DateTime invoiceDate, decimal amount, string subscriberNo, string institutionName, decimal comissionAmount)
 
 Fatura tahsilat bilgi fişi yazdırır.
@@ -925,6 +972,8 @@ _Olası Hatalar_:
 |    95                             |    ERR_DAILY_RCPT_COUNT    | Günlük fiş limiti aşıldı
 
 <br>
+
+#### 2.5.1. string PrintCollectionDocumentHeader(string invoiceSerial, DateTime invoiceDate, int amount, string subscriberNo, string institutionName, int comissionAmount)
 
 ### 2.6. string PrintFoodDocumentHeader ()
 
@@ -1018,6 +1067,12 @@ _Olası Hatalar_:
 
 <br>
 
+#### 2.8.1. string PrintItem(int PLUNo, int quantity, int amount, string name, string barcode, int deptId, int weighable)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 ### 2.9.  string PrintDepartment (int deptId, decimal quantity, decimal amount, string name, int weighable)
 
 Ürün satışını yazdırır. Satışı departman üzerinden yapar. PLU kullanmaz. PLU satışına göre daha hızlı ve efektif bir çözüm sunar.
@@ -1060,6 +1115,12 @@ _Olası Hatalar_:
 
 <br>
 
+#### 2.9.1. string PrintDepartment(int deptId, int quantity, int amount, string name, int weighable)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 ### 2.10.  string PrintAdjustment (int adjustmentType, decimal amount, int percentage)
 
 Satışı yapılan son ürüne indirim/arttırım uygular, indirim/arttırım satırını yazdırır. Son işlem ürün satışı ya da aratoplam olmalıdır. Son işlem ürün satışı ise sadece o ürüne uygulanır, aratoplam ise belge toplamına uygulanır.
@@ -1091,6 +1152,12 @@ _Olası Hatalar_:
 |    52                             |    ERR_RCPT_SALE_COUNT      | satış kalemi aşıldı
 |    51                             |    ERR_RCPT_TOTAL_LIMIT     | belge toplamı aşıldı
 |    96                             |    ERR_DAILY_TOTAL_LIMIT    | günlük toplam aşıldı
+
+<br>
+
+#### 2.10.1 string public string PrintAdjustment(int adjustmentType, int amount, int percentage)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
 
 <br>
 
@@ -1149,6 +1216,12 @@ _Olası Hatalar_:
 
 <br> 
 
+#### 2.12.1 string Void(int PLUNo, int quantity)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 ### 2.13. string VoidDepartment (int deptId, string deptName, decimal quantity)
 
 Yapılan departman satışını iptal eder. 
@@ -1167,6 +1240,12 @@ _Parametreler_:
 _Dönüş Değeri_:
 
     <HataKodu>|<DurumKodu>|<Aratoplam>
+
+<br>
+
+#### 2.13.1 string VoidDepartment(int deptId, string deptName, int quantity)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
 
 <br>
 
@@ -1207,7 +1286,7 @@ _Parametreler_:
 
 | parametre adı| tanım| data tipi
 | --- | --- | --- |
-| _paymentType_ | ödeme tipi |0 : Nakit<br>1 : Kredi<br>2 : Çek<br>3: Döviz|
+| _paymentType_ | ödeme tipi |0 : Nakit<br>1 : Kredi<br>2 : Çek<br>3: Döviz<br>5: Yemek Kartı|
 | _index_ | indeks parametresinin kullanım amacı ödeme tipine göre değişklik gösterir. Nakit ile ödemede kullanılmaz. Kredi ile ödeme de ÖKC üzerinde tanımlı kredi tiplerinin ID sine göre seçiminde kullanılır. Döviz için de aynı şekilde ÖKC üzerinde tanımlı döviz birimlerinin seçiminde kullanılır. Çek ile ödemede ise çek nuamrası gönderilir, fakat zorunlu değildir. | Int
 | _paidTotal_ | ödeme tutarı | Decimal(999999,99)
 
@@ -1229,6 +1308,12 @@ _Olası Hatalar_:
 |    74                             |    ERR_CREDIT_NOT_DEFINED      | Tanımsız kredi tipi
 |    75                             |    ERR_CURRENCY_NOT_DEFINED    | Tanımsız döviz
 |    94                             |    ERR_NOT_ENOUGH_MONEY        | Çekmecede yeterli para yok (paraüstü için)
+
+<br>
+
+#### 2.15.1. string PrintPayment(int paymentType, int index, int paidTotal)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
 
 <br>
 
@@ -1288,7 +1373,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-	<HataKodu>|DurumKodu>|<Aratoplam>|<ProvisionID>|<Tutar>|<OnaylananTaksitSayısı>|<AcquirerId>|<BIN>|<IssuerId>|<AltİşlemTipi>|<BatchNo(GrupNo)>|<StanNo(SıraNo)>
+	<HataKodu>|DurumKodu>|<Aratoplam>|<ProvisionID>|<Tutar>|<OnaylananTaksitSayısı>|<AcquirerId>|<BIN>|<IssuerId>|<AltİşlemTipi>|<BatchNo(GrupNo)>|<StanNo(SıraNo)>|<TotalPaidAmount>
 	
 <br>
 	
@@ -1304,6 +1389,7 @@ _Dönüş Değerleri_:
 | AltİşlemTipi   | Altişlem tipi oalrak enum değer döner (Sadece Vx675 modelleri için, diğer cihazlarda 0 döner)          | Int(3)          |
 | BatchNo            | EFT Ödeme batch(grup) numarası    | Int(3)  |
 | StanNo             | EFT Ödeme standing(sıra) numarası | Int(3) |
+ TotalPaidAmount|Ödenen toplam tutar| Decimal(999999,99) |
 
 <br>
 
@@ -1638,6 +1724,155 @@ _Parametreler_:
 | _jsonStr_ | Hugin JSONDocument satış belgesi nesnesi JSON string değeri | String
 
 <br>
+HUGIN JSON PLU Satış Döküman Nesnesi :
+
+```csharp
+	
+	enum PaymentType
+	{
+		CASH,
+		CREDIT,
+		CHECK,
+		F_CURRENCY
+	}
+	enum AdjustmentType : sbyte
+	{
+		FEE,
+		PERCENT_FEE,
+		DISCOUNT,
+		PERCENT_DISCOUNT
+	}
+	
+	class Adjustment
+    {
+        public AdjustmentType Type = AdjustmentType.Discount;
+        public decimal Amount = 0m;
+        public int percentage = 0;
+        public string NoteLine1;
+        public string NoteLine2;
+    }
+    class PaymentInfo
+    {
+        public PaymentType Type = 0;
+        public int Index = 0;
+        public decimal PaidTotal = 0.00m;
+    }
+    class JSONItem
+    {
+        public int Id;
+        public decimal Quantity;
+        public decimal Price;
+        public string Name;
+        public string Barcode;
+        public int DeptId;
+        public int Status;
+        public Adjustment Adj = null;
+        public string NoteLine1;
+        public string NoteLine2;
+    }
+	class EndOfReceipt
+	{
+		public bool CloseReceiptFlag = true;
+		public bool BarcodeFlag = false;
+		public string Barcode;	
+	} 
+	
+    class JSONDocument
+    {
+        public List<JSONItem> FiscalItems = new List<JSONItem>();
+        public List<Adjustment> Adjustments = new List<Adjustment>();
+        public List<PaymentInfo> Payments = new List<PaymentInfo>();
+        public List<String> FooterNotes = new List<string>();
+    }
+```
+NOT : JSONItem ve Adjustment içindeki NoteLine1 ve NoteLine2  alanları sadece PrintJSONDocumentDeptOnly vePrintSalesDocument methodlarında kullanılır.
+
+Örnek JSON;
+
+```
+   {
+	"FiscalItems":[{
+	"Id":13,
+	"Quantity":1.0,
+	"Price":11.0,
+	"Name":"LIPTON ÇAY",
+	"DeptId":1,
+	"Status":0,
+	"Adj":null,
+	"NoteLine1":"DEMLIK POŞET"
+	},{
+	"Id":7,
+	"Quantity":25.0,
+	"Price":0.70,
+	"Name":"YUMURTA",
+	"DeptId":3,
+	"Status":0,
+	"Adj":{"Type":3,"Amount":-0.88,"percentage":5},
+	"NoteLine1":"DOĞAL KÖY YUMURTASI"
+	},{
+	"Id":9,
+	"Quantity":2.0,
+	"Price":1.2,
+	"Name":"ÜLKER ÇİZİ",
+	"DeptId":3,"Status":0,
+	"Adj":null
+	},{
+	"Id":3,
+	"Quantity":1.35,
+	"Price":11.95,
+	"Name":"BEYAZ PEYNİR",
+	"DeptId":3,
+	"Status":1,
+	"Adj":null
+	},{
+	"Id":5,
+	"Quantity":1.0,
+	"Price":8.95,
+	"Name":"YOĞURT",
+	"DeptId":3,
+	"Status":0,
+	"Adj":{"Type":1,"Amount":0.45,"percentage":5,"NoteLine1":"SÜT HAFTASI ÖZEL İNDİRİMİ"}
+	},{
+	"Id":2,
+	"Quantity":2.5,
+	"Price":4.49,
+	"Name":"BULGUR",
+	"DeptId":2,
+	"Status":1,
+	"Adj":null
+	}],
+"Adjustments":[{
+	"Type":3,
+	"Amount":-10.02,
+	"percentage":15,
+	"NoteLine1":"ÖZEL MÜŞTERİ İNDİRİMİ"
+	}],
+"Payments":[{
+	"Type":0,
+	"Index":0,
+	"PaidTotal":20.0,
+	"SequenceNo":0
+	},{
+	"Type":1,
+	"Index":0,
+	"PaidTotal":36.76,
+	"SequenceNo":1
+	}],
+"FooterNotes":[
+	"ÜRÜN İNDİRİMİ  :    *0,43",
+	"ARATOP İNDİRİMİ:   *10,02",
+	"TOPLAM İNDİRİM :   *10,45",
+	"   **** İYİ GÜNLER ****",
+	" www.hugin.com.tr",
+	" 0212 212 2121",
+	" MERSİS NO: 121244112344123124"
+	],
+"EndOfReceiptInfo":{"CloseReceiptFlag":false,"BarcodeFlag":false,"Barcode":null}
+}
+
+```
+
+
 
 _Dönüş Değerleri_:
 
@@ -1711,6 +1946,12 @@ _Parametreler_:
 _Dönüş Değerleri_:
 
     <HataKodu>|<DurumKodu>|<BelgeNo>
+
+<br>
+
+#### 2.31.1. string PrintCurrentAccountCollectionDocumentHeader(string tcknVkn, string customerName, string docSerial, DateTime docDate, int amount)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
 
 <br>
 
@@ -1875,6 +2116,12 @@ _Dönüş Değerleri_:
 
 <br>
 
+#### 2.38.1 string PrintSubtotal(int stoppageAmount)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 ### 2.39 string RefundEFTPayment(int acquierID)
 
 
@@ -1951,7 +2198,7 @@ _Parametreler_:
 
 Return value:
 
-    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<Raporİçeriği>
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
 
 <br>
 
@@ -1975,7 +2222,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<DocNo>|<ZNo>|<Raporİçeriği>
+    <HataKodu>|<DurumKodu>|<DocNo>|<ZNo>
 
 _Olası Hatalar_:
 
@@ -2042,7 +2289,7 @@ Z Raporunu yazdırır. Z raporu bir çeşit gün sonu raporudur. Satılan ürün
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<Raporİçeriği>
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
 
 _Olası Hatalar_:
 
@@ -2224,7 +2471,7 @@ _Parametreler_:
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>|<Raporİçeriği>
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
 
 _Olası Hatalar_:
 
@@ -2236,20 +2483,65 @@ _Olası Hatalar_:
 <br>
 
 ### 3.14.  string PrintZReport(int count, decimal amount, bool isAffectDrawer)
+<br>
 
-
-
+Parametreler :
 | parametre adı | tanım | data tipi
 | --- | --- | --- |
 | _count_ | yazdırma opsiyonu | Int(1-3)
-| _amount_ | miktar | Int(1-3)
+| _amount_ | miktar | decimal
 | _isAffectDawer_ | yazdırma opsiyonu | boolean(true/false)
 
 _Dönüş Değerleri_:
 
     <HataKodu>|<DurumKodu>|<EKÜNo>|<İlkZno>|<İlkBelgeNo>|<SonZno>|<SonBelgeNo>|<ToplamEKÜSatırı>|<KullanılanEKÜSatırı>
 
+<br>
 
+### 3.15.  string GetReportContent()
+	Son yazıdırılan raporun içeriğini getirmek için kullanılır.
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<Zno>|<Raporİçeriği>
+
+<br>
+
+### 3.16. string PrintODocPeriodic(DateTime firstDate, DateTime lastDate, int oDocType)
+
+İki tarih arasında diğer belgelerin (fatura,gider pusulası, serbest meslek makbuzu) ekü kopyasını almak için kullanılır.
+
+<br>
+
+_Parametreler_ :
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| firstDate| Başlangıç tarihi| DateTime
+| lastDate| Bitiş tarihi |  DateTime
+| oDocType| Belge tipi |  Int(0-2)
+
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+<br>
+
+### 3.17. string PrintODocPeriodic(int oDocType)
+
+ Diğer belgelerin (fatura,gider pusulası, serbest meslek makbuzu) ekü kopyasını almak için kullanılır.
+
+<br>
+
+_Parametreler_ :
+| parametre adı | tanım | data tipi
+| --- | --- | --- |
+| oDocType| Belge Tipi |  Int(0-2)
+
+
+_Dönüş Değerleri_:
+
+    <HataKodu>|<DurumKodu>|<BelgeNo>|<ZNo>
+<br>
 
 ## YARDIMCI FONKSİYONLAR
 
@@ -2267,7 +2559,7 @@ O anki ÖKC durumu hakkında bilgi verir. Satış uygulaması bu method ile ÖKC
 
 _Dönüş Değerleri_:
 
-    <HataKodu>|<DurumKodu>|<Tarih>|<Zaman>|NULL|NULL|NULL|NULL|NULL|NULL|NULL
+    <HataKodu>|<DurumKodu>|<Tarih>|<Zaman>|NULL|NULL|NULL|NULL|NULL
 
 <br>
 
@@ -2367,6 +2659,12 @@ _Olası Hatalar_:
 
 <br>
 
+#### 4.4.1 string CashIn(int amount)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 ### 4.5. string CashOut (decimal  amount)
 
 ÖKC nakit çıktı yapar.
@@ -2394,6 +2692,13 @@ _Olası Hatalar_:
 |    94                             |    ERR_NOT_ENOUGH_MONEY     | Çekmecede yeterli nakit yok
 
 <br>
+
+#### 4.5.1 string CashOut(int amount)
+
+Bir önceki metod ile aynı özelliklere sahiptir, tek farkı decimal olan parametre yerine int değer alan parametre yer  almaktadır.
+
+<br>
+
 
 ### 4.6. bool Connect (Object connObj, Hugin.Common.DeviceInfo serverInfo)
 
