@@ -1,4 +1,4 @@
-## 1. Introduction
+﻿## 1. Introduction
 
 1. Introduction
 
@@ -459,6 +459,14 @@ Errors :
 | 92 | ERR_HAS_SALE |
 | 112 | ERR_INVALID_VATRATE |
 
+<br>
+
+#### 3.1.3.1. string SetVATRate(int index, int taxRate)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 #### 3.1.4. string GetVATRate (int index, decimal vatRate)
 
 Gets VAT rates.
@@ -500,6 +508,14 @@ Errors:
 |    113    |    ERR_INVALID_DEPTNO     |
 |    115    |    ERR_INVALID_NAME       |
 
+<br>
+
+#### 3.1.5.1. string SetDepartment(int id, string name, int vatId, int price, int weighable)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 #### 3.1.6. string SetDepartment (int id, string name, int vatId, decimal price, int weighable, decimal limit)  
 
 Has the same features as the upper function with a difference. Extra parameter "limit", sets maximum departmant sales amount for each sales row.
@@ -529,6 +545,14 @@ Errors:
 |    92     |    ERR_HAS_SALE           |
 |    113    |    ERR_INVALID_DEPTNO     |
 |    115    |    ERR_INVALID_NAME       |
+
+<br>
+
+#### 3.1.6.1. string SetDepartment(int id, string name, int vatId, int price, int weighable, int limit)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
 
 
 #### 3.1.7. string GetDepartment (int  deptId)
@@ -611,6 +635,14 @@ Errors:
 |    92           |    ERR_HAS_SALE          |
 |    115          |    ERR_INVALID_NAME      |
 |    120          |    ERR_INVALID_AMOUNT    |
+
+<br>
+
+#### 3.1.10.1. string SetCurrencyInfo(int id, string name, int exchangeRate)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
 
 #### 3.1.11. string GetCurrencyInfo(int id)
 
@@ -776,6 +808,14 @@ Errors:
 |    115          |    ERR_INVALID_NAME           |
 |    116          |    ERR_INVALID_BARCODE        |
 
+<br>
+
+#### 3.1.18.1. string SaveProduct(int productId, string productName, int deptId, int price,int weighable, string barcode, int subCatId)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 #### 3.1.19. string GetProduct (int pluNo)
 
 Gets product in given plu number
@@ -874,7 +914,7 @@ Parameters:
 | _name_ | description | type
 | --- | --- | --- |
 | _index_ | line index | int(1-6)
-| _line_ | line | string(max. character count per line)
+| _line_ | line | string(Length max : FP300-> 48, FT202,Vx675-> 32 )
 
 Return value:
 
@@ -951,6 +991,14 @@ Errors:
 |    38                             |    ERR_EJ_FULL             |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
+<br>
+
+#### 3.2.2.1. string PrintDocumentHeader(string tckn_vkn, int amount, int docType)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 #### 3.2.3. string PrintDocumentHeader (int docType, string tckn_vkn, string docSerial, DateTime docDateTime)
 
 Starts invoice, e-invoice, e-archive
@@ -1007,6 +1055,14 @@ Errors:
 |    71                             |    ERR_VAT_NOT_DEFINED     |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
 
+<br>
+
+#### 3.2.4.1. string PrintAdvanceDocumentHeader(string tckn, string name, int amount)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 #### 3.2.5. string PrintCollectionDocumentHeader (string invoiceSerial, DateTime invoiceDate, decimal amount, string subscriberNo, string institutionName, decimal comissionAmount)
 
 Prints collection document
@@ -1032,6 +1088,14 @@ Errors:
 |    5                              |    ERR_INVALID_PRM         |
 |    71                             |    ERR_VAT_NOT_DEFINED     |
 |    95                             |    ERR_DAILY_RCPT_COUNT    | 
+
+<br>
+
+#### 3.2.5.1. string PrintCollectionDocumentHeader(string invoiceSerial, DateTime invoiceDate, int amount, string subscriberNo, string institutionName, int comissionAmount)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
 
 #### 3.2.6. string PrintFoodDocumentHeader ()
 
@@ -1111,6 +1175,13 @@ Errors:
 |    53                             |    ERR_INVALID_SALE           |
 |    59                             |    ERR_DAILY_PLU_LIMIT        |
 |    72                             |    ERR_SECTION_NOT_DEFINED    |
+<br>
+
+#### 3.2.8.1. string PrintItem(int PLUNo, int quantity, int amount, string name, string barcode, int deptId, int weighable)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
 
 #### 3.2.9. string PrintDepartment (int deptId, decimal quantity, decimal amount, string name, int weighable)
 
@@ -1146,6 +1217,14 @@ Errors:
 |    119                            |    ERR_INVALID_QUANTITY     |
 |    120                            |    ERR_INVALID_AMOUNT       |
 
+<br>
+
+#### 3.2.9.1.  string PrintDepartment(int deptId, int quantity, int amount, string name, int weighable)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 #### 3.2.10. string PrintAdjustment (int adjustmentType, decimal amount, int percentage)
 
 Apply adjustment to last item and print adjusted value. Last item can be Sale item or Subtotal.
@@ -1172,6 +1251,14 @@ Errors:
 |    52                             |    ERR_RCPT_SALE_COUNT      |
 |    51                             |    ERR_RCPT_TOTAL_LIMIT     |
 |    96                             |    ERR_DAILY_TOTAL_LIMIT    |
+
+<br>
+
+#### 3.2.10.1. string PrintAdjustment(int adjustmentType, int amount, int percentage)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
 
 #### 3.2.11. string Correct ()
 
@@ -1212,6 +1299,14 @@ Errors:
 |    54                             |    ERR_INVALID_VOID       |
 |    73                             |    ERR_PLU_NOT_DEFINED    |
 
+<br>
+
+#### 3.2.12.1. string Void(int PLUNo, int quantity)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 #### 3.2.13. string VoidDepartment (int deptId, string deptName, decimal quantity)
 
 Voids a sold item on document
@@ -1227,7 +1322,13 @@ Return value:
 
     <ErrCode>|<Status>|<SubTotal>
 
+<br>
 
+#### 3.2.13.1. string VoidDepartment(int deptId, string deptName, int quantity)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
 
 #### 3.2.14. string PrintSubtotal (bool hardcopy)
 
@@ -1276,6 +1377,14 @@ Errors:
 |    75                             |    ERR_CURRENCY_NOT_DEFINED    |
 |    94                             |    ERR_NOT_ENOUGH_MONEY        |
 
+<br>
+
+#### 3.2.15.1. string PrintPayment(int paymentType, int index, int paidTotal)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 #### 3.2.16. string GetEFTCardInfo (decimal amount);
 
 To get Credit card info before EFT payment, this function called.  
@@ -1321,7 +1430,7 @@ Parameters:
 
 Return value:
 
-	<ErrCode>|Status>|<Subtotal>|<ProvisionID>|<Amount>|<AppliedInstallment>|<AcquirerId>|<BIN>|<IssuerId>|<SubOperationType>|<BatchNo>|<StanNo>
+	<ErrCode>|Status>|<Subtotal>|<ProvisionID>|<Amount>|<AppliedInstallment>|<AcquirerId>|<BIN>|<IssuerId>|<SubOperationType>|<BatchNo>|<StanNo>|<TotalPaidAmount>
 	
 | _name_             | description                  | type               |
 |--------------------|------------------------------|--------------------|
@@ -1335,6 +1444,7 @@ Return value:
 | SubOperationType   | Sub-Operation type id as enum (It returns only Vx675 model integration. On the rest of models, returns 0)          | Int(3)          |
 | BatchNo            | EFT Payment batch number    | Int(3)  |
 | StanNo             | EFT Payment standing number| Int(3) |
+ TotalPaidAmount|Total paid amount of document| Decimal(999999,99) |
 
 
 SUB-OPERATION TYPES:<br>
@@ -1676,7 +1786,7 @@ Parameters:
 
 | _name_ | description | type
 | --- | --- | --- |
-| _jsonStr_ | json object string |
+| _jsonStr_ | json object| string |
 
 Sample JSON;
 
@@ -1824,6 +1934,13 @@ Return value:
 
     <ErrCode>|<Status>|<DocumentNo>
 
+<br>
+
+#### 3.2.32.1. string PrintCurrentAccountCollectionDocumentHeader(string tcknVkn, string customerName, string docSerial, DateTime docDate, int amount)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
 
 #### 3.2.33. string PrintReceiptBarcode (int barcodeType, string barcode)
 
@@ -1890,6 +2007,127 @@ Return value:
 |    3                              |    ERR_INVALID_STATE<br>_Call this function after payments are completed._         |
 |    5                              |    ERR_INVALID_PRM             |
 |    111                            |    ERR_LINE_LEN<br>_Invalid line length_           |
+
+<br>
+
+#### 3.2.2.36. string PrintInvoiceHeader(DateTime invoiceDT, string serial, string orderNo, Customer customerInfo)
+
+Starts invoice from internal printer.
+
+<br>
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _invoiceDT_ | invoice date time |DateTime
+| _serial_ | invoice serial number |string(10)
+| _orderNo_ | invoice order number| string(10)
+| _customerInfo_ | customer info |Hugin.Common.Customer
+
+<br>
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo>|<ZNo>|<VatRate>|<VatAmount>
+
+<br>
+
+#### 3.2.2.37.  string PrintReturnDocumentHeader(DateTime invoiceDT, string serial, string orderNo, Customer customerInfo)
+
+Starts Return Document.
+
+<br>
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _invoiceDT_ | invoice date time |DateTime
+| _serial_ | document serial number |string(10)
+| _orderNo_ | document order number| string(10)
+| _customerInfo_ | customer info |Hugin.Common.Customer
+
+<br>
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo>|<ZNo>|<VatRate>|<VatAmount>
+
+<br>
+
+#### 3.2.2.38. string PrintSelfEmployementHeader(Customer customer, Service[] services)
+
+Starts Self Employment Invoice
+
+<br>
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _customerInfo_ | customer info |Hugin.Common.Customer
+| _services_ | list of services| Hugin.Common.Service[]
+<br>
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo>|<ZNo>|<VatRate>|<VatAmount>
+<br>
+
+#### 3.2.2.39 string PrintSubtotal(decimal stoppageAmount)
+
+Gets subtotals using  stoppage amount.
+
+<br>
+
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _stoppageAmount_ |stopaj amount|Decimal(999999,98)
+
+<br>
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo>|<ZNo>|<VatRate>|<VatAmount>
+
+<br>
+
+#### 3.2.2.39.1. string PrintSubtotal(int stoppageAmount)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
+#### 3.2.2.40 string RefundEFTPayment(int acquierID)
+
+<br>
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _acquierID_ |  It is the ID value that identifies the bank in credit card and debit card payments.r.
+
+
+<br>
+
+Return value:
+
+    <ErrCode>|<Status>
+    
+<br>
+
+Errors:
+
+| Error Code  | Enum Value | Description|
+|-----------------------------------|--------------------------------|----------------------|
+|    3                              |    ERR_INVALID_STATE           | İnvalid state. Application state is not suitable
+|    5                              |    ERR_INVALID_PRM             | Invalid parameter. Given parameter of function is invalid
+|    177                            |    ERR_EFT_RETURN_FAIL         | Failed EFT return transaction
 
 <br>
 
@@ -2122,6 +2360,100 @@ Return value:
 
     <ErrCode>|<Status>
 
+#### 3.3.13. string PrintZReport(int copy)
+
+Z Prints the report. The Z report is some kind of end-of-day report. Includes the department and total amount information of the products sold. The day resets the total values.
+
+<br>
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _copy_ | print option  |int values: <br>0 : Paper <br>1 : Main Unit<br>2 : Both
+
+<br>
+
+
+Return value:
+
+    <ErrCode>|<Status>|<DocumentNo>|<ZNo>
+
+_Errors_:
+
+| Error Code   | Enum Values| Description
+|-----------------------------------|--------------------------|----------------------|
+|    17                             |    ERR_FM_DAILY_LIMIT    | Daily Z limit.This error occurs, if you exceed Z report count per a day. You have to wait next day to take Z report.
+|    18                             |    ERR_FM_FULL           | FM is full ECR is blocked, Service intervention required.
+
+<br>
+
+#### 3.3.14.  string PrintZReport(int count, decimal amount, bool isAffectDrawer)
+
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| _count_ | print option | Int(1-3)
+| _amount_ | miktar | decimal
+| _isAffectDawer_ | print option | boolean(true/false)
+
+Return value:
+
+    <ErrCode>|<Status>|<EJNo>|<FirstZNo>|<FirstReceiptNo>|<LastZNo>|<LastReceiptNo>|<TotalEJLine>|<UsedEJLine>
+
+<br>
+
+#### 3.3.15.  string GetReportContent()
+
+Used to retrieve the contents of the last printed report.
+
+Return value:
+
+     <ErrCode>|<Status>|<DocumentNo>|<ZNo>|<ReportContent>
+
+<br>
+
+#### 3.3.16. string PrintODocPeriodic(DateTime firstDate, DateTime lastDate, int oDocType)
+
+Used to receive an EJcopy of other documents (invoice, return document and  self-employment invoice) between two dates.
+
+<br>
+
+Parameters:
+
+| _name_ | description | type
+| --- | --- | --- |
+| firstDate| first date| DateTime
+| lastDate| last date|  DateTime
+| oDocType| Document Type |  Int(0-2)
+
+
+Return value:
+
+     <ErrCode>|<Status>|<DocumentNo>|<ZNo>
+<br>
+
+#### 3.3.17. string PrintODocPeriodic(int oDocType)
+
+It is used to receive an EJcopy of other documents (invoice, return document, self-employment invoice).
+
+<br>
+
+Parameters:
+| _name_ | description | type
+| --- | --- | --- |
+| oDocType| Document Type |  Int(0-2)
+
+
+Return value:
+
+     <ErrCode>|<Status>|<DocumentNo>|<ZNo>
+<br>
+
+
+
 ### 3.4.Utility
 
 #### 3.4.1. string CheckPrinterStatus ()
@@ -2130,7 +2462,7 @@ Gives information about  printer status. Sales application can learn ECR state o
 
 Return value:
 
-    <ErrCode>|<Status>|<Date>|<Time>
+    <ErrCode>|<Status>|<Date>|<Time>|NULL|NULL|NULL|NULL|NULL
 
 
 #### 3.4.2. string SignInCashier (int  id, string  password)
@@ -2146,7 +2478,7 @@ Parameters:
 
 Return value:
 
-    <ErrCode>|<Status>|<CashierName>|<AuthorizationLvl>
+    <ErrCode>|<Status>|NULL|NULL|<CashierName>|NULL|NULL|NULL<AuthorizationLvl>
     
 
     
@@ -2177,7 +2509,7 @@ Parameters:
 
 Return value:
 
-    <ErrCode>|<Status>|<CashierName>|<IncorrectLoginCount>| <AuthorizationLvl>|
+    <ErrCode>|<Status>|NULL|NULL|<KasiyerID>|NULL|NULL| <IncorrectLoginCount>| <AuthorizationLvl>|
 
 
 Errors:
@@ -2198,13 +2530,22 @@ Parameters:
 
 Return value:
 
-    <ErrCode>|<Status>|<Amount>|
+    <ErrCode>|<Status>|NULL|NULL|NULL|<Amount>|NULL|NULL|NULL|
 
 Errors:
 
 | [_Error Code_](#23error-codes)   | Title                       |
 |-----------------------------------|-----------------------------|
 |    96                             |    ERR_DAILY_TOTAL_LIMIT    |
+
+<br>
+
+#### 3.4.4.1. string CashIn(int amount)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 
 #### 3.4.5. string CashOut (decimal  amount)
 
@@ -2218,13 +2559,22 @@ Parameters:
 
 Return value:
 
-    <ErrCode>|<Status>|<Amount>|
+    <ErrCode>|<Status>|NULL|NULL|NULL|<Amount>|NULL|NULL|NULL|
 
 Errors:
 
 | [_Error Code_](#23error-codes)   | Title                       |
 |-----------------------------------|-----------------------------|
 |    94                             |    ERR_NOT_ENOUGH_MONEY     |
+
+<br>
+
+#### 3.4.5.1. string CashOut(int amount)
+
+It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
+
+<br>
+
 
 #### 3.4.6. bool Connect (Object connObj, Hugin.Common.DeviceInfo serverInfo)
 
@@ -2257,9 +2607,14 @@ Gets drawer info from ECR
 
 Return value:
 
-     <ErrCode>|<Status>|<TotalDocumentCount>|<TotalAmount>|<FiscalReceiptCount>| <FiscalReceiptTotalAmount>|<VoidedDocumentCount>|<VoidedAmount>|
+     <ErrCode>|<Status>|<TotalDocumentCount>|<TotalAmount>|<FiscalReceiptCount>| <FiscalReceiptTotalAmount>|<VoidedDocumentCount>|<VoidedAmount>|<DiscountTotalAmount>|<CashInId>|<CashInCount>|<CashInAmount>|<CashOutId>|<CashOutCount>|<CashOutAmount>|<PaymentType>|<Index>|<Amount>
 
- <DiscountTotalAmount>
+
+
+Repeaitive Payments Block:
+	
+	<PaymentType>|<Index>|<Amount>
+
 
 #### 3.4.8. string GetLastDocumentInfo (bool  lastZ)
 

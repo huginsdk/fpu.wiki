@@ -1,4 +1,4 @@
-## 1. Introduction
+﻿## 1. Introduction
 ## 2. Library Implementation
 ## 3. Function Descriptions
 ### 3.1 Programming
@@ -66,6 +66,11 @@
 [PrintReceiptBarcode](#3233-string-printreceiptbarcode-int-barcodetype-string-barcode)<br>
 [PrintEDocumentCopy](#3234-string-printedocumentcopyint-doctype-string-lines)<br>
 [PrintSlip](#3235-string-printslipint-type-string-lines)<br>
+[PrintInvoiceHeader](#3236-string-printinvoiceheaderdatetime-invoicedt-string-serial-string-orderno-customer-customerinfo)<br>
+[PrintReturnDocumentHeader](#3237-string-printreturndocumentheaderdatetime-invoicedt-string-serial-string-orderno-customer-customerinfo)<br>
+[PrintSelfEmployementHeader](#3238-string-printselfemployementheadercustomer-customer-service-services)<br>
+[PrintSubtotal](#3239-string-printsubtotaldecimal-stoppageamount)<br>
+[RefundEFTPayment](#3240-string-refundeftpaymentint-acquierid)<br>
 
 ### 3.3Reports  
 
@@ -82,6 +87,11 @@
 [PrintEJPeriodicIndexes](#3310-string-printejperiodic-int--zstartid-int--docstartid-int--zendid-int--docendid-int--copy)<br>
 [PrintEJDetail](#3311-string-printejdetail-int-copy)<br>
 [PrintEndDayReport](#3312-string-printenddayreport-)<br>	
+[PrintZReport](#3313-string-printzreportint-copy)<br>
+[PrintZReport](#3314-string-printzreportint-count-decimal-amount-bool-isaffectdrawer)<br>
+[GetReportContent](#3315-string-getreportcontent)<br>
+[PrintODocPeriodic](#3316-string-printodocperiodicdatetime-firstdate-datetime-lastdate-int-odoctype)<br>
+[PrintODocPeriodic](#3317-string-printodocperiodicint-odoctype)<br>
 
 
 ### 3.4 Utility
