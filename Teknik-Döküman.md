@@ -2880,6 +2880,7 @@ _Dönüş Değerleri_:
 Başarılı değilse hata  kodu gelir.
 
 Örnek Başarılı cevap:
+
     {
 	"summaries": [
 		{
