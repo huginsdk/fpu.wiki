@@ -111,7 +111,7 @@
 [CloseNFReceipt](#3413-string-closenfreceipt-)<br>
 [GetLastLog](#3414-string-getlastlog-)<br>
 [GetECRVersion](#3415-string-getecrversion-)<br>	
-
+[GetDailySummary](#3416-string-getdailysummary-)<br>
 
 ### 3.5 Properties
 
