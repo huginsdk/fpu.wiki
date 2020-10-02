@@ -2879,7 +2879,8 @@ _Dönüş Değerleri_:
 İşlem Başarılı ise Json formatında bilgiler gelir.
 Başarılı değilse hata  kodu gelir.
 
-Örnek Başarılı cevap:
+<details><summary>Örnek Başarılı cevap</summary>
+<p>
 
     {
 	"summaries": [
@@ -2988,8 +2989,12 @@ Başarılı değilse hata  kodu gelir.
 	"CummulativeVat": 3631.13
     }
 
+<p> </details>
+
 Hatalı Cevap Formatı:
-    <HataKodu>|<DurumKodu>|Tarih|Zaman|
+
+    <Komut>|<İşlemSıraNo>|<ÖKCDurum>|<HataKodu>|<HataMesajı>
+
 <br>
 
 ## 5. KÜTÜPHANE ÖZELİKLERİ
