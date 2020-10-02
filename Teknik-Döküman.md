@@ -2872,6 +2872,124 @@ _Dönüş Değerleri_:
 
 <br>
 
+### 4.17. string GetDailySummary() 
+Gün içersinde yapılan işlemlerin belge bazında kdv dağılımı toplalarını ve ödeme toplamlarını almak için kullanılır.
+
+_Dönüş Değerleri_:
+İşlem Başarılı ise Json formatında bilgiler gelir.
+Başarılı değilse hata  kodu gelir.
+
+Örnek Başarılı cevap:
+    {
+	"summaries": [
+		{
+			"DocumentType": 13,
+			"ValidCount": 3,
+			"CancelledCount": 1,
+			"ValidAmount": 117.0,
+			"CancelledAmount": 64.0,
+			"VatTotal": 0.16,
+			"VatGroupSales": [
+				{
+					"VatRate": 0,
+					"VatAmount": 0.0,
+					"SaleAmount": 101.0
+				},
+				{
+					"VatRate": 1,
+					"VatAmount": 0.16,
+					"SaleAmount": 16.0
+				}
+			],
+			"Cash": 117.0,
+			"Credit": 0.0,
+			"Other": 0.0
+		},
+		{
+			"DocumentType": 1,
+			"ValidCount": 1,
+			"CancelledCount": 0,
+			"ValidAmount": 30.0,
+			"CancelledAmount": 0.0,
+			"VatTotal": 0.56,
+			"VatGroupSales": [
+				{
+					"VatRate": 1,
+					"VatAmount": 0.26,
+					"SaleAmount": 26.0
+				},
+				{
+					"VatRate": 8,
+					"VatAmount": 0.3,
+					"SaleAmount": 4.0
+				}
+			],
+			"Cash": 30.0,
+			"Credit": 0.0,
+			"Other": 0.0
+		},
+		{
+			"DocumentType": 2,
+			"ValidCount": 1,
+			"CancelledCount": 2,
+			"ValidAmount": 40.0,
+			"CancelledAmount": 165.0,
+			"VatTotal": 6.1,
+			"VatGroupSales": [
+				{
+					"VatRate": 18,
+					"VatAmount": 6.1,
+					"SaleAmount": 40.0
+				}
+			],
+			"Cash": 40.0,
+			"Credit": 0.0,
+			"Other": 0.0
+		},
+		{
+			"DocumentType": 3,
+			"ValidCount": 1,
+			"CancelledCount": 3,
+			"ValidAmount": 45.0,
+			"CancelledAmount": 45.0,
+			"VatTotal": 0.45,
+			"VatGroupSales": [
+				{
+					"VatRate": 1,
+					"VatAmount": 0.45,
+					"SaleAmount": 45.0
+				}
+			],
+			"Cash": 45.0,
+			"Credit": 0.0,
+			"Other": 0.0
+		},
+		{
+			"DocumentType": 4,
+			"ValidCount": 1,
+			"CancelledCount": 1,
+			"ValidAmount": 50.0,
+			"CancelledAmount": 15.0,
+			"VatTotal": 0.0,
+			"VatGroupSales": [
+				{
+					"VatRate": 0,
+					"VatAmount": 0.0,
+					"SaleAmount": 50.0
+				}
+			],
+			"Cash": 50.0,
+			"Credit": 0.0,
+			"Other": 0.0
+		}
+	],
+	"CummulativeTotal": 43173.53,
+	"CummulativeVat": 3631.13
+    }
+
+Hatalı Cevap Formatı:
+    <HataKodu>|<DurumKodu>|Tarih|Zaman|
+<br>
 
 ## 5. KÜTÜPHANE ÖZELİKLERİ
 
