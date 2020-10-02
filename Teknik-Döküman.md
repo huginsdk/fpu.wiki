@@ -2989,7 +2989,7 @@ Başarılı değilse hata  kodu gelir.
 	"CummulativeVat": 3631.13
     }
 
-<p> </details>
+</p> </details>
 
 Hatalı Cevap Formatı:
 
