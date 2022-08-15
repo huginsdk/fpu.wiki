@@ -1276,7 +1276,8 @@ Errors:
 |    52                             |    ERR_RCPT_SALE_COUNT    |
 |    55                             |    ERR_INVALID_CORR       |
 
-#### 3.2.12. string Void (int PLUNo, decimal quantity)
+#### 3.2.12. Void Operations 
+##### 3.2.12.1. string Void (int PLUNo, decimal quantity)
 
 Voids a sold item on document
 
@@ -1301,13 +1302,13 @@ Errors:
 
 <br>
 
-#### 3.2.12.1. string Void(int PLUNo, int quantity)
+##### 3.2.12.2. string Void(int PLUNo, int quantity)
 
 It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
 
 <br>
 
-#### 3.2.13. string VoidDepartment (int deptId, string deptName, decimal quantity)
+##### 3.2.12.3. string VoidDepartment (int deptId, string deptName, decimal quantity)
 
 Voids a sold item on document
 
@@ -1324,11 +1325,48 @@ Return value:
 
 <br>
 
-#### 3.2.13.1. string VoidDepartment(int deptId, string deptName, int quantity)
+##### 3.2.12.4. string VoidDepartment(int deptId, string deptName, int quantity)
 
 It has the same properties as the previous method, the only difference is the parameter which has int value instead of the decimal.
 
 <br>
+
+##### 3.2.12.5. string VoidByLineNr(int lineNumber)
+
+It allows to void an sale by giving line number. For example, there are 3 items sold in the document, assume that this items belong to same department.
+
+```
+ITEM A     %1        *1.20
+ITEM B     %1        *1.50
+ITEM C     %1        *1.80
+```
+
+If "ITEM B" is required Void, then use this function by setting "lineNumber" parameter as "2". Because it is located in line 2.
+Each receipt operaiton represents a line. Another example, assume you voide item b and do 2 more sales as follows;
+
+```
+ITEM A     %1        *1.20
+ITEM B     %1        *1.50
+ITEM C     %1        *1.80
+VOID
+    ITEM B %1       *-1.50
+ITEM D     %1        *1.90
+ITEM E     %1        *2.10
+```
+
+If you want to void ITEM E, use this function by setting "lineNumber" parameter as "6".
+
+Parameters:
+| _name_ | description | type
+| --- | --- | --- |
+| _lineNumer_ | order number of the operation | int(1-number of lines in current document)
+Return value:
+
+    <ErrCode>|<Status>|<SubTotal>
+
+<br>
+
+#### 3.2.13. Reserved for future use
 
 #### 3.2.14. string PrintSubtotal (bool hardcopy)
 
