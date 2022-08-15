@@ -1364,6 +1364,9 @@ Return value:
 
     <ErrCode>|<Status>|<SubTotal>
 
+Restrictions:
+ - Only T300 model supports this functionality
+
 <br>
 
 #### 3.2.13. Reserved for future use
